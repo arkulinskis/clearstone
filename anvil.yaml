@@ -884,13 +884,36 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: 'Clearstone: say what it does in one sentence (link previews).'
-  logo_img: asset:icon-512.png
-  title: Clearstone
+  description: "A checklist plan from MVP to production: SOC 2, HIPAA, Quebec Law 25, disaster recovery, QA and QC, AI safety, with sign-offs and an audit log."
+  logo_img: "asset:icon-512.png"
+  title: "Clearstone: compliance and QA checklists for apps"
 name: Clearstone
 native_deps:
   head_html: |
     <script src="_/theme/legal-kit.js?v=3426e7e0e4"></script>
+    <!-- seo:start (APP_MAKER/seo: edit seo/apps/clearstone.json and run seo.py, not here) -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="keywords" content="SOC 2 readiness checklist, HIPAA compliance checklist for startups, Quebec Law 25 checklist, vendor security questionnaire answers, disaster recovery checklist SaaS, QA and QC checklist software, health tech compliance checklist, pharma vendor security assessment, AI agent safety checklist, MVP to production checklist, maker checker approval software, audit log for compliance">
+    <meta name="author" content="Arkvital">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Clearstone">
+    <meta property="og:title" content="Clearstone: compliance and QA checklists for apps">
+    <meta property="og:description" content="A checklist plan from MVP to production: SOC 2, HIPAA, Quebec Law 25, disaster recovery, QA and QC, AI safety, with sign-offs and an audit log.">
+    <meta property="og:locale" content="en_CA">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Clearstone: compliance and QA checklists for apps">
+    <meta name="twitter:description" content="A checklist plan from MVP to production: SOC 2, HIPAA, Quebec Law 25, disaster recovery, QA and QC, AI safety, with sign-offs and an audit log.">
+    <noscript><div class="seo-noscript">
+    <h1>Clearstone: compliance and QA checklists for apps</h1>
+    <p>A checklist plan from MVP to production: SOC 2, HIPAA, Quebec Law 25, disaster recovery, QA and QC, AI safety, with sign-offs and an audit log.</p>
+    <p>Clearstone is a compliance, QA and process workspace for software going from MVP to production. Its library holds six milestones (Foundations, Secure and recoverable, Quality system, Privacy and health data, AI agent safety, Audit and enterprise ready) and four per-client checklists (security questionnaire, contracts and legal, deployment and go-live, ongoing operations): 36 checklists and 406 concrete items, each with what to do, when it counts as done, the evidence to keep and references to SOC 2, HIPAA, Quebec Law 25, PIPEDA, PHIPA and other official sources.</p>
+    <p>Teams tick items, a second person with the approve right verifies them, and approvers sign off whole checklists. Every change goes into an audit log chained with SHA-256 hashes. A buyer question map links 47 questions pharma and hospital buyers ask, such as &#x27;Is our data secure?&#x27; and &#x27;What happens if you crash?&#x27;, to the checklists that answer them, and a printable readiness report shows where the team stands. Clearstone is a structured plan, not legal advice or certification.</p>
+    <p>Who it's for: Founders, CTOs and operations leads of software startups, especially health-AI and digital-health teams selling to pharma companies, hospitals and health charities</p>
+    <h2>What it does</h2><ul><li>36 checklists and 406 detailed items across security, disaster recovery, privacy, QA, QC, AI safety and audit readiness</li><li>Maker-checker verification, checklist sign-offs and roles with a separate approve right</li><li>Per-client checklists: security questionnaire, contracts, go-live plan and ongoing operations</li><li>Buyer question map: 47 real procurement questions linked to the work that answers them</li><li>Printable readiness report and a tamper-evident audit log with CSV export</li><li>Sample workspace to explore before starting your own</li></ul>
+    <h2>Questions</h2><h3>Is Clearstone free?</h3><p>Yes, during early access.</p><h3>Does it make my app SOC 2 or HIPAA compliant?</h3><p>No tool can. Clearstone gives you a researched plan, tracks who did and checked each step, and shows buyers where you stand. An independent auditor issues a SOC 2 report, and a lawyer or privacy officer should review your legal duties.</p><h3>Do I store patient data in it?</h3><p>No. Clearstone stores your checklist progress, notes and links to evidence you keep elsewhere. Never upload patient data or secrets.</p><h3>Who is it for?</h3><p>Small software teams with a working product and their first enterprise, pharma or hospital buyers asking hard questions about security, recovery and quality.</p>
+    <p><a href="/about">About Clearstone</a> &middot; <a href="/llms.txt">Clearstone for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. Clearstone needs JavaScript in your browser.</p>
+    </div></noscript>
+    <!-- seo:end -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f4f3ef">
     <meta name="apple-mobile-web-app-capable" content="yes">
