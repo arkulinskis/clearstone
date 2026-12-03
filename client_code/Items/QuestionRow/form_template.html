@@ -1,0 +1,50 @@
+<div class="qu-wrap">
+<div class="qu-row" anvil:name="row">
+  <div class="qu-top" anvil:name="top" anvil:on-dom:click="self.top_click">
+    <div class="qu-top-main">
+      <div class="qu-top-meta">
+        <anvil-component type="Label" name="code" prop:role='["cs-code"]' bind:text="self.item['code']"></anvil-component>
+        <anvil-component type="Label" name="theme" prop:role='["qu-theme"]' bind:text="self.item['theme']"></anvil-component>
+      </div>
+      <anvil-component type="Label" name="question" prop:role='["qu-q"]' bind:text="self.item['question']"></anvil-component>
+      <anvil-component type="Label" name="who" prop:role='["qu-who"]'></anvil-component>
+    </div>
+    <div class="qu-top-side">
+      <anvil-component type="Label" name="chip" prop:role='["cs-chip", "cs-open"]'></anvil-component>
+      <anvil-component type="Label" name="pct" prop:role='["cs-num", "qu-pct"]'></anvil-component>
+      <button type="button" class="qu-toggle" anvil:name="toggle" aria-expanded="false"><i class="ic ic-chevron"></i></button>
+    </div>
+  </div>
+  <anvil-component type="Clearstone.Components.Meter" name="meter" bind:value="self.item['pct']" prop:label="Question coverage"></anvil-component>
+
+  <div class="qu-body" anvil:name="body">
+    <div class="qu-why">
+      <div>
+        <h3 class="cs-h3">Why they ask</h3>
+        <anvil-component type="Label" name="why" prop:role='["qu-text"]' bind:text="self.item['why']"></anvil-component>
+      </div>
+      <div>
+        <h3 class="cs-h3">What a good answer looks like</h3>
+        <anvil-component type="Label" name="good" prop:role='["qu-text"]' bind:text="self.item['good_answer']"></anvil-component>
+      </div>
+    </div>
+
+    <h3 class="cs-h3 qu-sub">Checklists that answer it</h3>
+    <anvil-component type="RepeatingPanel" name="lists_panel" prop:item_template="Clearstone.Items.ListLink" prop:role='["cl-lists", "cs-rows"]'></anvil-component>
+    <anvil-component type="Label" name="no_lists" prop:role='["fine-print"]' prop:text="No checklist answers this question yet."></anvil-component>
+
+    <div class="qu-answer">
+      <h3 class="cs-h3">Your answer</h3>
+      <div anvil:name="edit_part">
+        <anvil-component type="TextArea" name="answer_box" prop:height="120" prop:placeholder="The answer your team gives buyers, in your words. Point to the evidence."></anvil-component>
+        <div class="ui-row qu-answer-actions">
+          <anvil-component type="Button" name="save_button" prop:text="Save answer" prop:role='["btn", "btn-primary", "btn-sm"]'></anvil-component>
+          <anvil-component type="Label" name="saved_by" prop:role='["fine-print"]'></anvil-component>
+        </div>
+      </div>
+      <anvil-component type="Label" name="answer_text" prop:role='["qu-text", "qu-answer-text"]'></anvil-component>
+      <anvil-component type="Label" name="answer_meta" prop:role='["fine-print"]'></anvil-component>
+    </div>
+  </div>
+</div>
+</div>

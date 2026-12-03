@@ -1,0 +1,33 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pl-page">
+      <div class="cs-head">
+        <div class="grow">
+          <anvil-component type="Label" name="title" prop:text="The plan" prop:role='["cs-title"]'></anvil-component>
+          <anvil-component type="Label" name="sub" prop:role='["cs-sub"]'></anvil-component>
+        </div>
+        <a class="ui-btn" href="#report"><i class="ic ic-chart"></i>Readiness report</a>
+      </div>
+      <div class="cs-stats pl-stats">
+        <div class="cs-stat"><anvil-component type="Label" name="s_pct" prop:role='["cs-big"]'></anvil-component><span>ready, counting sign-offs</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_lists" prop:role='["cs-big"]'></anvil-component><span>checklists complete</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_signed" prop:role='["cs-big"]'></anvil-component><span>signed off</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_ver" prop:role='["cs-big"]'></anvil-component><span>items verified</span></div>
+      </div>
+      <p class="pl-rule">Each milestone groups checklists. Tick items as you finish them; a second person with the approve
+        right verifies them; an approver signs off a checklist as a whole. A sign-off doesn't tick items. Reports count a
+        signed-off checklist as done while its items stay open here.</p>
+      <div class="cs-filters" role="group" aria-label="Filter checklists">
+        <anvil-component type="RepeatingPanel" name="filter_panel" prop:item_template="Clearstone.Items.FilterChip" prop:role='["contents"]'></anvil-component>
+        <span class="ui-spacer"></span>
+        <anvil-component type="CheckBox" name="open_only" prop:text="Hide complete checklists" prop:role='["pl-open-only"]'></anvil-component>
+      </div>
+      <anvil-component type="RepeatingPanel" name="ms_panel" prop:item_template="Clearstone.Items.MilestoneBlock" prop:role='["pl-mss"]'></anvil-component>
+      <div class="ui-empty" anvil:name="empty">
+        <i class="ic ic-filter"></i>
+        <h3>No checklists match</h3>
+        <p>Pick another filter, or show complete checklists again.</p>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -1,0 +1,12 @@
+<div class="rp-tr rp-cl">
+  <div class="rp-cell-main">
+    <anvil-component type="Label" name="name" prop:role='["rp-strong"]' bind:text="self.item['name']"></anvil-component>
+    <anvil-component type="Label" name="kind" prop:role='["fine-print"]' bind:text="self.item['kind_label']"></anvil-component>
+  </div>
+  <anvil-component type="Label" name="golive" prop:role='["rp-c"]'></anvil-component>
+  <anvil-component type="Label" name="own" prop:role='["cs-num", "rp-c"]'></anvil-component>
+  <div class="rp-meter-cell">
+    <anvil-component type="Label" name="pct" prop:role='["cs-num"]'></anvil-component>
+    <anvil-component type="Clearstone.Components.Meter" name="meter" bind:value="self.item['ready_pct']"></anvil-component>
+  </div>
+</div>

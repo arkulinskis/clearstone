@@ -1,0 +1,1988 @@
+{
+ "checklists": [
+  {
+   "code": "GOV-01",
+   "milestone": "M1",
+   "title": "Ownership, roles and policy set",
+   "summary": "Every control needs a named owner and a written rule. Pharma reviewers and SOC 2 auditors start by asking who is accountable for security and privacy, and where the approved policies are.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "Law 25",
+    "PIPEDA",
+    "NIST CSF 2.0"
+   ],
+   "items": [
+    {
+     "code": "GOV-01.01",
+     "title": "Name a security officer and a privacy officer in writing",
+     "detail": "The CEO signs a one-page appointment naming the security lead (HIPAA Security Official) and the person in charge of the protection of personal information (Law 25). In a small team one person can hold both, with a named backup. Under Law 25 the CEO holds this role by default unless delegated in writing.",
+     "done_when": "Signed appointment exists, names a primary and a backup, and the privacy officer's title and contact are published on the website privacy page.",
+     "evidence": "Signed appointment PDF; screenshot of privacy page with contact details.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.308(a)(2)",
+      "Law 25 s. 3.1",
+      "PIPEDA 4.1",
+      "SOC 2 CC1.3"
+     ]
+    },
+    {
+     "code": "GOV-01.02",
+     "title": "Write and approve the core policy set",
+     "detail": "Write short, plain policies: Information Security, Acceptable Use, Access Control, Change Management, Data Classification and Retention, Encryption, Logging, Backup, Business Continuity and DR, Incident Response, Vendor Management, AI Use, Privacy. Start from a SOC 2 policy template pack and cut anything the team will not actually do.",
+     "done_when": "Each policy has an owner, version, approval date and next review date, and is approved by the CEO or board.",
+     "evidence": "Policy index with links, version history and approval record.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC5.3",
+      "HIPAA 164.316(a)",
+      "Law 25 s. 3.2",
+      "NIST CSF 2.0 GV.PO"
+     ]
+    },
+    {
+     "code": "GOV-01.03",
+     "title": "Publish the Law 25 governance policy summary on the website",
+     "detail": "Law 25 requires the company to publish detailed information about its governance rules for personal information in clear terms on its website. Publish a plain-language summary covering roles, retention, complaints process and incident handling, in French and English.",
+     "done_when": "Summary is live on the public site in French and English and linked from the footer.",
+     "evidence": "Public URL and screenshot of both language versions.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 3.2"
+     ]
+    },
+    {
+     "code": "GOV-01.04",
+     "title": "Build a RACI for security, privacy, QA and AI safety",
+     "detail": "Make one table listing each checklist code in Clearstone (GOV-01 to TRUST-01) with Responsible, Accountable, Consulted and Informed people. Include who can approve a production change, who declares an incident and who talks to clients.",
+     "done_when": "RACI covers every checklist code, has no empty Accountable cell and is reviewed by the CEO.",
+     "evidence": "RACI spreadsheet or Clearstone export.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC1.3",
+      "SOC 2 CC1.5"
+     ]
+    },
+    {
+     "code": "GOV-01.05",
+     "title": "Run and record a formal risk assessment",
+     "detail": "List threats for the health-AI product: PHI in voice/chat transcripts leaking, avatar video recordings exposed, LLM provider retaining prompts, prompt injection, AWS region outage, ransomware, insider misuse, unsafe medical advice. Score likelihood and impact on a 1 to 5 scale and name an owner and treatment for each.",
+     "done_when": "Risk register has at least 20 risks with scores, owners and treatment decisions, approved by leadership.",
+     "evidence": "Risk register export with approval date.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.308(a)(1)(ii)(A)",
+      "HIPAA 164.308(a)(1)(ii)(B)",
+      "SOC 2 CC3.1",
+      "SOC 2 CC3.2",
+      "NIST CSF 2.0 ID.RA"
+     ]
+    },
+    {
+     "code": "GOV-01.06",
+     "title": "Set up a security and privacy steering meeting",
+     "detail": "Hold a 30-minute monthly meeting (CEO, CTO, security lead, privacy officer) with a fixed agenda: open risks, incidents, audit progress, vendor changes, client questionnaire themes. Keep minutes in a shared folder.",
+     "done_when": "At least three consecutive monthly meetings have dated minutes with action items and owners.",
+     "evidence": "Meeting minutes for the last three months.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC1.2",
+      "SOC 2 CC2.2",
+      "NIST CSF 2.0 GV.RR"
+     ]
+    },
+    {
+     "code": "GOV-01.07",
+     "title": "Adopt a code of conduct with a confidentiality clause",
+     "detail": "Write a code of conduct that covers handling patient data, no use of client or patient data in personal AI tools, conflicts of interest and reporting concerns. Every employee and contractor signs it at hire and yearly.",
+     "done_when": "100 percent of current staff and contractors have a signed acknowledgement dated within 12 months.",
+     "evidence": "Signed acknowledgement log from HR system.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC1.1",
+      "HIPAA 164.308(a)(3)"
+     ]
+    },
+    {
+     "code": "GOV-01.08",
+     "title": "Set a policy review calendar and track exceptions",
+     "detail": "Put every policy's annual review date in a shared calendar. Create an exception register where any deviation from policy is logged with a reason, compensating control, approver and expiry date.",
+     "done_when": "Calendar entries exist for all policies; exception register exists and every open exception has an expiry date.",
+     "evidence": "Calendar screenshot; exception register export.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC5.3",
+      "HIPAA 164.316(b)(2)(iii)"
+     ]
+    },
+    {
+     "code": "GOV-01.09",
+     "title": "Retain compliance documentation for at least six years",
+     "detail": "Store policies, risk assessments, incident records and training logs in a versioned, access-controlled location (for example a locked SharePoint or Google Drive folder with retention rules). HIPAA requires six years from creation or last effective date.",
+     "done_when": "Retention rule of at least six years is configured and older versions are still retrievable.",
+     "evidence": "Screenshot of retention setting; sample retrieval of a superseded policy version.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.316(b)(2)(i)"
+     ]
+    },
+    {
+     "code": "GOV-01.10",
+     "title": "Map controls to frameworks in one control matrix",
+     "detail": "Create one control matrix that maps each Clearstone item to SOC 2 TSC, HIPAA Security Rule, Law 25, PIPEDA and NIST CSF 2.0. This becomes the backbone for SOC2-01 and TRUST-01.",
+     "done_when": "Every control has at least one framework mapping and an owner; matrix reviewed by a second person.",
+     "evidence": "Control matrix file with reviewer sign-off.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC5.1",
+      "NIST CSF 2.0 GV.OC"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "ASSET-01",
+   "milestone": "M1",
+   "title": "System inventory and data map",
+   "summary": "You cannot protect, back up or recover what you have not listed. A data map shows a pharma client exactly where patient conversations, transcripts and avatar video live, and which vendors touch them.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "Law 25",
+    "PIPEDA",
+    "NIST CSF 2.0"
+   ],
+   "items": [
+    {
+     "code": "ASSET-01.01",
+     "title": "Build a system inventory of every production component",
+     "detail": "List every AWS account, service, database, S3 bucket, queue, Lambda, container cluster, domain and third-party SaaS used in production. Use AWS Config advanced queries or Resource Explorer to pull the list automatically, then add owners and environments.",
+     "done_when": "Inventory covers all AWS accounts and SaaS tools, each row has an owner and environment tag, and it matches an AWS Config export.",
+     "evidence": "Inventory export plus AWS Config resource count reconciliation.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC6.1",
+      "NIST CSF 2.0 ID.AM-02"
+     ]
+    },
+    {
+     "code": "ASSET-01.02",
+     "title": "Classify data into four levels",
+     "detail": "Define levels: Public, Internal, Confidential (client data), Restricted (PHI and personal health information, including voice recordings, chat transcripts, avatar session video, user identifiers). Tag every data store with its level using an AWS tag such as data-class=restricted.",
+     "done_when": "Every data store in the inventory has a classification tag and a tag policy blocks untagged resources in production accounts.",
+     "evidence": "Data classification policy; AWS tag policy JSON; tag compliance report.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 C1.1",
+      "NIST CSF 2.0 ID.AM-05"
+     ]
+    },
+    {
+     "code": "ASSET-01.03",
+     "title": "Draw the data flow diagram for a patient conversation",
+     "detail": "Diagram the full path: patient browser or phone, CDN and WAF, speech-to-text, LLM provider, text-to-speech, avatar video renderer, transcript storage, analytics, client dashboards, support tools. Mark trust boundaries, regions and encryption on each hop.",
+     "done_when": "Diagram shows every hop with region, vendor, protocol and encryption status, and is reviewed by engineering lead and privacy officer.",
+     "evidence": "Data flow diagram (PDF or draw.io) with reviewer names and date.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.308(a)(1)(ii)(A)",
+      "SOC 2 CC2.1",
+      "NIST CSF 2.0 ID.AM-03"
+     ]
+    },
+    {
+     "code": "ASSET-01.04",
+     "title": "Record where each data type is stored and processed geographically",
+     "detail": "For each data type, record the AWS region (ca-central-1 Montreal, ca-west-1 Calgary) and every vendor region, including LLM, speech and avatar providers. Flag anything processed outside Canada, because Law 25 requires a privacy impact assessment before communicating personal information outside Québec.",
+     "done_when": "Every data type has a storage region and processing region listed; out-of-Canada flows are flagged and linked to a PIA in PRIV-01.",
+     "evidence": "Data residency table; PIA references.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 17",
+      "PIPEDA 4.1.3"
+     ]
+    },
+    {
+     "code": "ASSET-01.05",
+     "title": "Set retention periods for transcripts, recordings and video",
+     "detail": "Decide and document retention per data type, for example raw audio 30 days, transcripts per client contract (often 90 days to 7 years), avatar video not stored by default, logs 1 year. Implement with S3 lifecycle rules and database TTL jobs.",
+     "done_when": "Retention schedule is approved, and lifecycle rules or deletion jobs exist for each Restricted data store.",
+     "evidence": "Retention schedule; S3 lifecycle configuration; deletion job logs.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "Law 25 s. 23",
+      "PIPEDA 4.5",
+      "SOC 2 C1.2"
+     ]
+    },
+    {
+     "code": "ASSET-01.06",
+     "title": "List every subprocessor that touches personal or health data",
+     "detail": "Make a subprocessor list: name, service, data types received, region, BAA or DPA status, zero data retention setting for LLM APIs, SOC 2 report date. Feed it into VEND-01.",
+     "done_when": "List is complete against the data flow diagram and each LLM or speech vendor shows its data retention setting.",
+     "evidence": "Subprocessor list; vendor console screenshots of retention settings.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC9.2",
+      "HIPAA 164.308(b)(1)"
+     ]
+    },
+    {
+     "code": "ASSET-01.07",
+     "title": "Inventory endpoints and enforce device management",
+     "detail": "List every laptop and phone that can reach production or client data. Enroll them in an MDM (for example Jamf, Kandji, Intune) with disk encryption, screen lock, OS updates and remote wipe.",
+     "done_when": "100 percent of staff devices are enrolled and compliant in the MDM dashboard.",
+     "evidence": "MDM compliance report.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.310(d)(1)",
+      "SOC 2 CC6.8",
+      "CIS Controls"
+     ]
+    },
+    {
+     "code": "ASSET-01.08",
+     "title": "Define secure disposal for data and media",
+     "detail": "Document how data is deleted at end of contract (crypto-shredding by deleting KMS keys, S3 object deletion with versions, database row purge) and how laptops are wiped. Issue a deletion certificate to the client on request.",
+     "done_when": "Disposal procedure exists and one test deletion was performed and verified on a staging tenant.",
+     "evidence": "Procedure; test deletion record; sample deletion certificate.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.310(d)(2)(i)",
+      "SOC 2 CC6.5",
+      "SOC 2 C1.2"
+     ]
+    },
+    {
+     "code": "ASSET-01.09",
+     "title": "Rank systems by criticality for recovery",
+     "detail": "For each system, record business impact if down for 1 hour, 1 day and 1 week. Mark Tier 1 (patient-facing conversation path), Tier 2 (client dashboards, transcripts), Tier 3 (internal tools). This feeds RTO and RPO in DR-01.",
+     "done_when": "Every inventory item has a tier and the list is approved by the CEO.",
+     "evidence": "Criticality analysis table.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.308(a)(7)(ii)(E)",
+      "NIST SP 800-34",
+      "SOC 2 A1.2"
+     ]
+    },
+    {
+     "code": "ASSET-01.10",
+     "title": "Review the inventory and data map every quarter",
+     "detail": "A second person compares the inventory and data map with AWS Config, the billing report and the SaaS expense list every quarter to catch shadow systems.",
+     "done_when": "Quarterly review record exists with differences found and fixed.",
+     "evidence": "Signed quarterly review note.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC4.1",
+      "NIST CSF 2.0 ID.AM"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IAM-01",
+   "milestone": "M1",
+   "title": "Identity and access management",
+   "summary": "Most breaches start with a stolen password or an old account that was never removed. Strong sign-in, least privilege and fast offboarding keep patient data limited to the few people who need it.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "CIS AWS Foundations",
+    "NIST CSF 2.0"
+   ],
+   "items": [
+    {
+     "code": "IAM-01.01",
+     "title": "Use one identity provider with SSO for all work tools",
+     "detail": "Put Google Workspace, Microsoft Entra ID or Okta in front of AWS (IAM Identity Center), GitHub, the ticket system and all SaaS. Disable local passwords where SSO is available.",
+     "done_when": "All production and code tools use SSO; a list of any tool without SSO has an exception entry.",
+     "evidence": "SSO app list screenshot; exception register.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC6.1",
+      "HIPAA 164.312(a)(2)(i)",
+      "HIPAA 164.312(d)"
+     ]
+    },
+    {
+     "code": "IAM-01.02",
+     "title": "Enforce phishing-resistant MFA for every user",
+     "detail": "Require MFA for all staff, using security keys or passkeys (FIDO2) for admins and anyone with production access. Block SMS as a factor for admins.",
+     "done_when": "IdP report shows 100 percent MFA enrollment and admins on FIDO2.",
+     "evidence": "IdP MFA enrollment report.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.312(d)",
+      "SOC 2 CC6.1",
+      "CIS AWS Foundations"
+     ]
+    },
+    {
+     "code": "IAM-01.03",
+     "title": "Lock down the AWS root user of every account",
+     "detail": "Enable hardware MFA on each root user, delete root access keys, store credentials in a sealed vault with two-person access, and alert on any root sign-in through EventBridge.",
+     "done_when": "AWS Security Hub CIS checks for root MFA and root access keys pass in every account; root login alert tested.",
+     "evidence": "Security Hub findings export; alert test screenshot.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "CIS AWS Foundations",
+      "SOC 2 CC6.1"
+     ]
+    },
+    {
+     "code": "IAM-01.04",
+     "title": "Use AWS Organizations with separate accounts per environment",
+     "detail": "Create separate accounts for production, staging, development, logging/security and backup. Apply service control policies that deny leaving Canadian regions (allow only ca-central-1 and ca-west-1 plus required global services) and deny disabling CloudTrail.",
+     "done_when": "Account structure exists and SCPs are attached; a test API call in a non-Canadian region is denied.",
+     "evidence": "Organizations diagram; SCP JSON; denied call log.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC6.1",
+      "SOC 2 CC6.6",
+      "AWS Well-Architected Security Pillar"
+     ]
+    },
+    {
+     "code": "IAM-01.05",
+     "title": "Grant least-privilege roles with no standing production admin",
+     "detail": "Define roles (read-only, developer, on-call, admin, break-glass). Production write and PHI read access is granted just in time for a limited window (for example 4 hours) with a ticket reference. No long-lived IAM user access keys.",
+     "done_when": "IAM Access Analyzer shows no unused admin permissions, no IAM users with access keys older than 90 days, and production access requests have tickets.",
+     "evidence": "Role matrix; Access Analyzer report; sample access request tickets.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.308(a)(4)",
+      "HIPAA 164.312(a)(1)",
+      "SOC 2 CC6.3"
+     ]
+    },
+    {
+     "code": "IAM-01.06",
+     "title": "Create and test a break-glass emergency access procedure",
+     "detail": "Set up two break-glass accounts with hardware keys stored separately. Any use triggers a page to the security lead and a mandatory review. Test it twice a year.",
+     "done_when": "Procedure exists and a dated test shows the alert fired and access was revoked after.",
+     "evidence": "Procedure; test record with alert evidence.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.312(a)(2)(ii)",
+      "SOC 2 CC6.1"
+     ]
+    },
+    {
+     "code": "IAM-01.07",
+     "title": "Automate joiner, mover and leaver steps",
+     "detail": "Connect HR records to the IdP so new hires get only baseline access and leavers are disabled the same business day. Movers lose old role access when they get the new one.",
+     "done_when": "Last five leavers were disabled in all systems within 24 hours of their end date.",
+     "evidence": "Offboarding tickets with timestamps versus IdP disable logs.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.308(a)(3)(ii)(C)",
+      "SOC 2 CC6.2",
+      "SOC 2 CC6.3"
+     ]
+    },
+    {
+     "code": "IAM-01.08",
+     "title": "Run quarterly user access reviews",
+     "detail": "Every quarter, each system owner reviews who has access to AWS production, databases with PHI, GitHub, the admin console and LLM provider consoles, and removes anything not needed.",
+     "done_when": "Review is completed for all in-scope systems, signed by owners, and removals are ticketed and done.",
+     "evidence": "Access review spreadsheet with sign-offs and removal tickets.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC6.2",
+      "SOC 2 CC6.3",
+      "HIPAA 164.308(a)(4)(ii)(C)"
+     ]
+    },
+    {
+     "code": "IAM-01.09",
+     "title": "Secure customer and admin access to the product",
+     "detail": "Offer SAML/OIDC SSO to client organizations, enforce MFA for client admins, role-based access per tenant, session timeout of 15 to 30 minutes idle for screens that show transcripts, and rate-limit login.",
+     "done_when": "Product settings show SSO, MFA and timeout options; a test proves one tenant cannot see another tenant's transcripts.",
+     "evidence": "Product configuration screenshots; tenant isolation test result.",
+     "kind": "do",
+     "effort": "L",
+     "refs": [
+      "HIPAA 164.312(a)(2)(iii)",
+      "SOC 2 CC6.1",
+      "OWASP ASVS"
+     ]
+    },
+    {
+     "code": "IAM-01.10",
+     "title": "Store machine secrets in a secrets manager and rotate them",
+     "detail": "Keep LLM API keys, database passwords and webhook secrets in AWS Secrets Manager or Parameter Store with KMS. Rotate at least every 90 days and on staff departure. Run secret scanning on all repositories.",
+     "done_when": "No secrets in code (scanner clean), every secret has a rotation date within 90 days.",
+     "evidence": "Secret scanning report; Secrets Manager rotation configuration.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC6.1",
+      "OWASP ASVS"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SDLC-01",
+   "milestone": "M1",
+   "title": "Source control and change management",
+   "summary": "Every change to production should be reviewed, tested and traceable. This stops a single mistake or a malicious change from reaching patients, and it is one of the first areas a SOC 2 auditor samples.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "NIST SSDF",
+    "OWASP ASVS"
+   ],
+   "items": [
+    {
+     "code": "SDLC-01.01",
+     "title": "Protect the main branch in every production repository",
+     "detail": "Turn on branch protection or rulesets: pull request required, at least one approving review from someone other than the author, passing CI checks, no force push, signed commits recommended.",
+     "done_when": "Ruleset is active on all production repos and an attempted direct push is rejected.",
+     "evidence": "Ruleset screenshots; rejected push log.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC8.1"
+     ]
+    },
+    {
+     "code": "SDLC-01.02",
+     "title": "Write a change management procedure with change types",
+     "detail": "Define standard (pre-approved, low risk), normal (peer review plus CI) and emergency changes (deploy first, review within 24 hours). Include infrastructure, prompt and model configuration changes, not just code.",
+     "done_when": "Procedure approved; emergency changes in the last quarter each have a retro review within 24 hours.",
+     "evidence": "Procedure; sample emergency change records.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC8.1",
+      "NIST CSF 2.0 PR.PS"
+     ]
+    },
+    {
+     "code": "SDLC-01.03",
+     "title": "Manage infrastructure as code only",
+     "detail": "Define AWS resources in Terraform, CDK or CloudFormation, reviewed by pull request. Block manual console changes in production with SCPs or detect them with AWS Config drift rules.",
+     "done_when": "Over 95 percent of production resources are in IaC; drift detection runs daily with alerts.",
+     "evidence": "IaC repository; drift report.",
+     "kind": "do",
+     "effort": "L",
+     "refs": [
+      "SOC 2 CC8.1",
+      "CIS AWS Foundations"
+     ]
+    },
+    {
+     "code": "SDLC-01.04",
+     "title": "Version prompts, system instructions and model settings",
+     "detail": "Store every LLM system prompt, safety instruction, tool definition, model name and temperature in Git. A change needs review and an evaluation run (see AI-04) before release.",
+     "done_when": "Production prompt and model configuration are loaded from a tagged release, and the last three prompt changes each have a review and evaluation result.",
+     "evidence": "Repository history; evaluation run links.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC8.1",
+      "NIST AI RMF"
+     ]
+    },
+    {
+     "code": "SDLC-01.05",
+     "title": "Run automated security checks in CI",
+     "detail": "Add dependency scanning (Dependabot or Renovate plus a vulnerability scanner), static analysis (CodeQL or Semgrep), secret scanning, container image scanning (ECR or Trivy) and IaC scanning (Checkov or tfsec). High and critical findings block merge.",
+     "done_when": "CI pipeline shows all scanners on every pull request and the policy blocks merge on high or critical findings.",
+     "evidence": "CI configuration; sample blocked pull request.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC7.1",
+      "SOC 2 CC8.1",
+      "NIST SSDF"
+     ]
+    },
+    {
+     "code": "SDLC-01.06",
+     "title": "Separate duties for production deployment",
+     "detail": "Deploy only through the pipeline using a deploy role. Developers have no direct write access to production. Deployment requires the merged, approved commit.",
+     "done_when": "Sample of 10 deployments traces each to an approved pull request and a pipeline run.",
+     "evidence": "Deployment log mapped to pull requests.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC8.1",
+      "SOC 2 CC6.3"
+     ]
+    },
+    {
+     "code": "SDLC-01.07",
+     "title": "Keep test data free of real patient information",
+     "detail": "Use synthetic transcripts and voices in dev and staging. If production data must be used to debug, require privacy officer approval, de-identification and a time limit.",
+     "done_when": "No Restricted data found in non-production stores during a scan (for example Amazon Macie), and any exceptions are approved.",
+     "evidence": "Macie or scan report; exception approvals.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.514(b)",
+      "SOC 2 C1.1",
+      "Law 25 s. 23"
+     ]
+    },
+    {
+     "code": "SDLC-01.08",
+     "title": "Maintain a software bill of materials",
+     "detail": "Generate an SBOM (CycloneDX or SPDX) for every release, including open source models and libraries, and keep it with the release artifacts.",
+     "done_when": "Every release in the last quarter has an SBOM attached.",
+     "evidence": "SBOM files linked from release notes.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "NIST SSDF",
+      "SOC 2 CC7.1"
+     ]
+    },
+    {
+     "code": "SDLC-01.09",
+     "title": "Set patching timelines for dependencies and images",
+     "detail": "Patch critical vulnerabilities within 7 days, high within 30 days, medium within 90 days. Track exceptions in the exception register.",
+     "done_when": "Vulnerability dashboard shows no critical findings older than 7 days.",
+     "evidence": "Vulnerability aging report.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC7.1",
+      "HIPAA 164.308(a)(1)(ii)(B)",
+      "CIS Controls"
+     ]
+    },
+    {
+     "code": "SDLC-01.10",
+     "title": "Audit the change process quarterly",
+     "detail": "A person outside engineering samples 25 changes per quarter and checks review, CI pass, ticket link and deployment record. Findings go to QC-02.",
+     "done_when": "Quarterly sample record exists with pass rate and follow-up actions.",
+     "evidence": "Change audit worksheet.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC4.1",
+      "SOC 2 CC8.1"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "HR-01",
+   "milestone": "M1",
+   "title": "People security and training",
+   "summary": "People handle the most sensitive data. Screening, training and clear sanctions show clients that only trusted, trained staff can see patient conversations.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "Law 25",
+    "PIPEDA"
+   ],
+   "items": [
+    {
+     "code": "HR-01.01",
+     "title": "Run background checks before access to production or PHI",
+     "detail": "Do identity, criminal record and reference checks for all staff and contractors with production or PHI access, within what Canadian and Québec employment law allows. Get written consent.",
+     "done_when": "Every person with production access has a completed check dated before their access grant.",
+     "evidence": "Background check log (not the reports themselves).",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC1.4",
+      "HIPAA 164.308(a)(3)(ii)(B)"
+     ]
+    },
+    {
+     "code": "HR-01.02",
+     "title": "Sign confidentiality agreements at hire",
+     "detail": "All staff and contractors sign a confidentiality and IP agreement that covers patient data, client data and post-employment obligations.",
+     "done_when": "100 percent signed agreements on file for current staff and contractors.",
+     "evidence": "Agreement tracker.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC1.1",
+      "PIPEDA 4.7.4"
+     ]
+    },
+    {
+     "code": "HR-01.03",
+     "title": "Deliver security and privacy training at hire and yearly",
+     "detail": "Cover phishing, password and MFA hygiene, PHI handling, Law 25 and PIPEDA basics, HIPAA basics, incident reporting, and safe use of AI tools. Completed within 30 days of hire and every 12 months.",
+     "done_when": "Training platform shows 100 percent completion within the window.",
+     "evidence": "Training completion report.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.308(a)(5)",
+      "SOC 2 CC2.2",
+      "Law 25 s. 3.2"
+     ]
+    },
+    {
+     "code": "HR-01.04",
+     "title": "Add role-based training for engineers and support",
+     "detail": "Engineers get secure coding (OWASP Top 10, LLM Top 10). Support staff get training on viewing transcripts only with a ticket, spotting adverse events and escalation (see AI-03).",
+     "done_when": "Role training completion is 100 percent for engineering and support.",
+     "evidence": "Role training records.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC1.4",
+      "HIPAA 164.308(a)(5)"
+     ]
+    },
+    {
+     "code": "HR-01.05",
+     "title": "Run phishing simulations every quarter",
+     "detail": "Send a simulated phishing email quarterly and give short follow-up training to anyone who clicks.",
+     "done_when": "Four simulations in 12 months with results tracked.",
+     "evidence": "Simulation reports.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.308(a)(5)(ii)(A)",
+      "SOC 2 CC2.2"
+     ]
+    },
+    {
+     "code": "HR-01.06",
+     "title": "Publish a sanctions policy",
+     "detail": "State the consequences of breaking security or privacy policy, from retraining to termination. Apply it consistently and record each case.",
+     "done_when": "Sanctions policy is approved and acknowledged by all staff.",
+     "evidence": "Policy; acknowledgement log; anonymized case log.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.308(a)(1)(ii)(C)",
+      "SOC 2 CC1.5"
+     ]
+    },
+    {
+     "code": "HR-01.07",
+     "title": "Write role descriptions with security responsibilities",
+     "detail": "Each job description lists security duties (for example on-call, access approvals, incident roles).",
+     "done_when": "All current roles have descriptions with security duties.",
+     "evidence": "Job descriptions.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC1.3",
+      "SOC 2 CC1.4"
+     ]
+    },
+    {
+     "code": "HR-01.08",
+     "title": "Use an offboarding checklist with asset return",
+     "detail": "Disable accounts, transfer ownership of files, collect laptop and keys, wipe the device in MDM, rotate any shared secrets the person knew.",
+     "done_when": "Last five offboardings each have a completed checklist within 1 business day.",
+     "evidence": "Completed offboarding checklists.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.308(a)(3)(ii)(C)",
+      "SOC 2 CC6.2"
+     ]
+    },
+    {
+     "code": "HR-01.09",
+     "title": "Manage contractors and agencies under the same rules",
+     "detail": "Contractors sign the same confidentiality terms, take the same training, use company-managed or MDM-enrolled devices and get time-limited access.",
+     "done_when": "Every contractor account has an end date and training record.",
+     "evidence": "Contractor register.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC9.2",
+      "HIPAA 164.308(b)(1)"
+     ]
+    },
+    {
+     "code": "HR-01.10",
+     "title": "Verify HR controls with a yearly spot check",
+     "detail": "Someone outside HR samples 10 staff and confirms background check, agreement, training and access records are complete.",
+     "done_when": "Spot check record with zero open gaps or gaps fixed within 30 days.",
+     "evidence": "Spot check worksheet.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC4.1"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SEC-01",
+   "milestone": "M2",
+   "title": "Encryption and key management",
+   "summary": "Encryption means stolen disks, backups or intercepted traffic are useless to an attacker. Under HIPAA, properly encrypted data that is lost is generally not a reportable breach, which is why pharma clients ask for it first.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "Law 25",
+    "NIST"
+   ],
+   "items": [
+    {
+     "code": "SEC-01.01",
+     "title": "Encrypt all data at rest with AWS KMS customer managed keys",
+     "detail": "Enable encryption on RDS/Aurora, DynamoDB, S3 (default SSE-KMS plus bucket key), EBS (account-level default encryption), EFS, OpenSearch and backups using customer managed KMS keys, one key per data class or per environment.",
+     "done_when": "AWS Config rules for RDS, S3, EBS and backup encryption are all compliant in production.",
+     "evidence": "AWS Config compliance report; KMS key list.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.312(a)(2)(iv)",
+      "SOC 2 CC6.1",
+      "Law 25 s. 10"
+     ]
+    },
+    {
+     "code": "SEC-01.02",
+     "title": "Enforce TLS 1.2 or higher on every connection",
+     "detail": "Use TLS 1.2 minimum (prefer 1.3) on CloudFront, load balancers and APIs, require TLS to databases, deny non-TLS S3 requests with aws:SecureTransport bucket policy, enable HSTS. Use secure WebRTC (DTLS-SRTP) for voice and avatar streams.",
+     "done_when": "External TLS scan grades A or better, and S3 bucket policies deny insecure transport.",
+     "evidence": "SSL Labs or testssl.sh report; bucket policy JSON.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.312(e)(1)",
+      "HIPAA 164.312(e)(2)(ii)",
+      "SOC 2 CC6.7"
+     ]
+    },
+    {
+     "code": "SEC-01.03",
+     "title": "Confirm encryption in transit to every AI vendor",
+     "detail": "Verify that calls to LLM, speech-to-text, text-to-speech and avatar providers use TLS and private endpoints where offered (for example AWS PrivateLink for Amazon Bedrock).",
+     "done_when": "Each AI vendor connection is listed with protocol and endpoint type.",
+     "evidence": "Vendor connection table; VPC endpoint configuration.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.312(e)(1)",
+      "SOC 2 CC6.7"
+     ]
+    },
+    {
+     "code": "SEC-01.04",
+     "title": "Turn on key rotation and restrict key administration",
+     "detail": "Enable automatic yearly rotation on customer managed keys. Key policies separate key administrators from key users. No one person can both administer a key and read the data.",
+     "done_when": "All customer managed keys have rotation on; key policies reviewed by a second person.",
+     "evidence": "KMS rotation status; reviewed key policies.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC6.1",
+      "NIST SP 800-57"
+     ]
+    },
+    {
+     "code": "SEC-01.05",
+     "title": "Protect keys from deletion and plan key recovery",
+     "detail": "Use the maximum 30-day pending deletion window, alert on ScheduleKeyDeletion and DisableKey events, and use multi-Region keys or separate keys in the backup region so cross-region backups stay decryptable.",
+     "done_when": "Alert fires on a test key deletion request in staging; DR region backups decrypt with their own key.",
+     "evidence": "Alert test; restore test log from BCK-01.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 A1.2",
+      "HIPAA 164.308(a)(7)(ii)(A)"
+     ]
+    },
+    {
+     "code": "SEC-01.06",
+     "title": "Add field-level encryption or tokenization for the most sensitive fields",
+     "detail": "Encrypt patient identifiers, phone numbers and free-text transcripts at the application layer (AWS Encryption SDK) so database admins and analytics tools see only ciphertext or tokens.",
+     "done_when": "Sensitive fields appear as ciphertext in a direct database query.",
+     "evidence": "Query screenshot from staging.",
+     "kind": "do",
+     "effort": "L",
+     "refs": [
+      "HIPAA 164.312(a)(2)(iv)",
+      "OWASP ASVS"
+     ]
+    },
+    {
+     "code": "SEC-01.07",
+     "title": "Offer per-client keys for enterprise tenants",
+     "detail": "Allow large pharma or hospital clients a dedicated KMS key per tenant, so deleting the key crypto-shreds their data at contract end.",
+     "done_when": "Tenant key option is documented and tested on one staging tenant.",
+     "evidence": "Design note; test record.",
+     "kind": "do",
+     "effort": "L",
+     "refs": [
+      "SOC 2 C1.2"
+     ]
+    },
+    {
+     "code": "SEC-01.08",
+     "title": "Encrypt laptops and mobile devices",
+     "detail": "Enforce FileVault or BitLocker via MDM and block unencrypted devices from SSO.",
+     "done_when": "MDM shows 100 percent disk encryption.",
+     "evidence": "MDM encryption report.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.312(a)(2)(iv)",
+      "SOC 2 CC6.8"
+     ]
+    },
+    {
+     "code": "SEC-01.09",
+     "title": "Write the encryption and key management standard",
+     "detail": "Document approved algorithms (AES-256, TLS 1.2+, SHA-256 or better), key ownership, rotation, storage and destruction, referencing NIST guidance.",
+     "done_when": "Standard is approved and linked from the policy index.",
+     "evidence": "Approved standard.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC6.1",
+      "HIPAA 164.316(a)"
+     ]
+    },
+    {
+     "code": "SEC-01.10",
+     "title": "Verify encryption coverage every quarter",
+     "detail": "A second person runs the AWS Config conformance pack and a TLS scan quarterly and files exceptions.",
+     "done_when": "Quarterly verification note with zero unencrypted Restricted stores.",
+     "evidence": "Signed verification note.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC4.1"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SEC-02",
+   "milestone": "M2",
+   "title": "Cloud infrastructure and network hardening",
+   "summary": "A hardened AWS setup keeps attackers out and keeps patient data in Canada. Reviewers will check this against the CIS AWS Foundations Benchmark and AWS Security Hub findings.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "CIS AWS Foundations",
+    "AWS Well-Architected"
+   ],
+   "items": [
+    {
+     "code": "SEC-02.01",
+     "title": "Sign the AWS Business Associate Addendum and use eligible services only",
+     "detail": "Accept the AWS BAA in AWS Artifact for the organization and keep PHI only in HIPAA eligible services. Check each service against the current AWS HIPAA eligible services list.",
+     "done_when": "BAA accepted for all accounts that hold PHI, and a service list shows every PHI-handling service is eligible.",
+     "evidence": "AWS Artifact agreement screenshot; eligibility check table.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.308(b)(1)",
+      "HIPAA 164.314(a)"
+     ]
+    },
+    {
+     "code": "SEC-02.02",
+     "title": "Enable AWS Security Hub with the CIS and Foundational standards",
+     "detail": "Turn on Security Hub in all accounts and both Canadian regions with the CIS AWS Foundations Benchmark and AWS Foundational Security Best Practices standards, aggregated to the security account.",
+     "done_when": "Security Hub score of 90 percent or higher with a plan for remaining failed controls.",
+     "evidence": "Security Hub summary export.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "CIS AWS Foundations",
+      "SOC 2 CC7.1"
+     ]
+    },
+    {
+     "code": "SEC-02.03",
+     "title": "Enable GuardDuty, IAM Access Analyzer and Inspector",
+     "detail": "Turn on GuardDuty (including S3, RDS and runtime protection), Access Analyzer for external access and Inspector for EC2, ECR and Lambda vulnerabilities in all accounts.",
+     "done_when": "All three services enabled org-wide with findings routed to alerting (see LOG-01).",
+     "evidence": "Delegated admin screenshots.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC7.1",
+      "SOC 2 CC6.8",
+      "HIPAA 164.308(a)(1)(ii)(D)"
+     ]
+    },
+    {
+     "code": "SEC-02.04",
+     "title": "Put databases and workers in private subnets",
+     "detail": "Only load balancers and CloudFront are public. Databases, caches and workers sit in private subnets with no public IP. Use VPC endpoints for S3, KMS, Secrets Manager and Bedrock.",
+     "done_when": "No RDS instance or EC2 worker has a public IP; Security Hub public access checks pass.",
+     "evidence": "VPC diagram; Security Hub findings.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC6.6",
+      "HIPAA 164.312(e)(1)"
+     ]
+    },
+    {
+     "code": "SEC-02.05",
+     "title": "Block public S3 access at the account level",
+     "detail": "Turn on S3 Block Public Access for every account. Serve public assets only through CloudFront with origin access control.",
+     "done_when": "Account-level Block Public Access is on in all accounts.",
+     "evidence": "S3 account settings screenshot.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "CIS AWS Foundations",
+      "SOC 2 CC6.1"
+     ]
+    },
+    {
+     "code": "SEC-02.06",
+     "title": "Put a WAF and DDoS protection in front of public endpoints",
+     "detail": "Use AWS WAF with managed rule groups (core rule set, known bad inputs, IP reputation), rate limits on login and conversation APIs, and AWS Shield Standard. Consider Shield Advanced for large pharma launches.",
+     "done_when": "WAF is attached to every public CloudFront distribution and load balancer, with logging on.",
+     "evidence": "WAF configuration; logs sample.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC6.6",
+      "AWS Well-Architected Security Pillar"
+     ]
+    },
+    {
+     "code": "SEC-02.07",
+     "title": "Restrict security groups and remote admin",
+     "detail": "No security group allows 0.0.0.0/0 on SSH, RDP or database ports. Use AWS Systems Manager Session Manager for shell access with session logging instead of SSH keys.",
+     "done_when": "Config rule for unrestricted SSH and RDP is compliant; Session Manager logs exist.",
+     "evidence": "Config report; Session Manager log sample.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "CIS AWS Foundations",
+      "SOC 2 CC6.6"
+     ]
+    },
+    {
+     "code": "SEC-02.08",
+     "title": "Harden container and compute images",
+     "detail": "Build from minimal base images, run as non-root, scan images on push, rebuild weekly for patches, and use IMDSv2 only on EC2.",
+     "done_when": "Image scan shows no critical vulnerabilities older than 7 days; IMDSv2 required on all instances.",
+     "evidence": "ECR scan report; Config IMDSv2 rule.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "CIS Controls",
+      "SOC 2 CC7.1"
+     ]
+    },
+    {
+     "code": "SEC-02.09",
+     "title": "Limit regions to Canada with service control policies",
+     "detail": "Deny all regions except ca-central-1 and ca-west-1 (plus global services like IAM, CloudFront, Route 53) so PHI cannot be created elsewhere by mistake.",
+     "done_when": "A test resource creation in us-east-1 for a regional service is denied.",
+     "evidence": "SCP JSON; denied CloudTrail event.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 17",
+      "SOC 2 CC6.1"
+     ]
+    },
+    {
+     "code": "SEC-02.10",
+     "title": "Review hardening findings with a second person monthly",
+     "detail": "Each month a second engineer reviews Security Hub, GuardDuty and Inspector trends, closes or accepts findings, and logs decisions.",
+     "done_when": "Monthly review notes for the last three months.",
+     "evidence": "Review notes.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC4.1",
+      "SOC 2 CC7.1"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SEC-03",
+   "milestone": "M2",
+   "title": "Application security",
+   "summary": "The app and the AI agent are the front door for patients. Testing against OWASP ASVS and the OWASP Top 10 for LLM applications shows the agent cannot be tricked into leaking one patient's data to another.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "OWASP ASVS",
+    "OWASP LLM Top 10"
+   ],
+   "items": [
+    {
+     "code": "SEC-03.01",
+     "title": "Pick an OWASP ASVS 5.0 level and track requirements",
+     "detail": "Adopt ASVS 5.0 Level 2 as the target for the patient app, admin console and APIs. Track each applicable requirement as pass, fail or not applicable.",
+     "done_when": "ASVS tracking sheet is complete with owner and status per requirement.",
+     "evidence": "ASVS tracking sheet.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "OWASP ASVS",
+      "SOC 2 CC8.1"
+     ]
+    },
+    {
+     "code": "SEC-03.02",
+     "title": "Threat model the conversation and avatar flow",
+     "detail": "Run a STRIDE threat model on the data flow from ASSET-01, including LLM threats: prompt injection, data exfiltration via tools, cross-session memory leaks, jailbreaks producing medical advice, voice spoofing.",
+     "done_when": "Threat model document lists threats, mitigations and owners, reviewed by a second engineer.",
+     "evidence": "Threat model document with review sign-off.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC3.2",
+      "OWASP LLM Top 10",
+      "NIST SSDF"
+     ]
+    },
+    {
+     "code": "SEC-03.03",
+     "title": "Enforce tenant isolation in every data query",
+     "detail": "Apply tenant ID checks in the data access layer (for example row-level security in Postgres) and in vector stores or retrieval indexes so one client's documents and transcripts never appear in another's agent.",
+     "done_when": "Automated tests prove cross-tenant reads fail for API, database and retrieval layers.",
+     "evidence": "Test suite results.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.312(a)(1)",
+      "SOC 2 CC6.1",
+      "OWASP ASVS"
+     ]
+    },
+    {
+     "code": "SEC-03.04",
+     "title": "Strip or minimize PHI before sending to LLM providers",
+     "detail": "Send the LLM only what the conversation needs. Redact identifiers where possible (for example Amazon Comprehend Medical or a PII redaction step), and use providers with a BAA and zero data retention or no-training settings.",
+     "done_when": "Design note shows the redaction step and vendor retention settings, and a test transcript shows redacted fields in the provider request log.",
+     "evidence": "Design note; redacted request sample.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.502(b)",
+      "Law 25 s. 5",
+      "PIPEDA 4.4"
+     ]
+    },
+    {
+     "code": "SEC-03.05",
+     "title": "Defend against prompt injection and unsafe tool use",
+     "detail": "Treat all user input and retrieved content as untrusted. Restrict agent tools to an allow list, require server-side authorization on every tool call, and filter outputs for PHI of other users.",
+     "done_when": "Red team test set (see AI-04) of at least 50 injection prompts passes with no data leakage.",
+     "evidence": "Red team results.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "OWASP LLM Top 10"
+     ]
+    },
+    {
+     "code": "SEC-03.06",
+     "title": "Validate input and encode output",
+     "detail": "Use framework validation for all API inputs, parameterized queries, output encoding and a strict Content Security Policy for the web client.",
+     "done_when": "SAST shows no open injection findings and CSP header is present on all pages.",
+     "evidence": "SAST report; header scan.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "OWASP ASVS",
+      "SOC 2 CC8.1"
+     ]
+    },
+    {
+     "code": "SEC-03.07",
+     "title": "Secure sessions, tokens and recordings URLs",
+     "detail": "Use short-lived tokens, secure and HttpOnly cookies, and pre-signed S3 URLs for recordings and avatar video that expire within 15 minutes.",
+     "done_when": "Pre-signed URL expiry is set to 15 minutes or less; cookie flags verified.",
+     "evidence": "Code reference; browser header screenshot.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "OWASP ASVS",
+      "HIPAA 164.312(a)(1)"
+     ]
+    },
+    {
+     "code": "SEC-03.08",
+     "title": "Run dynamic scanning against staging every release",
+     "detail": "Run OWASP ZAP or a commercial DAST against staging on each release candidate and fix high findings before go-live.",
+     "done_when": "Last three releases have DAST reports with no open high findings.",
+     "evidence": "DAST reports.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC7.1"
+     ]
+    },
+    {
+     "code": "SEC-03.09",
+     "title": "Publish a vulnerability disclosure policy",
+     "detail": "Publish a security.txt file and a page explaining how researchers report issues, with a response time (for example acknowledge within 3 business days).",
+     "done_when": "security.txt is live at /.well-known/security.txt and the inbox is monitored.",
+     "evidence": "URL; test report acknowledgement.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3",
+      "NIST CSF 2.0 ID.RA"
+     ]
+    },
+    {
+     "code": "SEC-03.10",
+     "title": "Have a second engineer review security-sensitive code",
+     "detail": "Changes to auth, tenant isolation, encryption, logging of PHI and LLM data handling require review by a designated security reviewer.",
+     "done_when": "CODEOWNERS file assigns security reviewers to these paths and recent changes show their approval.",
+     "evidence": "CODEOWNERS file; pull request samples.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC8.1"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "LOG-01",
+   "milestone": "M2",
+   "title": "Logging, monitoring and alerting",
+   "summary": "Logs answer who saw which patient record and when, and alerts wake someone up before clients notice an outage. HIPAA requires audit controls and SOC 2 Type II auditors will sample the alerts.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "CIS AWS Foundations",
+    "NIST CSF 2.0"
+   ],
+   "items": [
+    {
+     "code": "LOG-01.01",
+     "title": "Enable an organization CloudTrail with log file validation",
+     "detail": "Create an organization trail for all accounts and regions, with log file validation, delivered to an S3 bucket in a separate log archive account with Object Lock and KMS encryption. Include S3 data events for Restricted buckets.",
+     "done_when": "Trail is multi-region, validation on, bucket in log archive account with Object Lock.",
+     "evidence": "CloudTrail configuration; bucket settings.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.312(b)",
+      "CIS AWS Foundations",
+      "SOC 2 CC7.2"
+     ]
+    },
+    {
+     "code": "LOG-01.02",
+     "title": "Log application access to patient data",
+     "detail": "Write an application audit log for every view, export, deletion and admin action on transcripts, recordings and avatar video: who, what record, when, from where, tenant. Make it append-only.",
+     "done_when": "Audit log entries appear for view, export and delete in a staging test and cannot be edited by app roles.",
+     "evidence": "Audit log sample; IAM policy showing no update or delete.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.312(b)",
+      "HIPAA 164.308(a)(1)(ii)(D)",
+      "SOC 2 CC7.2"
+     ]
+    },
+    {
+     "code": "LOG-01.03",
+     "title": "Keep PHI out of operational logs",
+     "detail": "Do not log transcript text, audio or prompts in CloudWatch or APM tools. Use structured logging with a redaction filter and test it.",
+     "done_when": "A log scan (for example Macie or a regex job) finds no transcript content in operational logs.",
+     "evidence": "Scan result; logging library configuration.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.502(b)",
+      "SOC 2 C1.1"
+     ]
+    },
+    {
+     "code": "LOG-01.04",
+     "title": "Set log retention periods",
+     "detail": "Keep security and audit logs at least 1 year online and longer in archive (6 years is a safe default for HIPAA documentation). Set CloudWatch log group retention explicitly; no group set to never expire by accident.",
+     "done_when": "All log groups have explicit retention; archive bucket lifecycle rules match the standard.",
+     "evidence": "Retention report.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.316(b)(2)(i)",
+      "SOC 2 CC7.2"
+     ]
+    },
+    {
+     "code": "LOG-01.05",
+     "title": "Alert on high-risk security events",
+     "detail": "Create EventBridge or SIEM alerts for root login, CloudTrail stop, IAM policy changes, KMS key deletion, Security Hub critical findings, GuardDuty high findings, bulk transcript export and access outside business hours.",
+     "done_when": "Each alert has been triggered once in a test and reached the on-call channel.",
+     "evidence": "Alert test log.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "CIS AWS Foundations",
+      "SOC 2 CC7.2",
+      "SOC 2 CC7.3"
+     ]
+    },
+    {
+     "code": "LOG-01.06",
+     "title": "Monitor service health with SLOs",
+     "detail": "Define SLOs for the conversation path (for example 99.9 percent monthly availability, first response under 2 seconds at p95) and alert on burn rate. Monitor LLM provider error rate and latency separately.",
+     "done_when": "SLO dashboard is live and burn-rate alerts are configured.",
+     "evidence": "Dashboard screenshot; alert rules.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 A1.1",
+      "AWS Well-Architected Reliability Pillar"
+     ]
+    },
+    {
+     "code": "LOG-01.07",
+     "title": "Run synthetic checks from outside AWS",
+     "detail": "Use CloudWatch Synthetics plus an external uptime service to run a full test conversation every 5 minutes and alert on failure.",
+     "done_when": "Synthetic checks run every 5 minutes and a forced failure pages on-call.",
+     "evidence": "Synthetics configuration; page record.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "SOC 2 A1.1"
+     ]
+    },
+    {
+     "code": "LOG-01.08",
+     "title": "Set up a paging on-call rotation",
+     "detail": "Use PagerDuty, Opsgenie or incident.io with a rotation of at least two people, acknowledgement target 15 minutes for Sev 1, and escalation to the CTO after 30 minutes.",
+     "done_when": "Rotation exists, escalation policy configured, and test pages acknowledged within target.",
+     "evidence": "Rotation screenshot; test page report.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC7.3",
+      "SOC 2 CC7.4"
+     ]
+    },
+    {
+     "code": "LOG-01.09",
+     "title": "Review audit logs on a schedule",
+     "detail": "Weekly review of privileged access and PHI export logs by the security lead; monthly sample of 20 PHI access events checked against support tickets.",
+     "done_when": "Review records exist for the last 12 weeks.",
+     "evidence": "Review log.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.308(a)(1)(ii)(D)",
+      "SOC 2 CC7.2"
+     ]
+    },
+    {
+     "code": "LOG-01.10",
+     "title": "Protect log integrity and access",
+     "detail": "Only the security role can read raw audit logs; nobody can delete them before retention ends (S3 Object Lock compliance mode on the archive).",
+     "done_when": "Delete attempt by an admin role fails in a test.",
+     "evidence": "Test record; bucket policy.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.312(c)(1)",
+      "SOC 2 CC7.2"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BCK-01",
+   "milestone": "M2",
+   "title": "Backups and restore testing",
+   "summary": "Backups answer the question \"what if you lose our data?\". Immutable copies in two Canadian regions, plus proof that restores actually work, mean a deletion, bug or ransomware attack costs minutes of data, not the whole patient history.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "Law 25",
+    "NIST SP 800-34",
+    "AWS Well-Architected"
+   ],
+   "items": [
+    {
+     "code": "BCK-01.01",
+     "title": "Write a backup policy with RPO per data type",
+     "detail": "Set recovery point objectives per tier: Tier 1 conversation state and transcripts RPO 15 minutes or less (continuous backup), Tier 2 client configuration and dashboards RPO 1 hour, Tier 3 internal tools RPO 24 hours. State retention (for example daily 35 days, weekly 12 weeks, monthly 12 months) aligned with the data retention schedule in ASSET-01.",
+     "done_when": "Approved policy lists every data store from the inventory with RPO, frequency, retention and owner.",
+     "evidence": "Approved backup policy.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.308(a)(7)(ii)(A)",
+      "SOC 2 A1.2",
+      "NIST SP 800-34"
+     ]
+    },
+    {
+     "code": "BCK-01.02",
+     "title": "Centralize backups in AWS Backup with tag-based plans",
+     "detail": "Use AWS Backup plans assigned by tag (for example backup-tier=1) for RDS/Aurora, DynamoDB, S3, EFS and EBS. Turn on continuous backup with point-in-time recovery for RDS, Aurora and DynamoDB, and S3 versioning on transcript and recording buckets.",
+     "done_when": "AWS Backup Audit Manager report shows every tagged Restricted resource protected by a plan, and PITR is on for all Tier 1 databases.",
+     "evidence": "Backup Audit Manager compliance report; backup plan JSON.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.308(a)(7)(ii)(A)",
+      "HIPAA 164.310(d)(2)(iv)",
+      "SOC 2 A1.2"
+     ]
+    },
+    {
+     "code": "BCK-01.03",
+     "title": "Copy backups to a second Canadian region",
+     "detail": "Add a cross-region copy rule from ca-central-1 (Montreal) to ca-west-1 (Calgary) for all Tier 1 and Tier 2 backups, encrypted with a KMS key that lives in ca-west-1. Keep all copies in Canada to meet client residency terms.",
+     "done_when": "Recovery points for each Tier 1 and Tier 2 resource exist in ca-west-1 and are no older than the RPO window allows.",
+     "evidence": "Backup vault listing in ca-west-1 with timestamps.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 A1.2",
+      "Law 25 s. 17",
+      "AWS Well-Architected Reliability Pillar"
+     ]
+    },
+    {
+     "code": "BCK-01.04",
+     "title": "Make backups immutable and isolated from production",
+     "detail": "Copy backups into a separate backup AWS account and lock the vault with AWS Backup Vault Lock in compliance mode (or a logically air-gapped vault) so no one, including root, can delete recovery points early. Check that the air-gapped vault feature is available in your target region before relying on it.",
+     "done_when": "Vault Lock compliance mode is active, minimum retention set, and a deletion attempt by an admin fails.",
+     "evidence": "Vault Lock configuration; failed deletion CloudTrail event.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 A1.2",
+      "SOC 2 CC6.1",
+      "NIST CSF 2.0 PR.DS-11"
+     ]
+    },
+    {
+     "code": "BCK-01.05",
+     "title": "Back up configuration, code and AI assets, not just databases",
+     "detail": "Include IaC state, container images (ECR replication to ca-west-1), Secrets Manager replicas, DNS zone exports, prompt and model configuration, retrieval indexes or the data to rebuild them, and avatar assets. Mirror Git repositories to a second provider weekly.",
+     "done_when": "Rebuild checklist lists each non-database asset with its backup location, and each location is verified.",
+     "evidence": "Asset backup checklist with verification dates.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 A1.2",
+      "HIPAA 164.308(a)(7)(ii)(A)"
+     ]
+    },
+    {
+     "code": "BCK-01.06",
+     "title": "Encrypt and restrict access to backups",
+     "detail": "Backups use KMS customer managed keys; only the backup role and the DR role can restore; restores into production need two-person approval.",
+     "done_when": "Backup vault access policy restricts restore to named roles and was reviewed by a second person.",
+     "evidence": "Vault access policy; review note.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.312(a)(2)(iv)",
+      "SOC 2 CC6.1"
+     ]
+    },
+    {
+     "code": "BCK-01.07",
+     "title": "Alert on failed or missed backup jobs",
+     "detail": "Send AWS Backup job state changes (FAILED, EXPIRED, ABORTED) and copy job failures to the on-call channel through EventBridge and SNS. Track a backup success rate above 99 percent.",
+     "done_when": "A forced backup failure in staging raises an alert, and the monthly backup report shows success rate.",
+     "evidence": "Alert test; monthly backup report.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 A1.2",
+      "SOC 2 CC7.2"
+     ]
+    },
+    {
+     "code": "BCK-01.08",
+     "title": "Run a monthly restore test of one Tier 1 data store",
+     "detail": "Each month restore a randomly chosen Tier 1 backup (alternating database point-in-time restore and S3 object version restore) into an isolated restore account, run integrity checks (row counts, checksums, sample transcript readable) and record time taken. AWS Backup restore testing can automate this.",
+     "done_when": "12 monthly restore records per year, each with restore time, data age achieved and integrity result.",
+     "evidence": "Restore test log or AWS Backup restore testing report.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.308(a)(7)(ii)(D)",
+      "SOC 2 A1.3",
+      "NIST SP 800-34"
+     ]
+    },
+    {
+     "code": "BCK-01.09",
+     "title": "Run a quarterly cross-region restore drill",
+     "detail": "Every quarter restore the full Tier 1 data set from the ca-west-1 copies into ca-west-1 and confirm the application can read it. Measure actual recovery time against the RTO in DR-01.",
+     "done_when": "Four drill reports per year show achieved RPO and restore time within target, or a fix ticket for each miss.",
+     "evidence": "Drill reports with timings and fix tickets.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "SOC 2 A1.3",
+      "HIPAA 164.308(a)(7)(ii)(D)"
+     ]
+    },
+    {
+     "code": "BCK-01.10",
+     "title": "Test recovery from a ransomware or malicious deletion scenario",
+     "detail": "Twice a year, simulate an attacker with admin rights deleting production data and attempting to delete backups. Confirm the locked vault survives and data can be restored to a known clean point.",
+     "done_when": "Scenario report shows backups were not deletable and restore succeeded to a point before the simulated attack.",
+     "evidence": "Scenario report.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "SOC 2 A1.3",
+      "NIST CSF 2.0 RC.RP"
+     ]
+    },
+    {
+     "code": "BCK-01.11",
+     "title": "Handle backups in data deletion requests",
+     "detail": "Document how backups are treated when a client ends a contract or a patient asks for deletion: data ages out of backups by the retention date, is never restored into active use, and the client is told the backup expiry date. Per-tenant keys allow crypto-shredding.",
+     "done_when": "Procedure is approved and referenced in client contracts and privacy notices.",
+     "evidence": "Procedure; contract clause reference.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 23",
+      "PIPEDA 4.5.3",
+      "SOC 2 C1.2"
+     ]
+    },
+    {
+     "code": "BCK-01.12",
+     "title": "Independently verify restore evidence each quarter",
+     "detail": "A person who did not run the restores reviews the restore logs, checks timings against RPO and RTO, and signs off. Findings go to QC-02.",
+     "done_when": "Quarterly signed review exists for the last two quarters.",
+     "evidence": "Signed review.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC4.1",
+      "SOC 2 A1.3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DR-01",
+   "milestone": "M2",
+   "title": "Disaster recovery and business continuity",
+   "summary": "This is the direct answer to \"what happens if you crash?\". Clear recovery time and data loss targets, a second Canadian region ready to take over, tested failover and a public status page show a pharma client how fast patients get service back.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "NIST SP 800-34",
+    "NIST CSF 2.0",
+    "AWS Well-Architected"
+   ],
+   "items": [
+    {
+     "code": "DR-01.01",
+     "title": "Run a business impact analysis",
+     "detail": "For each service tier from ASSET-01, estimate the impact of downtime on patients, clients and revenue at 1 hour, 4 hours, 24 hours and 72 hours, and the maximum tolerable downtime. Include dependencies on AWS, LLM, speech and avatar vendors.",
+     "done_when": "BIA is approved and lists maximum tolerable downtime and dependencies per tier.",
+     "evidence": "BIA document with approval.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "NIST SP 800-34",
+      "HIPAA 164.308(a)(7)(ii)(E)",
+      "SOC 2 CC9.1"
+     ]
+    },
+    {
+     "code": "DR-01.02",
+     "title": "Set and publish RTO and RPO targets per tier",
+     "detail": "Suggested starting targets: Tier 1 patient conversation path RTO 1 hour and RPO 15 minutes for a regional outage, RTO 15 minutes for a single Availability Zone loss; Tier 2 client dashboards and transcripts RTO 4 hours and RPO 1 hour; Tier 3 internal tools RTO 24 hours and RPO 24 hours. Put the agreed numbers in the DR plan and the trust center.",
+     "done_when": "Targets are approved by the CEO, match what drills achieve, and appear in client-facing documents.",
+     "evidence": "DR plan section with targets; trust center page.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 A1.2",
+      "NIST SP 800-34",
+      "AWS Well-Architected Reliability Pillar"
+     ]
+    },
+    {
+     "code": "DR-01.03",
+     "title": "Run production across at least two Availability Zones",
+     "detail": "Use Multi-AZ RDS or Aurora with replicas in another AZ, at least two tasks or instances per service spread across AZs behind a load balancer, and multi-AZ caches. This covers the most common failures with no manual action.",
+     "done_when": "Architecture review shows no single-AZ component on the Tier 1 path, and an AZ failure test (for example AWS Fault Injection Service) keeps service up.",
+     "evidence": "Architecture diagram; FIS experiment report.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 A1.2",
+      "AWS Well-Architected Reliability Pillar"
+     ]
+    },
+    {
+     "code": "DR-01.04",
+     "title": "Choose a regional DR strategy using ca-west-1",
+     "detail": "Pick from the AWS DR options: backup and restore, pilot light, warm standby or multi-site active/active. For an RTO of 1 hour, use pilot light or warm standby in ca-west-1 (Calgary): Aurora Global Database or cross-region read replica, replicated container images and secrets, IaC ready to scale up, Route 53 health-check failover.",
+     "done_when": "Strategy decision is recorded with cost, and the ca-west-1 environment can be brought up from IaC.",
+     "evidence": "Architecture decision record; IaC for DR region.",
+     "kind": "do",
+     "effort": "L",
+     "refs": [
+      "SOC 2 A1.2",
+      "HIPAA 164.308(a)(7)(ii)(B)",
+      "AWS Well-Architected Reliability Pillar"
+     ]
+    },
+    {
+     "code": "DR-01.05",
+     "title": "Plan for AI vendor outages",
+     "detail": "Document what happens if the LLM, speech-to-text, text-to-speech or avatar provider goes down: fallback model or provider (with its own BAA and Canadian region where possible), text-only mode without avatar, a safe message with a phone number or human handoff. Test switching.",
+     "done_when": "Fallback runbook exists and a test switched to the fallback within the Tier 1 RTO with safety guardrails still on.",
+     "evidence": "Runbook; test record.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC9.1",
+      "SOC 2 A1.2"
+     ]
+    },
+    {
+     "code": "DR-01.06",
+     "title": "Write the disaster recovery plan and runbooks",
+     "detail": "Write a DR plan with activation criteria, who declares a disaster, roles, contact tree, step-by-step failover and failback runbooks, and communication templates. Keep a copy outside AWS (for example printed and in a separate cloud drive).",
+     "done_when": "Plan is approved, stored in two places, and every runbook step names a command or console action.",
+     "evidence": "DR plan; runbooks; storage locations.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.308(a)(7)(ii)(B)",
+      "NIST SP 800-34",
+      "SOC 2 CC7.5"
+     ]
+    },
+    {
+     "code": "DR-01.07",
+     "title": "Define emergency mode operations",
+     "detail": "Describe how the company keeps protecting PHI during an outage or disaster: no unencrypted workarounds, no copying data to personal devices, access logging stays on in the DR region.",
+     "done_when": "Emergency mode section is in the DR plan and covered in training.",
+     "evidence": "Plan section; training record.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.308(a)(7)(ii)(C)"
+     ]
+    },
+    {
+     "code": "DR-01.08",
+     "title": "Run a regional failover drill twice a year",
+     "detail": "Fail the Tier 1 path over from ca-central-1 to ca-west-1 in a staging copy (or production in a maintenance window), measure time to service and data loss, then fail back.",
+     "done_when": "Two drill reports per year with measured RTO and RPO within targets, or fix tickets for misses.",
+     "evidence": "Drill reports.",
+     "kind": "qa",
+     "effort": "L",
+     "refs": [
+      "HIPAA 164.308(a)(7)(ii)(D)",
+      "SOC 2 A1.3",
+      "NIST SP 800-34"
+     ]
+    },
+    {
+     "code": "DR-01.09",
+     "title": "Run a yearly tabletop exercise for business continuity",
+     "detail": "Walk through scenarios with leadership: AWS regional outage, key staff unavailable, LLM vendor suspends the account, office loss. Record decisions and gaps.",
+     "done_when": "Tabletop report with attendees, gaps and owners exists for the last 12 months.",
+     "evidence": "Tabletop report.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC9.1",
+      "NIST CSF 2.0 RC.RP"
+     ]
+    },
+    {
+     "code": "DR-01.10",
+     "title": "Publish a status page with update rules",
+     "detail": "Host a public or client-only status page outside your AWS account (for example Atlassian Statuspage, Instatus or Better Stack). Post a first update within 30 minutes of a confirmed Sev 1 outage and every 60 minutes until resolved, then a post-incident summary within 5 business days.",
+     "done_when": "Status page is live, subscribers can sign up, and the last outage shows updates within the stated times.",
+     "evidence": "Status page URL; incident history.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3",
+      "SOC 2 A1.1"
+     ]
+    },
+    {
+     "code": "DR-01.11",
+     "title": "Prepare client outage communication templates",
+     "detail": "Write email templates for outage start, update, resolved, and root cause summary, in English and French. Keep a client contact list (technical and executive) outside the main systems.",
+     "done_when": "Templates approved and contact list updated in the last quarter.",
+     "evidence": "Templates; contact list review date.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3",
+      "Law 25"
+     ]
+    },
+    {
+     "code": "DR-01.12",
+     "title": "Cover key-person and staffing continuity",
+     "detail": "Make sure at least two people can run each runbook, hold production access and reach vendors. Keep vendor support plans (for example AWS Business or Enterprise Support) active.",
+     "done_when": "Skills matrix shows two trained people per critical runbook; support plan confirmed.",
+     "evidence": "Skills matrix; support plan screenshot.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC9.1",
+      "NIST SP 800-34"
+     ]
+    },
+    {
+     "code": "DR-01.13",
+     "title": "Review and update the DR plan after drills and changes",
+     "detail": "Update the plan within 30 days after any drill, real incident or major architecture change, and review it at least once a year.",
+     "done_when": "Plan change log shows updates after each drill and a yearly review.",
+     "evidence": "Plan version history.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.308(a)(7)(ii)(D)",
+      "SOC 2 A1.3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IR-01",
+   "milestone": "M2",
+   "title": "Incident response and breach notification",
+   "summary": "When something goes wrong, clients need to hear from you fast and regulators may need to be told. A practiced plan with clear clocks for Law 25, PIPEDA, HIPAA and client contracts limits harm to patients and protects trust.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "Law 25",
+    "PIPEDA",
+    "NIST SP 800-61r3"
+   ],
+   "items": [
+    {
+     "code": "IR-01.01",
+     "title": "Write an incident response plan aligned with NIST SP 800-61r3",
+     "detail": "Cover preparation, detection, analysis, containment, eradication, recovery and lessons learned, organized around the NIST CSF 2.0 functions as in SP 800-61 Rev. 3. Include security incidents, privacy incidents, outages and AI safety incidents (for example the agent giving harmful medical advice).",
+     "done_when": "Plan is approved, versioned and lists incident types, severity levels and roles.",
+     "evidence": "Approved incident response plan.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.308(a)(6)",
+      "SOC 2 CC7.3",
+      "SOC 2 CC7.4",
+      "NIST SP 800-61r3"
+     ]
+    },
+    {
+     "code": "IR-01.02",
+     "title": "Define severity levels with response times",
+     "detail": "For example Sev 1: PHI exposure confirmed or suspected, or Tier 1 down; acknowledge 15 minutes, incident commander assigned 30 minutes. Sev 2: partial outage or contained security event; acknowledge 1 hour. Sev 3: minor, next business day.",
+     "done_when": "Severity table is in the plan and in the paging tool.",
+     "evidence": "Plan section; paging tool configuration.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC7.3",
+      "NIST SP 800-61r3"
+     ]
+    },
+    {
+     "code": "IR-01.03",
+     "title": "Assign incident roles and a contact tree",
+     "detail": "Name the incident commander, technical lead, communications lead, privacy officer, legal counsel and an executive sponsor, each with a backup. Pre-arrange outside help: breach counsel, forensics firm and cyber insurer hotline.",
+     "done_when": "Contact tree with phone numbers is stored outside company systems and tested quarterly.",
+     "evidence": "Contact tree; retainer letters or insurer contact.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC7.4",
+      "HIPAA 164.308(a)(6)(ii)"
+     ]
+    },
+    {
+     "code": "IR-01.04",
+     "title": "Keep a Law 25 confidentiality incident register",
+     "detail": "Record every confidentiality incident involving personal information (unauthorized access, use, disclosure or loss), whether or not it is serious. Capture the content required by the Regulation respecting confidentiality incidents: description, dates, number of people, risk of serious injury assessment, notices sent and measures taken. Keep entries at least 5 years and give a copy to the CAI on request.",
+     "done_when": "Register exists, every privacy incident since go-live is entered, and the retention rule is set.",
+     "evidence": "Register export.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 3.8",
+      "Regulation respecting confidentiality incidents"
+     ]
+    },
+    {
+     "code": "IR-01.05",
+     "title": "Assess risk of serious injury and notify the CAI and individuals promptly",
+     "detail": "For a Québec incident, the privacy officer assesses sensitivity of the information, anticipated consequences and likelihood of misuse. Health information is highly sensitive, so exposure of transcripts will usually meet the threshold. If there is a risk of serious injury, notify the Commission d'accès à l'information (using its online form) and the affected people promptly; you may notify the CAI first and complete details later.",
+     "done_when": "Assessment template exists, the CAI form link and notice templates (French and English) are in the plan, and the decision record is required for every register entry.",
+     "evidence": "Assessment template; notice templates.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "Law 25 s. 3.5",
+      "Law 25 s. 3.7",
+      "Regulation respecting confidentiality incidents"
+     ]
+    },
+    {
+     "code": "IR-01.06",
+     "title": "Apply PIPEDA breach of security safeguards rules",
+     "detail": "For personal information under federal jurisdiction, if a breach creates a real risk of significant harm, report to the Office of the Privacy Commissioner of Canada and notify affected individuals as soon as feasible, and notify other organizations that can reduce harm. Keep a record of every breach, significant or not, for 24 months.",
+     "done_when": "PIPEDA assessment and OPC report steps are in the plan, and the breach record meets the 24-month rule.",
+     "evidence": "Plan section; breach record.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "PIPEDA s. 10.1",
+      "Breach of Security Safeguards Regulations"
+     ]
+    },
+    {
+     "code": "IR-01.07",
+     "title": "Apply HIPAA breach notification timelines for US data",
+     "detail": "Where the company is a business associate, notify the covered entity without unreasonable delay and no later than 60 calendar days after discovery (most BAAs require much faster). Covered entities notify individuals within 60 days, HHS within 60 days for 500 or more people (or yearly for fewer than 500), and media for more than 500 residents of a state. Use the four-factor risk assessment to decide if an incident is a breach.",
+     "done_when": "HIPAA decision tree and templates are in the plan, and every BAA's notice deadline is listed.",
+     "evidence": "Decision tree; BAA deadline table.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.402",
+      "HIPAA 164.404",
+      "HIPAA 164.408",
+      "HIPAA 164.410"
+     ]
+    },
+    {
+     "code": "IR-01.08",
+     "title": "Track contractual notice deadlines for every client",
+     "detail": "Pharma and hospital contracts commonly require notice of a suspected or confirmed security incident within 24 to 72 hours, sometimes with named contacts and required content. Build a table of every client's deadline, contact and format, and use the shortest one as the default clock.",
+     "done_when": "Table covers all active contracts and the incident runbook starts the shortest clock at detection.",
+     "evidence": "Client notice deadline table.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3",
+      "SOC 2 CC7.4"
+     ]
+    },
+    {
+     "code": "IR-01.09",
+     "title": "Prepare forensic readiness and evidence handling",
+     "detail": "Know how to snapshot affected EBS volumes, isolate instances, preserve CloudTrail and application audit logs, and keep a chain of custody. Pre-create an isolated forensics account.",
+     "done_when": "Forensics runbook exists and a staging test captured a snapshot and logs with chain of custody record.",
+     "evidence": "Runbook; test record.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC7.4",
+      "NIST SP 800-61r3"
+     ]
+    },
+    {
+     "code": "IR-01.10",
+     "title": "Write playbooks for the likeliest incidents",
+     "detail": "Short playbooks for: leaked API key or LLM key, transcript exposed to wrong tenant, compromised staff account, ransomware, AWS region outage, LLM vendor breach, harmful AI response or adverse event reported in a conversation (link to AI-03).",
+     "done_when": "At least seven playbooks exist, each with first-hour steps and a notification checklist.",
+     "evidence": "Playbooks.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC7.4",
+      "NIST SP 800-61r3"
+     ]
+    },
+    {
+     "code": "IR-01.11",
+     "title": "Run incident tabletop exercises twice a year",
+     "detail": "Use a realistic scenario (for example a transcript bucket misconfigured public for 3 days with Québec and US patients). Practice the Law 25, PIPEDA, HIPAA and client notice decisions with the clock running.",
+     "done_when": "Two exercise reports per year with timings, decisions and fixes.",
+     "evidence": "Exercise reports.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.308(a)(6)(ii)",
+      "SOC 2 CC7.4",
+      "SOC 2 CC9.1"
+     ]
+    },
+    {
+     "code": "IR-01.12",
+     "title": "Hold a post-incident review for every Sev 1 and Sev 2",
+     "detail": "Within 5 business days write a blameless review with timeline, root cause, impact, notifications made and corrective actions tracked in QC-02. Share a client version where required.",
+     "done_when": "Every Sev 1 and Sev 2 in the period has a review and tracked corrective actions.",
+     "evidence": "Post-incident reviews; CAPA tickets.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC7.5",
+      "HIPAA 164.308(a)(6)(ii)"
+     ]
+    },
+    {
+     "code": "IR-01.13",
+     "title": "Check that all notification records are complete",
+     "detail": "Quarterly, a second person (privacy officer or outside counsel) checks the Law 25 register, PIPEDA breach record and HIPAA log against the incident tickets for completeness.",
+     "done_when": "Signed quarterly check with no missing entries.",
+     "evidence": "Signed check.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 3.8",
+      "PIPEDA s. 10.3",
+      "SOC 2 CC4.1"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "AICPA 2017 Trust Services Criteria (with revised points of focus, 2022)",
+   "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+   "used_for": "SOC 2 CC and A1 criteria references"
+  },
+  {
+   "title": "HHS HIPAA Security Rule (45 CFR Part 164 Subpart C)",
+   "url": "https://www.hhs.gov/hipaa/for-professionals/security/index.html",
+   "used_for": "Security Rule safeguards, contingency plan, audit controls"
+  },
+  {
+   "title": "HHS Breach Notification Rule",
+   "url": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html",
+   "used_for": "60-day notice timelines, 500-person threshold, business associate notice"
+  },
+  {
+   "title": "HHS HIPAA regulatory initiatives (Security Rule NPRM status)",
+   "url": "https://www.hhs.gov/hipaa/for-professionals/regulatory-initiatives",
+   "used_for": "NPRM status; final rule not published as of Dec 2026"
+  },
+  {
+   "title": "Fierce Healthcare: Feds push back HIPAA security rule overhaul to July 2027",
+   "url": "https://www.fiercehealthcare.com/health-tech/feds-push-back-hipaa-security-rule-overhaul-july-2027",
+   "used_for": "Time-sensitive NPRM date"
+  },
+  {
+   "title": "Regulation respecting confidentiality incidents (CQLR c. A-2.1, r. 3.1)",
+   "url": "https://www.legisquebec.gouv.qc.ca/en/document/cr/A-2.1,%20r.%203.1",
+   "used_for": "Content of CAI notice, individual notice and register"
+  },
+  {
+   "title": "Act respecting the protection of personal information in the private sector (CQLR c. P-39.1)",
+   "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1",
+   "used_for": "Law 25 s. 3.1, 3.2, 3.5, 3.7, 3.8, 17"
+  },
+  {
+   "title": "Quebec.ca: Incident de confidentialite",
+   "url": "https://www.quebec.ca/gouvernement/travailler-gouvernement/normes-gouvernance-pratiques-internes/protection-des-renseignements-personnels/incident-de-confidentialite",
+   "used_for": "Notify CAI promptly, complete details later"
+  },
+  {
+   "title": "OPC: What you need to know about mandatory reporting of breaches of security safeguards",
+   "url": "https://www.priv.gc.ca/en/privacy-topics/privacy-for-businesses/privacy-breaches-at-your-business/gd_pb_201810/",
+   "used_for": "RROSH, OPC report, 24-month breach record"
+  },
+  {
+   "title": "Breach of Security Safeguards Regulations (SOR/2018-64)",
+   "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2018-64/page-1.html",
+   "used_for": "Report and record content"
+  },
+  {
+   "title": "NIST SP 800-61 Rev. 3 (April 2025)",
+   "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+   "used_for": "Incident response aligned to CSF 2.0"
+  },
+  {
+   "title": "NIST Cybersecurity Framework 2.0",
+   "url": "https://www.nist.gov/cyberframework",
+   "used_for": "GV, ID, PR, DE, RS, RC function references"
+  },
+  {
+   "title": "NIST SP 800-34 Rev. 1 Contingency Planning Guide",
+   "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+   "used_for": "BIA, RTO, RPO, maximum tolerable downtime, plan testing"
+  },
+  {
+   "title": "AWS: Disaster recovery options in the cloud",
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+   "used_for": "Backup and restore, pilot light, warm standby, multi-site"
+  },
+  {
+   "title": "AWS Well-Architected Reliability Pillar",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html",
+   "used_for": "Multi-AZ, DR objectives, testing"
+  },
+  {
+   "title": "AWS Backup logically air-gapped vault",
+   "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/logicallyairgappedvault.html",
+   "used_for": "Immutable backups, compliance mode, regional availability caveat"
+  },
+  {
+   "title": "AWS Backup: logically air-gapped vault in six more Regions (July 2026)",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/07/aws-backup-logically-air-gapped-vault-regions/",
+   "used_for": "Canada West availability (conflicts with docs page; verify)"
+  },
+  {
+   "title": "Architecting for HIPAA Security and Compliance on AWS",
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/architecting-hipaa-security-and-compliance-on-aws/welcome.html",
+   "used_for": "BAA, eligible services, encryption and logging on AWS"
+  },
+  {
+   "title": "CIS Amazon Web Services Foundations Benchmark",
+   "url": "https://www.cisecurity.org/benchmark/amazon_web_services",
+   "used_for": "Root MFA, CloudTrail, S3 public access, security group checks"
+  },
+  {
+   "title": "OWASP ASVS (5.0.0, May 2025)",
+   "url": "https://owasp.org/www-project-application-security-verification-standard/",
+   "used_for": "Application security requirement levels"
+  },
+  {
+   "title": "OWASP Top 10 for LLM Applications",
+   "url": "https://genai.owasp.org/llm-top-10/",
+   "used_for": "Prompt injection and LLM data leakage threats"
+  }
+ ]
+}

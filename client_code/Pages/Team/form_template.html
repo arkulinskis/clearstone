@@ -1,0 +1,107 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap">
+      <div class="cs-head">
+        <div class="grow">
+          <anvil-component type="Label" name="title" prop:text="Team and access" prop:role='["cs-title"]'></anvil-component>
+          <anvil-component type="Label" name="sub" prop:role='["cs-sub"]'></anvil-component>
+        </div>
+      </div>
+
+      <div class="tm-grid">
+        <div class="tm-main">
+          <section class="cs-panel">
+            <div class="cs-panel-head">
+              <h2 class="cs-h2">Members</h2>
+              <anvil-component type="Label" name="member_count" prop:role='["fine-print"]'></anvil-component>
+            </div>
+            <anvil-component type="RepeatingPanel" name="members_panel" prop:item_template="Clearstone.Items.MemberRow" prop:role='["cs-rows", "tm-rows"]'></anvil-component>
+          </section>
+
+          <section class="cs-panel" anvil:name="invite_part">
+            <div class="cs-panel-head"><h2 class="cs-h2">Invite someone</h2></div>
+            <div class="cs-panel-body">
+              <p class="cs-muted tm-intro">You get a code to send them. They sign in to Clearstone, choose Join a workspace and enter it. Leave the email empty to make a code anyone can use once.</p>
+              <div class="tm-invite-form">
+                <label class="ui-field"><span>Their email <em>(optional)</em></span>
+                  <anvil-component type="TextBox" name="email_box" prop:type="email" prop:placeholder="name@company.com"></anvil-component>
+                </label>
+                <label class="ui-field"><span>Role</span>
+                  <anvil-component type="DropDown" name="invite_role_box"></anvil-component>
+                </label>
+              </div>
+              <anvil-component type="CheckBox" name="invite_approve_box" prop:text="Can approve (verify items and sign off checklists)"></anvil-component>
+              <div class="ui-row tm-invite-actions">
+                <anvil-component type="Button" name="invite_button" prop:text="Create invite code" prop:role='["btn", "btn-primary", "ic-plus"]'></anvil-component>
+              </div>
+              <div class="tm-code-box" anvil:name="code_part">
+                <span>Send this code:</span>
+                <anvil-component type="Label" name="new_code" prop:role='["tm-new-code"]'></anvil-component>
+                <anvil-component type="Button" name="copy_button" prop:text="Copy code" prop:role='["btn", "btn-sm", "ic-copy"]'></anvil-component>
+              </div>
+            </div>
+          </section>
+
+          <section class="cs-panel" anvil:name="invites_part">
+            <div class="cs-panel-head"><h2 class="cs-h2">Waiting invites</h2></div>
+            <anvil-component type="RepeatingPanel" name="invites_panel" prop:item_template="Clearstone.Items.InviteRow" prop:role='["cs-rows", "tm-rows"]'></anvil-component>
+            <div class="cs-empty" anvil:name="no_invites"><p>No invites waiting. Codes disappear from here once someone uses them.</p></div>
+          </section>
+
+          <section class="cs-panel" anvil:name="settings_part">
+            <div class="cs-panel-head"><h2 class="cs-h2">Workspace settings</h2></div>
+            <div class="cs-panel-body ui-stack">
+              <label class="ui-field"><span>Workspace name</span>
+                <anvil-component type="TextBox" name="org_name_box"></anvil-component>
+              </label>
+              <label class="ui-field"><span>What you sell <em>(one or two sentences)</em></span>
+                <anvil-component type="TextArea" name="product_box" prop:height="80"></anvil-component>
+              </label>
+              <label class="ui-field"><span>Where it runs</span>
+                <anvil-component type="DropDown" name="stack_box"></anvil-component>
+              </label>
+              <fieldset class="tm-regions">
+                <legend>Where your patients or clients are</legend>
+                <div class="tm-region-boxes">
+                  <anvil-component type="CheckBox" name="reg_canada" prop:text="Canada"></anvil-component>
+                  <anvil-component type="CheckBox" name="reg_quebec" prop:text="Quebec"></anvil-component>
+                  <anvil-component type="CheckBox" name="reg_ontario" prop:text="Ontario"></anvil-component>
+                  <anvil-component type="CheckBox" name="reg_us" prop:text="United States"></anvil-component>
+                  <anvil-component type="CheckBox" name="reg_europe" prop:text="Europe"></anvil-component>
+                </div>
+              </fieldset>
+              <div class="ui-row">
+                <anvil-component type="Button" name="save_org_button" prop:text="Save settings" prop:role='["btn", "btn-primary"]'></anvil-component>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="tm-side">
+          <section class="cs-panel">
+            <div class="cs-panel-head"><h2 class="cs-h2">Who can do what</h2></div>
+            <div class="cs-panel-body">
+              <dl class="tm-roles">
+                <dt>Owner</dt><dd>Everything, including making other owners. Owners can always approve. A workspace keeps at least one owner.</dd>
+                <dt>Admin</dt><dd>Manages members, invites, clients and what is in scope. Approves only when given the approve right.</dd>
+                <dt>Contributor</dt><dd>Ticks items, adds evidence, notes and answers. Approves only when given the approve right.</dd>
+                <dt>Viewer</dt><dd>Reads everything, changes nothing. Good for auditors and the deal team.</dd>
+              </dl>
+              <h3 class="cs-h3 tm-approve-h">The approve right</h3>
+              <p class="tm-approve-p">A person with it verifies items someone else ticked (a second pair of eyes) and signs off or reopens checklists. Nobody verifies their own tick.</p>
+              <p class="tm-approve-p"><strong>Removing someone's approve right keeps everything they already approved.</strong> Sign-offs keep the approver's name and time, and the audit log records the change.</p>
+            </div>
+          </section>
+
+          <section class="cs-panel">
+            <div class="cs-panel-head"><h2 class="cs-h2">Leave this workspace</h2></div>
+            <div class="cs-panel-body">
+              <p class="cs-muted tm-intro">You lose access straight away. Your past ticks and approvals stay in the record. The only owner has to make someone else an owner first.</p>
+              <anvil-component type="Button" name="leave_button" prop:text="Leave workspace" prop:role='["btn", "btn-danger", "ic-logout"]'></anvil-component>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

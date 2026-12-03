@@ -1,0 +1,39 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap">
+      <div class="cs-head">
+        <div class="grow">
+          <anvil-component type="Label" name="title" prop:text="Audit log" prop:role='["cs-title"]'></anvil-component>
+          <p class="cs-sub">Every change in this workspace, newest first: ticks, verifications, sign-offs, scope changes, answers and access changes. Entries are only ever added, never edited or deleted.</p>
+        </div>
+        <div class="ui-row">
+          <anvil-component type="Button" name="verify_button" prop:text="Verify the chain" prop:role='["btn", "ic-shield"]'></anvil-component>
+          <anvil-component type="Button" name="export_button" prop:text="Export CSV" prop:role='["btn", "ic-download"]'></anvil-component>
+        </div>
+      </div>
+
+      <anvil-component type="Label" name="verify_result" prop:role='["msg-note"]' prop:visible="false"></anvil-component>
+
+      <details class="lg-how">
+        <summary>How the chain proves nothing was changed</summary>
+        <p>Each entry stores a SHA-256 fingerprint of its own contents (number, time, person, action, target, detail) together with the fingerprint of the entry before it. Changing or deleting any old entry breaks every fingerprint after it. Verify the chain recomputes all of them from the first entry and tells you whether they still match.</p>
+      </details>
+
+      <div class="lg-tools">
+        <label class="ui-field lg-search"><span>Search the log</span>
+          <anvil-component type="TextBox" name="search_box" prop:placeholder="A person, an action or a code such as SEC-01"></anvil-component>
+        </label>
+        <anvil-component type="Button" name="search_button" prop:text="Search" prop:role='["btn", "ic-search"]'></anvil-component>
+      </div>
+      <anvil-component type="Label" name="count" prop:role='["fine-print", "lg-count"]'></anvil-component>
+
+      <div class="cs-panel lg-table">
+        <div class="lg-tr lg-th" aria-hidden="true"><span>No.</span><span>Time</span><span>Who</span><span>Action</span><span>Target</span><span>Detail</span></div>
+        <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="Clearstone.Items.AuditRow" prop:role='["cs-rows", "lg-rows"]'></anvil-component>
+        <div class="cs-empty" anvil:name="empty">
+          <anvil-component type="Label" name="empty_text" prop:role='["lg-empty-text"]'></anvil-component>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

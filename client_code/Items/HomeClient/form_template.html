@@ -1,0 +1,12 @@
+<div class="cs-item">
+<a class="hm-cl" anvil:name="link" href="#clients">
+  <span class="hm-cl-main">
+    <anvil-component type="Label" name="name" prop:role='["hm-cl-name", "cs-wrap"]' bind:text="self.item['name']"></anvil-component>
+    <anvil-component type="Label" name="meta" prop:role='["fine-print"]'></anvil-component>
+  </span>
+  <span class="hm-cl-side">
+    <anvil-component type="Clearstone.Components.Meter" name="meter" prop:label="Client readiness"></anvil-component>
+    <anvil-component type="Label" name="pct" prop:role='["cs-num"]'></anvil-component>
+  </span>
+</a>
+</div>

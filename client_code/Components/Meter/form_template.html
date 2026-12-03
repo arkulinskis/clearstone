@@ -1,0 +1,23 @@
+---
+custom_component: true
+properties:
+  - name: value
+    type: number
+    default_value: 0
+    description: Percent done, 0 to 100
+    default_binding_prop: true
+  - name: tone
+    type: string
+    default_value: brand
+    description: brand, good, warn or stone
+  - name: label
+    type: string
+    default_value: Progress
+    description: What the meter measures (read out by screen readers)
+toolbox_item:
+  title: Meter
+  group: Clearstone
+help_text: |
+  A thin ledger-style progress bar. value = percent (0-100); tone colours the fill.
+---
+<div class="cs-meter-wrap"><div class="cs-meter" anvil:name="track" role="meter" aria-valuemin="0" aria-valuemax="100"><span class="cs-meter-fill" anvil:name="fill"></span></div></div>

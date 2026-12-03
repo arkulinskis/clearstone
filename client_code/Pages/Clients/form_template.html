@@ -1,0 +1,33 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap">
+      <div class="cs-head">
+        <div class="grow">
+          <anvil-component type="Label" name="title" prop:text="Clients" prop:role='["cs-title"]'></anvil-component>
+          <p class="cs-sub">Each client you sell to gets its own copy of four checklists: their security questionnaire, the contracts, the go-live plan and ongoing operations. Everything else comes from your global plan.</p>
+        </div>
+        <div class="ui-row cl-head-actions">
+          <anvil-component type="CheckBox" name="archived_box" prop:text="Show archived"></anvil-component>
+          <anvil-component type="Button" name="add_button" prop:text="Add a client" prop:role='["btn", "btn-primary", "ic-plus"]'></anvil-component>
+        </div>
+      </div>
+
+      <div class="cs-stats cl-stats" anvil:name="stats">
+        <div class="cs-stat"><anvil-component type="Label" name="s_count" prop:role='["cs-big"]'></anvil-component><anvil-component type="Label" name="s_count_label" prop:role='["fine-print"]'></anvil-component></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_soon" prop:role='["cs-big"]'></anvil-component><span>go live in the next 30 days</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_global" prop:role='["cs-big"]'></anvil-component><span>global plan done (half of every client's readiness)</span></div>
+      </div>
+
+      <anvil-component type="RepeatingPanel" name="clients_panel" prop:item_template="Clearstone.Items.ClientCard" prop:role='["cl-grid"]'></anvil-component>
+
+      <div class="ui-empty cl-empty" anvil:name="empty">
+        <i class="ic ic-building"></i>
+        <h2>No clients yet</h2>
+        <p>Add the pharma brand, hospital or charity you are selling to. Each one gets its own security questionnaire, contracts, go-live and ongoing-ops checklists, and a readiness number you can show the deal team.</p>
+        <anvil-component type="Label" name="empty_viewer" prop:role='["fine-print"]' prop:text="Ask an owner or admin of this workspace to add clients."></anvil-component>
+      </div>
+
+      <p class="fine-print cl-rule"><i class="ic ic-info"></i> A client's readiness is half its own four checklists and half your global plan, because buyers judge both the work for them and your company as a whole.</p>
+    </div>
+  </anvil-block>
+</anvil-form>

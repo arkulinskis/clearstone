@@ -1,0 +1,92 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap rp-page">
+      <div class="cs-head">
+        <div class="grow">
+          <anvil-component type="Label" name="title" prop:text="Readiness report" prop:role='["cs-title"]'></anvil-component>
+          <anvil-component type="Label" name="org_line" prop:role='["cs-sub"]'></anvil-component>
+        </div>
+        <div class="ui-row cs-noprint">
+          <anvil-component type="Button" name="print_button" prop:text="Print or save as PDF" prop:role='["btn", "btn-primary", "ic-print"]'></anvil-component>
+        </div>
+      </div>
+
+      <div class="cs-stats rp-stats">
+        <div class="cs-stat"><anvil-component type="Label" name="s_pct" prop:role='["cs-big"]'></anvil-component><span>of applicable items done</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_complete" prop:role='["cs-big"]'></anvil-component><anvil-component type="Label" name="s_complete_label" prop:role='["fine-print"]'></anvil-component></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_signed" prop:role='["cs-big"]'></anvil-component><span>checklists signed off</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_verified" prop:role='["cs-big"]'></anvil-component><anvil-component type="Label" name="s_verified_label" prop:role='["fine-print"]'></anvil-component></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_questions" prop:role='["cs-big"]'></anvil-component><anvil-component type="Label" name="s_questions_label" prop:role='["fine-print"]'></anvil-component></div>
+      </div>
+      <p class="rp-rule"><i class="ic ic-stamp"></i> A signed-off checklist counts as fully done in this report; its items stay open in the plan. Checklists marked not applicable are left out of every number and listed below with their reasons.</p>
+
+      <section class="cs-panel cs-gap">
+        <div class="cs-panel-head"><h2 class="cs-h2">Milestones</h2></div>
+        <div class="cs-panel-body">
+          <div class="rp-tr rp-ms rp-th" aria-hidden="true"><span>Milestone</span><span>Checklists</span><span>Sign-offs</span><span>Done</span></div>
+          <anvil-component type="RepeatingPanel" name="ms_panel" prop:item_template="Clearstone.Items.ReportMilestone" prop:role='["cs-rows", "rp-rows"]'></anvil-component>
+        </div>
+      </section>
+
+      <section class="cs-panel">
+        <div class="cs-panel-head"><h2 class="cs-h2">Frameworks</h2></div>
+        <div class="cs-panel-body">
+          <p class="cs-muted rp-intro">Progress on the checklists tagged with each framework. This shows preparation, not certification.</p>
+          <div class="rp-tr rp-fw rp-th" aria-hidden="true"><span>Framework</span><span>Checklists</span><span>Items</span><span>Done</span></div>
+          <anvil-component type="RepeatingPanel" name="fw_panel" prop:item_template="Clearstone.Items.ReportFramework" prop:role='["cs-rows", "rp-rows"]'></anvil-component>
+          <anvil-component type="Label" name="fw_empty" prop:role='["fine-print"]' prop:text="No framework has a checklist in scope yet."></anvil-component>
+        </div>
+      </section>
+
+      <section class="cs-panel">
+        <div class="cs-panel-head"><h2 class="cs-h2">Clients</h2></div>
+        <div class="cs-panel-body">
+          <p class="cs-muted rp-intro">Readiness is half each client's own four checklists and half the global plan.</p>
+          <anvil-component type="RepeatingPanel" name="cl_panel" prop:item_template="Clearstone.Items.ReportClient" prop:role='["cs-rows", "rp-rows"]'></anvil-component>
+          <anvil-component type="Label" name="cl_empty" prop:role='["fine-print"]' prop:text="No active clients yet."></anvil-component>
+        </div>
+      </section>
+
+      <section class="cs-panel">
+        <div class="cs-panel-head"><h2 class="cs-h2">Sign-off register</h2></div>
+        <div class="cs-panel-body">
+          <p class="cs-muted rp-intro">Every checklist a person with the approve right signed off, newest first.</p>
+          <div class="rp-tr rp-so rp-th" aria-hidden="true"><span>Checklist</span><span>Signed by</span><span>Note</span></div>
+          <anvil-component type="RepeatingPanel" name="so_panel" prop:item_template="Clearstone.Items.ReportSignoff" prop:role='["cs-rows", "rp-rows"]'></anvil-component>
+          <anvil-component type="Label" name="so_empty" prop:role='["fine-print"]' prop:text="Nothing has been signed off yet."></anvil-component>
+        </div>
+      </section>
+
+      <section class="cs-panel">
+        <div class="cs-panel-head"><h2 class="cs-h2">Out of scope</h2></div>
+        <div class="cs-panel-body">
+          <anvil-component type="RepeatingPanel" name="sc_panel" prop:item_template="Clearstone.Items.ReportScope" prop:role='["cs-rows", "rp-rows"]'></anvil-component>
+          <anvil-component type="Label" name="sc_empty" prop:role='["fine-print"]' prop:text="Every checklist in the global plan is in scope."></anvil-component>
+        </div>
+      </section>
+
+      <section class="cs-panel">
+        <div class="cs-panel-head"><h2 class="cs-h2">Buyer questions</h2></div>
+        <div class="cs-panel-body">
+          <anvil-component type="Label" name="q_line" prop:role='["rp-intro"]'></anvil-component>
+          <anvil-component type="RepeatingPanel" name="theme_panel" prop:item_template="Clearstone.Items.ReportTheme" prop:role='["rp-themes"]'></anvil-component>
+        </div>
+      </section>
+
+      <section class="cs-panel" anvil:name="stack_part">
+        <div class="cs-panel-head"><h2 class="cs-h2">Known gaps in your stack</h2></div>
+        <div class="cs-panel-body">
+          <anvil-component type="Label" name="stack_name" prop:role='["cs-h3"]'></anvil-component>
+          <anvil-component type="Label" name="stack_summary" prop:role='["rp-intro"]'></anvil-component>
+          <anvil-component type="RepeatingPanel" name="gap_panel" prop:item_template="Clearstone.Items.ReportGap" prop:role='["cs-rows", "rp-rows"]'></anvil-component>
+          <anvil-component type="Label" name="gap_empty" prop:role='["fine-print"]' prop:text="No known gaps listed for this stack."></anvil-component>
+        </div>
+      </section>
+
+      <footer class="rp-foot">
+        <anvil-component type="Label" name="foot" prop:role='["fine-print"]'></anvil-component>
+        <p class="rp-foot-note">Made with Clearstone. Numbers come from the workspace's checklists at the time above; the audit log holds every change behind them.</p>
+      </footer>
+    </div>
+  </anvil-block>
+</anvil-form>

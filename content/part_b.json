@@ -1,0 +1,2050 @@
+{
+ "checklists": [
+  {
+   "code": "QA-01",
+   "milestone": "M3",
+   "title": "Test strategy and automation",
+   "summary": "A written test strategy and automated tests on every change mean bugs are caught before patients or pharma clients see them. Buyers ask how you know a release works; this is the answer.",
+   "frameworks": [
+    "ISO 9001",
+    "ISO 13485",
+    "IEC 62304",
+    "GAMP 5",
+    "SOC 2"
+   ],
+   "items": [
+    {
+     "code": "QA-01.01",
+     "title": "Write a risk-based test strategy for the whole product",
+     "detail": "Write a 3 to 6 page test strategy: scope, test levels (unit, integration, API, end-to-end, conversational), who tests what, tools, entry and exit criteria, and how test depth scales with risk (borrow the GAMP 5 idea of scaling effort to patient and data risk). Store it in source control next to the code.",
+     "done_when": "Strategy is approved by the engineering lead and the QA owner, versioned, and reviewed at least once a year.",
+     "evidence": "Link to the strategy document with approval record and version history.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "ISO 9001 8.1",
+      "GAMP 5",
+      "SOC 2 CC8.1"
+     ]
+    },
+    {
+     "code": "QA-01.02",
+     "title": "Rate every feature by risk and map tests to risk",
+     "detail": "Keep a risk register of features (for example: PHI capture, consent flow, escalation to a human, adverse event capture, avatar speech). Rate each as high, medium or low on patient harm and data exposure, and require more test types for high-risk features. Use ISO 14971 style severity and likelihood as a guide only.",
+     "done_when": "Every high-risk feature has at least unit, integration and end-to-end tests linked to it in a traceability table.",
+     "evidence": "Risk register and traceability matrix (feature to requirement to test ID).",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "ISO 13485 7.1",
+      "IEC 62304 5.1",
+      "GAMP 5"
+     ]
+    },
+    {
+     "code": "QA-01.03",
+     "title": "Keep requirements traceable to tests",
+     "detail": "Give each user story or requirement an ID and reference it in test names or tags (for example @REQ-123). Generate a traceability report in CI that lists requirements without tests.",
+     "done_when": "CI report shows 100 percent of high-risk requirements and at least 80 percent of all requirements linked to a passing test.",
+     "evidence": "Latest CI traceability report export.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "IEC 62304 5.7",
+      "ISO 13485 7.3.6"
+     ]
+    },
+    {
+     "code": "QA-01.04",
+     "title": "Run unit and integration tests on every pull request",
+     "detail": "Configure CI (GitHub Actions, GitLab CI or similar) to run unit and integration tests on every pull request and block merge on failure using branch protection. Track line and branch coverage with a floor (for example 70 percent overall, 85 percent for PHI and safety modules).",
+     "done_when": "Branch protection blocks merge when tests fail or coverage drops below the floor; shown on a sample PR.",
+     "evidence": "Screenshot of branch protection rules and a CI run with coverage report.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC8.1",
+      "ISO 9001 8.5.1"
+     ]
+    },
+    {
+     "code": "QA-01.05",
+     "title": "Automate end-to-end tests for the critical patient journeys",
+     "detail": "Use Playwright or Cypress to automate the top 10 to 20 journeys: start conversation, consent, language switch EN/FR, speak and type PHI, escalation to a human, crisis keyword handling, session end, data deletion request. Run them on every merge to main and nightly against staging.",
+     "done_when": "Critical journey suite runs green on main for 10 consecutive days with fewer than 2 percent flaky reruns.",
+     "evidence": "Test suite repo path, nightly run history, flaky test dashboard.",
+     "kind": "qa",
+     "effort": "L",
+     "refs": [
+      "ISO 9001 8.6",
+      "SOC 2 CC8.1"
+     ]
+    },
+    {
+     "code": "QA-01.06",
+     "title": "Build a conversational regression set for the AI agent",
+     "detail": "Keep a versioned set of at least 200 scripted patient prompts with expected behaviours (answer, refuse, escalate, capture adverse event) in English and French. Run it on every prompt, model or retrieval change and compare against the last approved baseline. Details of model evaluation live in AI-04.",
+     "done_when": "Regression run is required in CI for any change to prompts, model version or knowledge base, and results are attached to the release.",
+     "evidence": "Regression set file, last 3 run reports with pass rates.",
+     "kind": "qa",
+     "effort": "L",
+     "refs": [
+      "GAMP 5",
+      "IEC 62304 5.6"
+     ]
+    },
+    {
+     "code": "QA-01.07",
+     "title": "Test APIs and integrations with contract tests",
+     "detail": "Write contract tests (Pact, Schemathesis or OpenAPI validation) for every external integration: speech-to-text, text-to-speech, avatar rendering, LLM provider, CRM or EHR hand-off. Mock vendors in CI and run live smoke tests against vendor sandboxes nightly.",
+     "done_when": "Each integration has a contract test and a nightly live smoke test with alerting on failure.",
+     "evidence": "Integration test list, nightly smoke test results.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC8.1",
+      "SOC 2 PI1.2"
+     ]
+    },
+    {
+     "code": "QA-01.08",
+     "title": "Use synthetic data only in tests, never real PHI",
+     "detail": "Generate test patients with a synthetic data tool (for example Synthea or Faker with a health profile) and ban production data in dev, CI and staging. Add a CI secret and PHI scanner (for example gitleaks plus a regex set for health card numbers) to catch leaks in fixtures.",
+     "done_when": "Written rule exists, scanner runs in CI, and a quarterly spot check of test databases finds no real personal information.",
+     "evidence": "Test data policy, scanner config, spot check record signed by a second person.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.502(b)",
+      "Law 25 s. 3.3",
+      "PIPEDA 4.4",
+      "SOC 2 C1.1"
+     ]
+    },
+    {
+     "code": "QA-01.09",
+     "title": "Include security tests in the pipeline",
+     "detail": "Run SAST (Semgrep or CodeQL), dependency scanning (Dependabot or Snyk) and a weekly DAST scan (OWASP ZAP baseline) against staging. Fail the build on critical findings. Full application security program lives in SEC-03.",
+     "done_when": "Pipeline fails on critical SAST or dependency findings; weekly DAST report is reviewed and tickets exist for every high finding.",
+     "evidence": "CI config, last DAST report, linked tickets.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC7.1",
+      "SOC 2 CC8.1",
+      "HIPAA 164.308(a)(8)"
+     ]
+    },
+    {
+     "code": "QA-01.10",
+     "title": "Track test results and quality metrics every sprint",
+     "detail": "Publish a one-page quality dashboard each sprint: pass rate, flaky tests, coverage, escaped defects (found in production), mean time to fix. Review it in the sprint retro.",
+     "done_when": "Dashboard exists for the last 3 sprints and action items from it are tracked in the backlog.",
+     "evidence": "Dashboard link or exports, retro notes.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "ISO 9001 9.1",
+      "ISO 13485 8.4"
+     ]
+    },
+    {
+     "code": "QA-01.11",
+     "title": "Validate the test tools you rely on",
+     "detail": "List tools that decide if a release passes (CI, test runner, coverage tool, evaluation harness). For each, record version, purpose and a simple check that it fails when it should (for example a deliberately broken test). This is the GAMP 5 and ISO 13485 idea of validating software used in the quality system.",
+     "done_when": "Tool list exists with a dated fitness check for each tool, redone on major version upgrades.",
+     "evidence": "Tool validation log.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "ISO 13485 4.1.6",
+      "GAMP 5"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "QA-02",
+   "milestone": "M3",
+   "title": "Environments and release management",
+   "summary": "Separate environments and controlled releases mean a bad change is caught in staging, rolled out carefully and rolled back in minutes. This answers the pharma question: what happens if an update breaks something?",
+   "frameworks": [
+    "SOC 2",
+    "ISO 9001",
+    "IEC 62304",
+    "GAMP 5",
+    "HIPAA"
+   ],
+   "items": [
+    {
+     "code": "QA-02.01",
+     "title": "Run separate dev, staging and production environments",
+     "detail": "Use separate AWS accounts (AWS Organizations) for dev, staging and production, all in ca-central-1 or ca-west-1 for Canadian data. Staging mirrors production configuration through the same infrastructure as code with only size differences.",
+     "done_when": "Three accounts exist, built from the same Terraform or CDK modules, and a config drift check shows no unexplained differences.",
+     "evidence": "AWS Organizations screenshot, IaC repo link, drift report.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC8.1",
+      "HIPAA 164.308(a)(4)"
+     ]
+    },
+    {
+     "code": "QA-02.02",
+     "title": "Restrict production access and keep PHI out of lower environments",
+     "detail": "Only on-call engineers get production access, through SSO with just-in-time elevation. Dev and staging hold synthetic data only. Block network paths from lower environments to production data stores.",
+     "done_when": "Access review shows production access limited to named people; staging data store scan finds no real personal information.",
+     "evidence": "IAM access review export, network policy, data scan record.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC6.1",
+      "SOC 2 CC6.3",
+      "HIPAA 164.308(a)(4)(ii)(B)",
+      "PIPEDA 4.7"
+     ]
+    },
+    {
+     "code": "QA-02.03",
+     "title": "Write a release procedure with defined gates",
+     "detail": "Document the release flow: PR review, CI green, staging deploy, automated regression, QC sign-off (QC-01), production deploy, post-deploy checks. State which gates can never be skipped (tests, second-person review, security scan).",
+     "done_when": "Procedure approved and every release in the last 30 days shows all mandatory gates in the pipeline log.",
+     "evidence": "Release procedure document, pipeline logs for sample releases.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC8.1",
+      "ISO 9001 8.6",
+      "IEC 62304 5.8"
+     ]
+    },
+    {
+     "code": "QA-02.04",
+     "title": "Deploy only through the pipeline, never by hand",
+     "detail": "All production changes, including infrastructure and configuration, go through CI/CD with infrastructure as code. Remove console write access for humans in production except a sealed break-glass role that alerts on use.",
+     "done_when": "CloudTrail shows no manual production changes in the last 30 days outside logged break-glass events.",
+     "evidence": "CloudTrail query results, break-glass role policy and alert config.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC8.1",
+      "SOC 2 CC6.8"
+     ]
+    },
+    {
+     "code": "QA-02.05",
+     "title": "Version every release and keep release notes",
+     "detail": "Tag each release with a semantic version, generate a changelog, and record the model version, prompt version and knowledge base version used by the AI agent. Keep release records for at least 6 years to match HIPAA documentation retention.",
+     "done_when": "Each production release has a tag, notes and a recorded AI component version set.",
+     "evidence": "Release list with notes, sample release record.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "IEC 62304 5.8",
+      "HIPAA 164.316(b)(2)",
+      "GAMP 5"
+     ]
+    },
+    {
+     "code": "QA-02.06",
+     "title": "Use progressive rollout with feature flags",
+     "detail": "Ship risky changes behind feature flags (LaunchDarkly, Unleash or AWS AppConfig) and roll out by client or percentage (for example 5, 25, 100 percent) while watching error rate and escalation rate.",
+     "done_when": "Flag tool in use, and at least one recent risky change shows a staged rollout with metrics checked at each step.",
+     "evidence": "Flag configuration and rollout record.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC8.1"
+     ]
+    },
+    {
+     "code": "QA-02.07",
+     "title": "Test and time the rollback",
+     "detail": "Write a rollback runbook for application, database migration and AI model or prompt changes. Rehearse it each quarter in staging and time it; target under 15 minutes for app rollback.",
+     "done_when": "Quarterly rehearsal record shows rollback completed within target.",
+     "evidence": "Runbook and rehearsal log with timings.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC8.1",
+      "SOC 2 A1.2"
+     ]
+    },
+    {
+     "code": "QA-02.08",
+     "title": "Make database migrations backward compatible",
+     "detail": "Use expand and contract migrations so the previous app version still works after a migration. Test each migration against a copy of production schema with synthetic data before release.",
+     "done_when": "Migration checklist used on every PR that changes schema, with a passing migration test.",
+     "evidence": "Migration checklist template, sample PR.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC8.1"
+     ]
+    },
+    {
+     "code": "QA-02.09",
+     "title": "Run smoke tests right after every production deploy",
+     "detail": "Run an automated post-deploy smoke test (health checks, login, one synthetic conversation in EN and FR, escalation path) and auto-roll back if it fails.",
+     "done_when": "Pipeline shows a post-deploy smoke stage on every production release with auto-rollback configured.",
+     "evidence": "Pipeline definition and run history.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC7.1",
+      "SOC 2 CC8.1"
+     ]
+    },
+    {
+     "code": "QA-02.10",
+     "title": "Handle emergency changes with after-the-fact review",
+     "detail": "Define an emergency change path (for example hotfix during an incident) with a lighter gate, but require a second-person review within 2 business days and a link to the incident ticket.",
+     "done_when": "Every emergency change in the last quarter has a retrospective review signed by a second person.",
+     "evidence": "Emergency change log with review sign-offs.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC8.1",
+      "ISO 9001 8.5.6"
+     ]
+    },
+    {
+     "code": "QA-02.11",
+     "title": "Tell clients about releases that change what patients see",
+     "detail": "Agree with each client which changes need advance notice (for example new medical content, new language, changed escalation rules) and send notes at least 5 business days before release. Keep a maintenance window calendar.",
+     "done_when": "Client notification rule is documented and the last 3 qualifying releases have sent notices.",
+     "evidence": "Notification template and sent notices.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3",
+      "ISO 9001 8.5.6"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "QA-03",
+   "milestone": "M3",
+   "title": "Performance, load and reliability testing",
+   "summary": "Load and failure tests prove the avatar agent stays fast and available when a campaign or hospital launch sends a spike of patients. This is the evidence behind any uptime promise in a contract.",
+   "frameworks": [
+    "SOC 2",
+    "ISO 9001",
+    "HIPAA"
+   ],
+   "items": [
+    {
+     "code": "QA-03.01",
+     "title": "Set service level objectives for speed and uptime",
+     "detail": "Define SLOs per user journey, for example: 99.9 percent monthly availability, first avatar response under 2 seconds at p95, speech round trip under 1.5 seconds at p95, error rate under 1 percent. Base contract SLAs on these, with a safety margin.",
+     "done_when": "SLOs are documented, measured on a live dashboard and agreed with product and sales.",
+     "evidence": "SLO document and dashboard link.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 A1.1",
+      "SOC 2 CC7.2"
+     ]
+    },
+    {
+     "code": "QA-03.02",
+     "title": "Model expected load per client",
+     "detail": "For each client estimate peak concurrent sessions, sessions per day and seasonal peaks (for example awareness month campaigns). Add a 3x headroom target for the load test.",
+     "done_when": "Capacity model exists and is updated at every new client onboarding.",
+     "evidence": "Capacity model spreadsheet.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 A1.1"
+     ]
+    },
+    {
+     "code": "QA-03.03",
+     "title": "Run a load test at expected peak before each major release",
+     "detail": "Use k6, Locust or Gatling to simulate peak concurrent conversations end to end, including STT, LLM and TTS calls (use vendor test endpoints or recorded mocks to avoid cost and rate limits). Compare p95 latency and errors against the SLOs.",
+     "done_when": "Load test report for the latest major release meets SLOs at expected peak.",
+     "evidence": "Load test script and report.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "SOC 2 A1.1",
+      "ISO 9001 8.6"
+     ]
+    },
+    {
+     "code": "QA-03.04",
+     "title": "Run stress and soak tests",
+     "detail": "Stress test to 3x peak to find the breaking point and see that the system degrades gracefully (queue or polite busy message, never data loss). Run an 8 to 24 hour soak test to find memory leaks and connection exhaustion.",
+     "done_when": "Reports show the breaking point, the failure mode and no data loss; soak test shows stable memory.",
+     "evidence": "Stress and soak reports with graphs.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "SOC 2 A1.1",
+      "SOC 2 A1.2"
+     ]
+    },
+    {
+     "code": "QA-03.05",
+     "title": "Test vendor rate limits and quotas",
+     "detail": "List rate limits and quotas for each AI vendor (LLM tokens per minute, TTS characters, avatar streams) and AWS service quotas. Test what happens when a limit is hit and raise quotas ahead of launches.",
+     "done_when": "Quota register exists, each limit has tested fallback behaviour, and alerts fire at 80 percent of quota.",
+     "evidence": "Quota register, alert config, test notes.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "SOC 2 A1.1",
+      "SOC 2 CC9.2"
+     ]
+    },
+    {
+     "code": "QA-03.06",
+     "title": "Design and test fallbacks when an AI vendor is down",
+     "detail": "Define degraded modes: switch to a backup LLM region or provider, fall back from avatar video to voice or text, show a safe message with a human contact number. Test each fallback by blocking the vendor in staging.",
+     "done_when": "Each critical vendor has a tested fallback, and the patient always gets a safe message and a human contact path.",
+     "evidence": "Fallback design note and test records.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "SOC 2 A1.2",
+      "HIPAA 164.308(a)(7)(ii)(C)"
+     ]
+    },
+    {
+     "code": "QA-03.07",
+     "title": "Run chaos experiments in staging",
+     "detail": "Use AWS Fault Injection Service to kill instances, add latency and fail an Availability Zone in staging once a quarter. Confirm auto-recovery and alerts work.",
+     "done_when": "Quarterly chaos run recorded with findings turned into tickets.",
+     "evidence": "FIS experiment templates and run log.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "SOC 2 A1.2",
+      "SOC 2 CC7.5"
+     ]
+    },
+    {
+     "code": "QA-03.08",
+     "title": "Set performance budgets for the client app",
+     "detail": "Set budgets for page weight, Largest Contentful Paint under 2.5 seconds and Interaction to Next Paint under 200 ms on a mid-range phone on 4G. Check with Lighthouse CI on each PR.",
+     "done_when": "Lighthouse CI runs on PRs and fails when budgets are exceeded.",
+     "evidence": "Lighthouse CI config and sample report.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "ISO 9001 8.6"
+     ]
+    },
+    {
+     "code": "QA-03.09",
+     "title": "Monitor real user performance in production",
+     "detail": "Collect real user metrics (latency per step, dropped calls, audio quality) without capturing PHI in the telemetry. Alert when SLOs burn too fast (error budget burn rate alerts).",
+     "done_when": "SLO burn alerts exist and telemetry payloads have been reviewed to contain no PHI.",
+     "evidence": "Alert rules and telemetry field review record.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC7.2",
+      "HIPAA 164.312(b)"
+     ]
+    },
+    {
+     "code": "QA-03.10",
+     "title": "Review reliability each month",
+     "detail": "Hold a 30 minute monthly reliability review: SLO results, incidents, near misses, capacity for the next quarter. Record decisions.",
+     "done_when": "Minutes exist for the last 3 months with tracked actions.",
+     "evidence": "Meeting notes.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 A1.1",
+      "ISO 9001 9.3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "QA-04",
+   "milestone": "M3",
+   "title": "Accessibility and language (WCAG 2.2 AA, French for Québec)",
+   "summary": "Patients with disabilities and French-speaking Quebecers must be able to use the agent fully. WCAG 2.2 AA and Québec's Charter of the French language are increasingly written into hospital and pharma contracts.",
+   "frameworks": [
+    "WCAG 2.2",
+    "AODA",
+    "Accessible Canada Act",
+    "Charter of the French language"
+   ],
+   "items": [
+    {
+     "code": "QA-04.01",
+     "title": "Adopt WCAG 2.2 Level AA as the written target",
+     "detail": "State in the quality policy that all patient-facing screens meet WCAG 2.2 AA (W3C Recommendation, October 2023). Note that Ontario's AODA rule for websites still names WCAG 2.0 AA, so meeting 2.2 AA also covers it.",
+     "done_when": "Policy states the target and is referenced in the definition of done.",
+     "evidence": "Policy text and definition of done.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "WCAG 2.2",
+      "AODA O. Reg. 191/11 s. 14"
+     ]
+    },
+    {
+     "code": "QA-04.02",
+     "title": "Run automated accessibility checks in CI",
+     "detail": "Add axe-core (via Playwright or jest-axe) to the end-to-end suite and fail builds on serious or critical violations for every patient-facing page and state (consent, chat, error, escalation).",
+     "done_when": "CI blocks merges on serious or critical axe findings.",
+     "evidence": "CI config and a recent axe report.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "WCAG 2.2"
+     ]
+    },
+    {
+     "code": "QA-04.03",
+     "title": "Test manually with keyboard and screen readers",
+     "detail": "Before each major release test the critical journeys with keyboard only, NVDA on Windows, VoiceOver on iOS and TalkBack on Android. Check the new 2.2 criteria: 2.4.11 Focus Not Obscured, 2.5.7 Dragging Movements, 2.5.8 Target Size (Minimum), 3.2.6 Consistent Help, 3.3.7 Redundant Entry, 3.3.8 Accessible Authentication.",
+     "done_when": "Manual test record for the latest major release covers all critical journeys with zero open blockers.",
+     "evidence": "Manual accessibility test log.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "WCAG 2.2 2.4.11",
+      "WCAG 2.2 2.5.8",
+      "WCAG 2.2 3.3.8"
+     ]
+    },
+    {
+     "code": "QA-04.04",
+     "title": "Caption the avatar and offer a text alternative to voice",
+     "detail": "Show live captions for everything the avatar says, offer a text chat mode with the same features, and let users pause or stop avatar motion and audio. Avoid autoplaying audio without a control.",
+     "done_when": "Captions and text mode work in both EN and FR, and audio control exists on first screen.",
+     "evidence": "Screenshots or recording of captions, text mode and audio control.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "WCAG 2.2 1.2.4",
+      "WCAG 2.2 1.4.2",
+      "WCAG 2.2 2.2.2"
+     ]
+    },
+    {
+     "code": "QA-04.05",
+     "title": "Write content in plain language for patients",
+     "detail": "Target a grade 6 to 8 reading level for patient-facing English and French text, with medical terms explained. Check with a readability tool and a human reviewer.",
+     "done_when": "Readability scores recorded for all fixed patient-facing text, and outliers rewritten or justified.",
+     "evidence": "Readability report.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "WCAG 2.2 3.1.5"
+     ]
+    },
+    {
+     "code": "QA-04.06",
+     "title": "Publish an accessibility statement and feedback route",
+     "detail": "Publish a statement with the conformance level, known gaps, date of last audit and a way to report barriers (email and phone), with a response target.",
+     "done_when": "Statement is live in EN and FR and linked from the app footer.",
+     "evidence": "Statement URL.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "WCAG 2.2",
+      "Accessible Canada Act"
+     ]
+    },
+    {
+     "code": "QA-04.07",
+     "title": "Get an independent accessibility audit each year",
+     "detail": "Have an external accessibility tester (ideally including people who use assistive technology) audit the patient journeys against WCAG 2.2 AA once a year and after major redesigns. Produce a conformance report (VPAT or ACR) for buyers.",
+     "done_when": "Audit report and ACR dated within 12 months, with remediation tickets for every failure.",
+     "evidence": "Audit report, ACR, ticket list.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": [
+      "WCAG 2.2"
+     ]
+    },
+    {
+     "code": "QA-04.08",
+     "title": "Make the full product available in French for Québec users",
+     "detail": "Ship a complete French version of every patient-facing and client-facing screen, message, email, document and the avatar's spoken output. Under the Charter of the French language, software sold in Québec must be available in French where a French version exists, and Bill 96 tightened these rules (some in force June 1, 2025).",
+     "done_when": "French coverage report shows 100 percent of strings translated and the French UI and voice are functionally equal to English.",
+     "evidence": "i18n coverage report, French demo recording.",
+     "kind": "do",
+     "effort": "L",
+     "refs": [
+      "Charter of the French language s. 52.1",
+      "Charter of the French language"
+     ]
+    },
+    {
+     "code": "QA-04.09",
+     "title": "Serve and inform Québec consumers in French by default",
+     "detail": "For Québec users, default to French or offer a clear language choice before the conversation starts, and keep French as prominent as any other language. Contracts of adhesion and terms for Québec customers must be offered in French first (Bill 96, in force June 1, 2023).",
+     "done_when": "Québec sessions start in French or with a language choice; Québec terms, privacy notice and consent text exist in French.",
+     "evidence": "Screenshots of language selection and French legal texts.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "Charter of the French language s. 55",
+      "Law 25 s. 8"
+     ]
+    },
+    {
+     "code": "QA-04.10",
+     "title": "Have French content reviewed by a qualified translator",
+     "detail": "Use a certified translator (for example OTTIAQ member) or medical translator for health content, plus a native-speaker review of avatar speech pronunciation and tone. Never ship machine translation of clinical content without human review. Clinical sign-off happens in QC-03.",
+     "done_when": "Every French clinical text has a recorded translator and reviewer name and date.",
+     "evidence": "Translation log with reviewer sign-off.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": [
+      "Charter of the French language"
+     ]
+    },
+    {
+     "code": "QA-04.11",
+     "title": "Test French and English equally in regression",
+     "detail": "Run the end-to-end and conversational regression suites in both languages, including French accents in names, Québec French speech recognition, and language switching mid-conversation.",
+     "done_when": "CI shows both language suites passing for the latest release.",
+     "evidence": "CI run reports for EN and FR suites.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "Charter of the French language"
+     ]
+    },
+    {
+     "code": "QA-04.12",
+     "title": "Check internal tools for French where Québec staff use them",
+     "detail": "If you have staff in Québec, list work tools and documents they must use and check French versions are available. Since June 1, 2025 more francization duties apply to businesses with 25 or more employees in Québec; get legal advice on your status.",
+     "done_when": "Work tool language inventory done and legal advice recorded for your headcount.",
+     "evidence": "Inventory and legal memo.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "Charter of the French language"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "QC-01",
+   "milestone": "M3",
+   "title": "Release verification and sign-off",
+   "summary": "No release reaches patients until a second qualified person checks it against agreed criteria. This maker-checker rule is what auditors and pharma quality teams look for first.",
+   "frameworks": [
+    "ISO 9001",
+    "ISO 13485",
+    "IEC 62304",
+    "GAMP 5",
+    "SOC 2"
+   ],
+   "items": [
+    {
+     "code": "QC-01.01",
+     "title": "Separate the maker and the checker for every release",
+     "detail": "The person who built a change cannot be the only reviewer or the release approver. Enforce with CODEOWNERS and required reviews (at least one reviewer who is not the author) and a separate release approver role.",
+     "done_when": "Branch protection requires a non-author approval, and the release log shows a different approver than the author for all sampled releases.",
+     "evidence": "Branch protection settings, sample of 10 release records.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC8.1",
+      "ISO 9001 8.6",
+      "ISO 13485 7.3.5"
+     ]
+    },
+    {
+     "code": "QC-01.02",
+     "title": "Write release acceptance criteria",
+     "detail": "Define objective release criteria: all mandatory tests pass, no open critical or high defects, conversational regression at or above baseline, accessibility checks pass, security scan has no criticals, release notes written, clinical content approved where changed.",
+     "done_when": "Criteria are documented and used as a checklist in every release ticket.",
+     "evidence": "Release criteria document and a filled release checklist.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "ISO 9001 8.6",
+      "IEC 62304 5.8",
+      "GAMP 5"
+     ]
+    },
+    {
+     "code": "QC-01.03",
+     "title": "Sign off each production release in a recorded release record",
+     "detail": "Create a release record (ticket or form) listing version, changes, test evidence links, known issues, risk notes and approver name, date and decision. Electronic sign-off must be tied to a named account.",
+     "done_when": "Every production release in the last 90 days has a completed, signed release record.",
+     "evidence": "Release records export.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "ISO 9001 8.6",
+      "ISO 13485 4.2.5",
+      "SOC 2 CC8.1"
+     ]
+    },
+    {
+     "code": "QC-01.04",
+     "title": "Require extra sign-off for high-risk changes",
+     "detail": "Changes touching PHI handling, consent, escalation, adverse event capture, model or prompt changes, or clinical content need sign-off from the QA owner and the clinical or safety lead, not only engineering.",
+     "done_when": "High-risk change list is defined, and sampled high-risk releases show both sign-offs.",
+     "evidence": "High-risk change definition and sample release records.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "GAMP 5",
+      "IEC 62304 7.4"
+     ]
+    },
+    {
+     "code": "QC-01.05",
+     "title": "Run a user acceptance test with the client for go-live and major changes",
+     "detail": "Give the client a UAT script covering their journeys and content, collect their written acceptance, and record open issues and agreed workarounds.",
+     "done_when": "Signed UAT acceptance exists for each client go-live and major release.",
+     "evidence": "UAT script and signed acceptance.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": [
+      "ISO 9001 8.6",
+      "GAMP 5"
+     ]
+    },
+    {
+     "code": "QC-01.06",
+     "title": "Verify production after release",
+     "detail": "Within 24 hours of release, a second person reviews dashboards (errors, latency, escalation rate, adverse event captures, user complaints) and records that the release is stable or opens a defect.",
+     "done_when": "Post-release verification note exists for each release.",
+     "evidence": "Verification notes.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC7.1",
+      "ISO 9001 8.6"
+     ]
+    },
+    {
+     "code": "QC-01.07",
+     "title": "Document known issues and accepted risks",
+     "detail": "If a release ships with known defects, list them with severity, workaround, owner and fix date, and get risk acceptance from the product owner. Never accept known critical patient-safety or PHI defects.",
+     "done_when": "Known issues list is attached to each release; no critical safety or PHI defects accepted.",
+     "evidence": "Known issues register.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "ISO 9001 8.7",
+      "IEC 62304 5.8.2"
+     ]
+    },
+    {
+     "code": "QC-01.08",
+     "title": "Audit the release process each quarter",
+     "detail": "Someone outside the delivery team (for example the compliance lead) samples 5 to 10 releases per quarter and checks that every gate and sign-off was done. Log gaps as CAPAs in QC-02.",
+     "done_when": "Quarterly audit records exist with findings and CAPA links.",
+     "evidence": "Quarterly release audit report.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "ISO 9001 9.2",
+      "ISO 13485 8.2.4",
+      "SOC 2 CC4.1"
+     ]
+    },
+    {
+     "code": "QC-01.09",
+     "title": "Keep sign-off records tamper-evident",
+     "detail": "Store release records in a system with audit trail (Jira, GitHub, or a QMS tool) where edits are logged and records cannot be silently deleted. Back them up with other compliance evidence.",
+     "done_when": "Audit trail is on and a test edit shows up in the history.",
+     "evidence": "Screenshot of audit trail.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "ISO 13485 4.2.5",
+      "SOC 2 CC8.1",
+      "HIPAA 164.316(b)"
+     ]
+    },
+    {
+     "code": "QC-01.10",
+     "title": "Train and authorize release approvers",
+     "detail": "Keep a list of people authorized to approve releases, with the training they completed (release procedure, risk classes, clinical escalation). Review the list each quarter.",
+     "done_when": "Approver list is current and each approver has a training record.",
+     "evidence": "Approver list and training records.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "ISO 9001 7.2",
+      "ISO 13485 6.2"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "QC-02",
+   "milestone": "M3",
+   "title": "Defects, root cause and CAPA",
+   "summary": "Every defect and complaint is logged, triaged, traced to a root cause and fixed so it does not come back. Corrective and preventive action (CAPA) is how regulated industries prove they learn from problems.",
+   "frameworks": [
+    "ISO 9001",
+    "ISO 13485",
+    "IEC 62304",
+    "SOC 2"
+   ],
+   "items": [
+    {
+     "code": "QC-02.01",
+     "title": "Log every defect in one tracker with required fields",
+     "detail": "Use one tracker for bugs from tests, clients, patients and monitoring. Required fields: severity, patient safety impact (yes or no), PHI impact (yes or no), affected version, client, steps to reproduce, source.",
+     "done_when": "Tracker template enforces the required fields.",
+     "evidence": "Tracker configuration screenshot.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "ISO 9001 8.7",
+      "IEC 62304 9.1"
+     ]
+    },
+    {
+     "code": "QC-02.02",
+     "title": "Define severity levels and fix targets",
+     "detail": "Write severity definitions with examples and target times, for example: S1 safety or PHI exposure or outage, start fix within 1 hour; S2 major feature broken, fix in 2 business days; S3 minor, next release; S4 cosmetic, backlog.",
+     "done_when": "Severity matrix is published and fix times are reported monthly against targets.",
+     "evidence": "Severity matrix and monthly report.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "ISO 9001 8.7",
+      "SOC 2 CC7.4"
+     ]
+    },
+    {
+     "code": "QC-02.03",
+     "title": "Triage new defects at least twice a week",
+     "detail": "Hold a short triage meeting with engineering, QA and product. Confirm severity, assign an owner and flag anything with safety, PHI, adverse event or privacy impact to IR-01, AI-03 or the privacy officer the same day.",
+     "done_when": "Triage notes exist for each session and every new defect is triaged within 3 business days.",
+     "evidence": "Triage log and tracker aging report.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "ISO 9001 8.7",
+      "IEC 62304 9.2"
+     ]
+    },
+    {
+     "code": "QC-02.04",
+     "title": "Route defects that may be incidents or adverse events",
+     "detail": "Add a triage rule: if a defect exposed personal information, it goes to IR-01 and the privacy officer (Law 25 incident register); if the agent gave unsafe health advice or a patient reported a side effect, it goes to AI-03 for pharmacovigilance handling.",
+     "done_when": "Triage checklist includes these routing questions and a sample shows correct routing.",
+     "evidence": "Triage checklist and routed tickets.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 3.8",
+      "HIPAA 164.308(a)(6)",
+      "PIPEDA s. 10.1"
+     ]
+    },
+    {
+     "code": "QC-02.05",
+     "title": "Do a root cause analysis for every S1 and S2 defect",
+     "detail": "Use 5 Whys or a fishbone diagram in a blameless write-up: what happened, impact, timeline, root cause, contributing factors, why tests did not catch it. Complete within 10 business days.",
+     "done_when": "Every S1 and S2 in the last quarter has an RCA document.",
+     "evidence": "RCA documents.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": [
+      "ISO 9001 10.2",
+      "ISO 13485 8.5.2",
+      "SOC 2 CC7.4"
+     ]
+    },
+    {
+     "code": "QC-02.06",
+     "title": "Open a CAPA for systemic problems",
+     "detail": "When an RCA shows a process gap or a repeat defect, open a CAPA with: problem, root cause, corrective action, preventive action (stop it elsewhere), owner, due date and effectiveness check.",
+     "done_when": "CAPA log exists and each CAPA has all fields filled.",
+     "evidence": "CAPA log.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "ISO 13485 8.5.2",
+      "ISO 13485 8.5.3",
+      "ISO 9001 10.2"
+     ]
+    },
+    {
+     "code": "QC-02.07",
+     "title": "Add a regression test for every fixed defect",
+     "detail": "No defect is closed without a test that fails before the fix and passes after, unless a reviewer agrees a test is not practical and records why.",
+     "done_when": "Sampled closed defects link to a new or updated test.",
+     "evidence": "Sample of closed tickets with test links.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "IEC 62304 9.7",
+      "ISO 9001 10.2"
+     ]
+    },
+    {
+     "code": "QC-02.08",
+     "title": "Verify fixes with someone other than the developer",
+     "detail": "A QA person or second engineer verifies the fix in staging before the ticket is closed.",
+     "done_when": "Closed tickets show a verifier different from the assignee.",
+     "evidence": "Tracker report of assignee versus verifier.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "ISO 9001 8.6",
+      "IEC 62304 9.8"
+     ]
+    },
+    {
+     "code": "QC-02.09",
+     "title": "Check that CAPAs actually worked",
+     "detail": "30 to 90 days after a CAPA closes, check whether the problem came back and record the result. Reopen if not effective.",
+     "done_when": "Each closed CAPA has a dated effectiveness check.",
+     "evidence": "CAPA log effectiveness column.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "ISO 13485 8.5.2",
+      "ISO 9001 10.2"
+     ]
+    },
+    {
+     "code": "QC-02.10",
+     "title": "Trend defects and complaints every month",
+     "detail": "Report defect counts by severity, component and source, escaped defect rate and repeat defects. Discuss trends in management review and open CAPAs for worrying trends.",
+     "done_when": "Monthly trend report exists for the last 3 months and is in management review minutes.",
+     "evidence": "Trend reports and minutes.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "ISO 9001 9.1.3",
+      "ISO 13485 8.4",
+      "SOC 2 CC4.1"
+     ]
+    },
+    {
+     "code": "QC-02.11",
+     "title": "Log client and patient complaints separately from bugs",
+     "detail": "Keep a complaint log (who, when, what, response, closure) for complaints from clients, patients and charities, even when no bug is found. Link to defects or CAPAs where relevant. Product complaints about a pharma brand's drug go to AI-03.",
+     "done_when": "Complaint log exists with response times and closure for every entry.",
+     "evidence": "Complaint log.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "ISO 13485 8.2.2",
+      "ISO 9001 9.1.2"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "QC-03",
+   "milestone": "M3",
+   "title": "Content and clinical accuracy review",
+   "summary": "Everything the agent says about health, drugs or services is checked by qualified people before patients hear it. For pharma brands this means the medical, legal and regulatory (MLR) review and, in Canada, PAAB preclearance where it applies.",
+   "frameworks": [
+    "PAAB Code",
+    "Food and Drugs Act",
+    "Health Canada",
+    "FDA",
+    "ISO 13485",
+    "IEC 62304"
+   ],
+   "items": [
+    {
+     "code": "QC-03.01",
+     "title": "Check whether the product is Software as a Medical Device",
+     "detail": "Write a short regulatory assessment of each intended use against Health Canada's SaMD guidance (Software as a Medical Device: Definition and Classification) and FDA guidance on device software functions, clinical decision support (revised January 6, 2026) and general wellness (revised January 6, 2026). Record the conclusion (not a device, or device needing licence) and review it whenever features or claims change. Get regulatory counsel to confirm.",
+     "done_when": "Signed SaMD assessment exists, reviewed by regulatory counsel, with a trigger list of changes that require reassessment.",
+     "evidence": "SaMD assessment memo and counsel sign-off.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "Health Canada SaMD guidance",
+      "FD&C Act s. 520(o)",
+      "FDA CDS guidance 2026"
+     ]
+    },
+    {
+     "code": "QC-03.02",
+     "title": "Write down the intended use and what the agent must never do",
+     "detail": "Document intended use, users and claims, and a list of forbidden behaviours: no diagnosis, no dosing advice beyond approved labelling, no off-label promotion, no replacing emergency care. Keep marketing claims consistent with it.",
+     "done_when": "Intended use statement is approved by clinical and regulatory leads and used in prompts and marketing review.",
+     "evidence": "Intended use document with approvals.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "Health Canada SaMD guidance",
+      "IEC 62304 5.2"
+     ]
+    },
+    {
+     "code": "QC-03.03",
+     "title": "Set up a content review workflow with named reviewers",
+     "detail": "Every knowledge base article, script, prompt instruction and fixed response goes through draft, medical review, legal and regulatory review, approval, publish. Use a tool with version history (Veeva PromoMats on the client side, or your own CMS with approvals).",
+     "done_when": "Workflow is documented and every published item shows reviewer names, dates and version.",
+     "evidence": "Workflow doc and sample content audit trail.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "ISO 13485 4.2.4",
+      "PAAB Code"
+     ]
+    },
+    {
+     "code": "QC-03.04",
+     "title": "Get clinical sign-off on health content from a qualified professional",
+     "detail": "A licensed clinician (physician, pharmacist or nurse as fits the topic) checks accuracy, currency and references for each health statement and signs off. Record their licence number and scope.",
+     "done_when": "All live health content has a clinical approver record dated within the review cycle.",
+     "evidence": "Clinical approval records.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": [
+      "ISO 13485 7.3.5"
+     ]
+    },
+    {
+     "code": "QC-03.05",
+     "title": "Run pharma brand content through the client's MLR review",
+     "detail": "For pharma clients, all brand or product content, including what the avatar may say, goes through the client's medical, legal and regulatory review before use. Store the client's approval code (job number) against each content version.",
+     "done_when": "Every pharma content item in production has a matching MLR approval code.",
+     "evidence": "Content register with MLR approval codes.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": [
+      "PAAB Code",
+      "Food and Drugs Act"
+     ]
+    },
+    {
+     "code": "QC-03.06",
+     "title": "Check if PAAB preclearance or Health Canada advertising limits apply",
+     "detail": "With the client, decide whether the agent counts as advertising or promotion. In Canada, prescription drug advertising to the public is limited to name, price and quantity (Food and Drug Regulations C.01.044), and PAAB preclears advertising to health professionals and reviews some patient information. In the US, FDA OPDP rules and fair balance apply. Record the decision.",
+     "done_when": "Signed advertising classification memo per pharma client, with PAAB approval numbers where required.",
+     "evidence": "Classification memo, PAAB approvals.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "Food and Drug Regulations C.01.044",
+      "PAAB Code",
+      "21 CFR 202.1"
+     ]
+    },
+    {
+     "code": "QC-03.07",
+     "title": "Keep source references for every health claim",
+     "detail": "Each claim links to its source: product monograph, label, peer-reviewed article or official guideline, with date. Retrieval-based answers should cite the approved source document.",
+     "done_when": "Content audit shows a reference for 100 percent of health claims.",
+     "evidence": "Reference register and audit result.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "PAAB Code"
+     ]
+    },
+    {
+     "code": "QC-03.08",
+     "title": "Lock the agent to approved content",
+     "detail": "Limit retrieval to the approved, versioned knowledge base and block answers outside scope with a safe fallback and escalation (AI-02). Changes to the knowledge base go through the same approval workflow.",
+     "done_when": "Only approved content versions are loaded in production; a test shows out-of-scope questions get the fallback.",
+     "evidence": "Knowledge base version log and test results.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "GAMP 5"
+     ]
+    },
+    {
+     "code": "QC-03.09",
+     "title": "Review content on a fixed schedule and on label changes",
+     "detail": "Review all clinical content at least every 12 months and within 30 days of a product monograph or guideline change. Retire outdated content.",
+     "done_when": "Content register shows next review dates and none are overdue.",
+     "evidence": "Content register.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "ISO 13485 4.2.4"
+     ]
+    },
+    {
+     "code": "QC-03.10",
+     "title": "Sample live conversations for accuracy each month",
+     "detail": "A clinician reviews a random sample (for example 50 de-identified conversations per client per month) against approved content and logs accuracy errors, which go to QC-02.",
+     "done_when": "Monthly sampling record with error rate and linked defects.",
+     "evidence": "Sampling reports.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": [
+      "ISO 9001 9.1",
+      "ISO 13485 8.2.6"
+     ]
+    },
+    {
+     "code": "QC-03.11",
+     "title": "Review French clinical content clinically, not only linguistically",
+     "detail": "A French-speaking clinician signs off French health content separately, so meaning and dosing are correct, not just the translation.",
+     "done_when": "Each French clinical item has a French-speaking clinical approver record.",
+     "evidence": "Approval records.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "Charter of the French language",
+      "PAAB Code"
+     ]
+    },
+    {
+     "code": "QC-03.12",
+     "title": "Show clear disclaimers and an AI disclosure",
+     "detail": "Tell users they are talking with an AI, that it does not replace a health professional, and how to get emergency help. Disclaimer wording is approved by legal and clinical reviewers in EN and FR.",
+     "done_when": "Disclaimer appears at the start of every session in both languages.",
+     "evidence": "Screenshots and approval record.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 12.1",
+      "PAAB Code"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "PRIV-01",
+   "milestone": "M4",
+   "title": "Canadian privacy: PIPEDA and Québec Law 25",
+   "summary": "Federal PIPEDA and Québec's Law 25 set how patient information may be collected, used, shared and protected, with fines up to C$25 million or 4 percent of worldwide turnover under Law 25. Clients in Canada expect proof you meet both.",
+   "frameworks": [
+    "PIPEDA",
+    "Law 25",
+    "SOC 2"
+   ],
+   "items": [
+    {
+     "code": "PRIV-01.01",
+     "title": "Appoint and publish the person in charge of personal information",
+     "detail": "Under Law 25 the CEO is the person in charge by default and may delegate in writing. Name the privacy officer, publish their title and contact on the website (Law 25 s. 3.1), and name an accountable person under PIPEDA principle 4.1.",
+     "done_when": "Written delegation signed, and title and contact are live on the website.",
+     "evidence": "Delegation letter and website URL.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 3.1",
+      "PIPEDA 4.1"
+     ]
+    },
+    {
+     "code": "PRIV-01.02",
+     "title": "Publish governance policies and a plain privacy policy",
+     "detail": "Adopt governance policies on retention, destruction, roles, and complaint handling, and publish detailed plain-language information about them on your website (Law 25 s. 3.2). Publish a privacy policy in EN and FR covering what you collect, why, who receives it, and where it is stored.",
+     "done_when": "Policies approved and published in both languages.",
+     "evidence": "Policy documents and website links.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "Law 25 s. 3.2",
+      "PIPEDA 4.8"
+     ]
+    },
+    {
+     "code": "PRIV-01.03",
+     "title": "Run a privacy impact assessment for the system and each new project",
+     "detail": "Do a PIA for any project to acquire, develop or overhaul a system that handles personal information (Law 25 s. 3.3), including the AI agent, new vendors and new data uses. Use the CAI PIA guide or the OPC template; include data map, risks, mitigations and sign-off by the person in charge.",
+     "done_when": "Signed PIA exists for the current system and the PIA trigger is in the change procedure.",
+     "evidence": "PIA documents and change procedure.",
+     "kind": "policy",
+     "effort": "L",
+     "refs": [
+      "Law 25 s. 3.3",
+      "PIPEDA 4.7"
+     ]
+    },
+    {
+     "code": "PRIV-01.04",
+     "title": "Assess before sending personal information outside Québec",
+     "detail": "Before communicating personal information outside Québec (including to other provinces or US vendors), do a PIA considering sensitivity, purpose, safeguards and the legal regime of the destination, and put a written agreement in place (Law 25 s. 17). Prefer AWS ca-central-1 and Canadian-hosted vendors for PHI.",
+     "done_when": "Transfer assessment exists for every vendor or location receiving Québec data, with a contract.",
+     "evidence": "Transfer assessments and contracts.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "Law 25 s. 17",
+      "PIPEDA 4.1.3"
+     ]
+    },
+    {
+     "code": "PRIV-01.05",
+     "title": "Get valid consent and express consent for health information",
+     "detail": "Health information is sensitive, so get express consent in clear, simple terms, separately for each purpose (Law 25 s. 14). Ask for consent before the agent collects health details, record it with timestamp and version, and allow withdrawal.",
+     "done_when": "Consent screen in EN and FR, consent records stored, withdrawal tested.",
+     "evidence": "Consent screenshots, consent log sample, withdrawal test.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "Law 25 s. 12",
+      "Law 25 s. 14",
+      "PIPEDA 4.3"
+     ]
+    },
+    {
+     "code": "PRIV-01.06",
+     "title": "Give notice at collection and turn off tracking by default",
+     "detail": "At collection tell users the purpose, means, rights and recipients (Law 25 s. 8). Any feature that can identify, locate or profile a person must be off by default and explained (s. 8.1). Products must have the highest privacy settings by default (s. 9.1). Cookie and analytics banners must be opt-in.",
+     "done_when": "Default settings reviewed and documented; analytics and profiling off until the user opts in.",
+     "evidence": "Settings review record and screenshots.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "Law 25 s. 8",
+      "Law 25 s. 8.1",
+      "Law 25 s. 9.1"
+     ]
+    },
+    {
+     "code": "PRIV-01.07",
+     "title": "Disclose decisions made only by automated processing",
+     "detail": "If the agent makes a decision about a person based only on automated processing (for example triage or eligibility), tell them at or before the decision, and on request explain the information and main factors used and let them have it reviewed by a person (Law 25 s. 12.1).",
+     "done_when": "Assessment of automated decisions done; notices and human review path exist where needed.",
+     "evidence": "Assessment memo and notice text.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 12.1"
+     ]
+    },
+    {
+     "code": "PRIV-01.08",
+     "title": "Keep a confidentiality incident register and notify",
+     "detail": "Keep a register of every confidentiality incident (Law 25 s. 3.8). If there is a risk of serious injury, notify the CAI and affected people promptly (s. 3.5). Under PIPEDA, report breaches with real risk of significant harm to the OPC and individuals, and keep breach records for 24 months.",
+     "done_when": "Register exists, notification steps are in the IR-01 playbook, and a tabletop test was done.",
+     "evidence": "Register, playbook section, tabletop record.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "Law 25 s. 3.5",
+      "Law 25 s. 3.8",
+      "PIPEDA s. 10.1"
+     ]
+    },
+    {
+     "code": "PRIV-01.09",
+     "title": "Handle access, correction and portability requests within 30 days",
+     "detail": "Build a request process: verify identity, respond within 30 days, and since September 22, 2024 provide computerized personal information in a structured, commonly used technological format to the person or an authorized body on request (Law 25 s. 27).",
+     "done_when": "Request procedure written, export function tested, and request log kept.",
+     "evidence": "Procedure, export sample, request log.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "Law 25 s. 27",
+      "Law 25 s. 32",
+      "PIPEDA 4.9"
+     ]
+    },
+    {
+     "code": "PRIV-01.10",
+     "title": "Support de-indexing and stopping dissemination",
+     "detail": "Have a way to stop disseminating personal information or de-index links on request where the conditions in Law 25 s. 28.1 are met, and log decisions.",
+     "done_when": "Procedure exists and is linked from the privacy policy.",
+     "evidence": "Procedure document.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 28.1"
+     ]
+    },
+    {
+     "code": "PRIV-01.11",
+     "title": "Set retention periods and destroy or anonymize on schedule",
+     "detail": "Set retention for each data type (for example transcripts, audio, consent records). Destroy or anonymize when the purpose is met, using anonymization that is irreversible per the Québec anonymization regulation. Automate deletion jobs.",
+     "done_when": "Retention schedule approved and deletion jobs run with logs.",
+     "evidence": "Retention schedule and job logs.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "Law 25 s. 23",
+      "PIPEDA 4.5"
+     ]
+    },
+    {
+     "code": "PRIV-01.12",
+     "title": "Put privacy clauses in every service provider contract",
+     "detail": "Contracts with anyone receiving personal information must set protection measures, use only for the contract, return or destroy at end, and notify you of incidents (Law 25 s. 18.3). See VEND-01.",
+     "done_when": "All vendors handling personal information have a signed contract with these clauses.",
+     "evidence": "Contract register.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 18.3",
+      "PIPEDA 4.1.3"
+     ]
+    },
+    {
+     "code": "PRIV-01.13",
+     "title": "Limit collection to what is needed",
+     "detail": "Review each data field and the audio and transcript retention to collect only what the purpose needs (PIPEDA 4.4). Avoid storing raw audio unless needed.",
+     "done_when": "Data minimization review completed and unnecessary fields removed.",
+     "evidence": "Review record.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "PIPEDA 4.4",
+      "Law 25 s. 5"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "PRIV-02",
+   "milestone": "M4",
+   "title": "Provincial health information laws (PHIPA and others)",
+   "summary": "When hospitals or clinics share patient data with you, provincial health laws like Ontario's PHIPA apply on top of PIPEDA. They set strict rules for service providers, and hospitals will check them before signing.",
+   "frameworks": [
+    "PHIPA",
+    "Alberta HIA",
+    "BC PIPA",
+    "PIPEDA"
+   ],
+   "items": [
+    {
+     "code": "PRIV-02.01",
+     "title": "Map which provincial health laws apply per client",
+     "detail": "For each client and province record whether the client is a health information custodian (Ontario PHIPA), custodian (Alberta HIA), or other, and whether you act as their agent, electronic service provider or health information network provider. Note BC private-sector clients fall under BC PIPA and BC public bodies under FIPPA.",
+     "done_when": "Applicability table per client signed off by legal.",
+     "evidence": "Applicability table.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "PHIPA s. 3",
+      "PHIPA s. 17",
+      "Alberta HIA"
+     ]
+    },
+    {
+     "code": "PRIV-02.02",
+     "title": "Decide your PHIPA role: agent or electronic service provider",
+     "detail": "If you act on behalf of the custodian and can use PHI for their purposes, you are an agent (PHIPA s. 17). If you only supply electronic services, you are an electronic service provider (PHIPA s. 10(4) and O. Reg. 329/04 s. 6), which may not use or disclose PHI except as needed to provide the service.",
+     "done_when": "Role is written into each Ontario custodian contract.",
+     "evidence": "Contract clause and legal memo.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "PHIPA s. 10(4)",
+      "PHIPA s. 17",
+      "O. Reg. 329/04 s. 6"
+     ]
+    },
+    {
+     "code": "PRIV-02.03",
+     "title": "Meet O. Reg. 329/04 duties if you are a health information network provider",
+     "detail": "If you let two or more custodians share PHI electronically, you must: notify custodians of breaches, give a plain-language description of services and safeguards, keep and provide audit logs of access, do threat and risk assessments and privacy impact assessments and give summaries, and have written agreements (O. Reg. 329/04 s. 6(3)).",
+     "done_when": "Role decision recorded; if a HINP, each listed duty has an owner and evidence.",
+     "evidence": "Duty matrix with evidence links.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "O. Reg. 329/04 s. 6(3)"
+     ]
+    },
+    {
+     "code": "PRIV-02.04",
+     "title": "Sign PHIPA-compliant agreements with Ontario custodians",
+     "detail": "Include: permitted uses, safeguards, staff confidentiality agreements, breach notification at first reasonable opportunity, audit rights, subcontractor limits, data location, and return or destruction at end.",
+     "done_when": "Template approved by legal and used for all Ontario custodians.",
+     "evidence": "Agreement template and signed copies.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "PHIPA s. 12",
+      "PHIPA s. 17",
+      "O. Reg. 329/04 s. 6"
+     ]
+    },
+    {
+     "code": "PRIV-02.05",
+     "title": "Support custodian breach notification duties",
+     "detail": "Custodians must notify individuals of theft, loss or unauthorized use or disclosure at the first reasonable opportunity, and the IPC in prescribed cases (PHIPA s. 12). Commit to tell the custodian within a short window (for example 24 hours) with facts they need.",
+     "done_when": "Contract and IR-01 playbook contain the custodian notice steps and timing.",
+     "evidence": "Playbook section and contract clause.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "PHIPA s. 12(2)",
+      "PHIPA s. 12(3)"
+     ]
+    },
+    {
+     "code": "PRIV-02.06",
+     "title": "Log every access to personal health information",
+     "detail": "Keep tamper-resistant logs of who viewed, changed or exported PHI, and be able to give a custodian an access report on request. PHIPA now also requires electronic audit logs from custodians using electronic systems.",
+     "done_when": "Access log exists, retained per contract, and a sample access report was produced.",
+     "evidence": "Log design and sample report.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "PHIPA",
+      "O. Reg. 329/04 s. 6"
+     ]
+    },
+    {
+     "code": "PRIV-02.07",
+     "title": "Have staff sign confidentiality agreements and train on PHIPA",
+     "detail": "Everyone with PHI access signs a confidentiality agreement and completes yearly training on PHIPA, Law 25 and HIPAA basics (see HR-01).",
+     "done_when": "Signed agreements and training records for all staff with PHI access.",
+     "evidence": "Agreement and training records.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "PHIPA s. 12(1)",
+      "PIPEDA 4.7.4"
+     ]
+    },
+    {
+     "code": "PRIV-02.08",
+     "title": "Prepare an Alberta information manager agreement if needed",
+     "detail": "If an Alberta custodian uses you to process health information, sign an information manager agreement under Alberta HIA s. 66, and support the custodian's PIA submission to the Alberta OIPC (HIA s. 64).",
+     "done_when": "Decision recorded for each Alberta client and agreement signed where needed.",
+     "evidence": "Agreement and decision note.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "Alberta HIA s. 66",
+      "Alberta HIA s. 64"
+     ]
+    },
+    {
+     "code": "PRIV-02.09",
+     "title": "Check data residency rules in public-sector contracts",
+     "detail": "Hospitals and health authorities often require data stored in Canada or a province by contract or policy. Confirm all PHI, backups, logs and AI vendor processing stay in Canada where required.",
+     "done_when": "Residency requirement per client recorded and verified against the data map (ASSET-01).",
+     "evidence": "Residency check record.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "PHIPA",
+      "Law 25 s. 17"
+     ]
+    },
+    {
+     "code": "PRIV-02.10",
+     "title": "Handle patient access and correction requests via the custodian",
+     "detail": "Agree that patient requests for their records go to the custodian, and that you will help within a set time (for example 5 business days) with exports.",
+     "done_when": "Contract clause and support procedure exist.",
+     "evidence": "Clause and procedure.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "PHIPA s. 52",
+      "PHIPA s. 55"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "HIPAA-01",
+   "milestone": "M4",
+   "title": "HIPAA Security Rule safeguards",
+   "summary": "If US patients or US covered entities are served, you are a business associate and must meet the HIPAA Security Rule. Fines and federal enforcement apply directly to business associates.",
+   "frameworks": [
+    "HIPAA",
+    "NIST SP 800-66r2",
+    "SOC 2"
+   ],
+   "items": [
+    {
+     "code": "HIPAA-01.01",
+     "title": "Decide whether HIPAA applies to you",
+     "detail": "Record whether you create, receive, maintain or transmit PHI for a US covered entity or another business associate. Pharma brands are often not covered entities, but US hospitals and health plans are. Get legal advice and record the conclusion per client.",
+     "done_when": "Signed applicability memo per US client.",
+     "evidence": "Applicability memo.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 160.103"
+     ]
+    },
+    {
+     "code": "HIPAA-01.02",
+     "title": "Do a written security risk analysis",
+     "detail": "Do an accurate and thorough assessment of risks to ePHI across all systems and vendors, using NIST SP 800-30 and SP 800-66r2 or the HHS SRA tool. Update it yearly and on major changes.",
+     "done_when": "Risk analysis dated within 12 months covering all systems in the data map.",
+     "evidence": "Risk analysis report.",
+     "kind": "policy",
+     "effort": "L",
+     "refs": [
+      "HIPAA 164.308(a)(1)(ii)(A)"
+     ]
+    },
+    {
+     "code": "HIPAA-01.03",
+     "title": "Track risks in a risk management plan",
+     "detail": "Turn each risk into a treatment with owner and date and track to closure.",
+     "done_when": "Risk register shows owners, dates and status for each risk.",
+     "evidence": "Risk register.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.308(a)(1)(ii)(B)"
+     ]
+    },
+    {
+     "code": "HIPAA-01.04",
+     "title": "Name a security official",
+     "detail": "Assign one person responsible for HIPAA security policies and their execution.",
+     "done_when": "Named in writing and listed in the policy set.",
+     "evidence": "Appointment record.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.308(a)(2)"
+     ]
+    },
+    {
+     "code": "HIPAA-01.05",
+     "title": "Review system activity regularly",
+     "detail": "Review audit logs, access reports and security incident tracking at least monthly and record the review.",
+     "done_when": "Monthly review records exist for the last 3 months.",
+     "evidence": "Review records.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.308(a)(1)(ii)(D)",
+      "HIPAA 164.312(b)"
+     ]
+    },
+    {
+     "code": "HIPAA-01.06",
+     "title": "Control access to ePHI with unique IDs and automatic logoff",
+     "detail": "Give every user a unique ID, enforce MFA, use role-based access, set automatic session timeout for admin consoles, and have an emergency access procedure.",
+     "done_when": "IAM config shows unique IDs, MFA, timeouts and a documented emergency procedure.",
+     "evidence": "IAM settings and procedure.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.312(a)(1)",
+      "HIPAA 164.312(a)(2)(i)",
+      "HIPAA 164.312(d)"
+     ]
+    },
+    {
+     "code": "HIPAA-01.07",
+     "title": "Protect integrity and transmission of ePHI",
+     "detail": "Encrypt ePHI in transit with TLS 1.2 or higher and at rest with AES-256 via AWS KMS. Use checksums or database integrity controls to detect improper changes.",
+     "done_when": "Encryption settings verified for all stores and endpoints.",
+     "evidence": "Config evidence and scan results.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.312(c)(1)",
+      "HIPAA 164.312(e)(1)",
+      "HIPAA 164.312(a)(2)(iv)"
+     ]
+    },
+    {
+     "code": "HIPAA-01.08",
+     "title": "Have a contingency plan with backups and DR",
+     "detail": "Keep a data backup plan, disaster recovery plan and emergency mode operation plan and test them. Details in BCK-01 and DR-01.",
+     "done_when": "Contingency plan exists and test results are dated within 12 months.",
+     "evidence": "Plan and test reports.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.308(a)(7)"
+     ]
+    },
+    {
+     "code": "HIPAA-01.09",
+     "title": "Cover workstation and device security",
+     "detail": "Use device management (MDM) with disk encryption, screen lock and remote wipe on all laptops and phones with ePHI access. Document disposal of media.",
+     "done_when": "MDM report shows all devices compliant.",
+     "evidence": "MDM compliance report.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.310(b)",
+      "HIPAA 164.310(c)",
+      "HIPAA 164.310(d)(1)"
+     ]
+    },
+    {
+     "code": "HIPAA-01.10",
+     "title": "Train staff on security and run reminders",
+     "detail": "Run security awareness training at hire and yearly, with phishing simulations and password guidance.",
+     "done_when": "Training completion 100 percent for staff with ePHI access.",
+     "evidence": "Training records.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.308(a)(5)"
+     ]
+    },
+    {
+     "code": "HIPAA-01.11",
+     "title": "Do a periodic technical and non-technical evaluation",
+     "detail": "Once a year evaluate whether safeguards still meet the rule, for example using SOC 2 audit results plus a HIPAA gap check.",
+     "done_when": "Evaluation report dated within 12 months.",
+     "evidence": "Evaluation report.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.308(a)(8)"
+     ]
+    },
+    {
+     "code": "HIPAA-01.12",
+     "title": "Keep HIPAA documentation for 6 years",
+     "detail": "Keep policies, risk analyses and actions for 6 years from creation or last effective date and make them available to staff.",
+     "done_when": "Document store shows retention set to 6 years or more.",
+     "evidence": "Retention setting screenshot.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.316(b)(2)"
+     ]
+    },
+    {
+     "code": "HIPAA-01.13",
+     "title": "Track the proposed Security Rule update",
+     "detail": "HHS proposed major Security Rule changes in January 2025 (mandatory encryption, MFA, asset inventory, 72-hour restore). As of mid-2026 the final rule was moved to long-term actions with a July 2027 target. Already align with the proposed controls where cheap and check reginfo.gov each quarter.",
+     "done_when": "Gap list against the proposed rule exists and the status check is on the compliance calendar.",
+     "evidence": "Gap list and calendar entry.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA Security Rule NPRM 2025"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "HIPAA-02",
+   "milestone": "M4",
+   "title": "HIPAA Privacy and Breach Notification rules",
+   "summary": "As a business associate you may use PHI only as your contract allows, share the minimum necessary, and report breaches fast. Covered entities will check this before signing a business associate agreement.",
+   "frameworks": [
+    "HIPAA"
+   ],
+   "items": [
+    {
+     "code": "HIPAA-02.01",
+     "title": "Sign a business associate agreement with every covered entity client",
+     "detail": "Use a BAA that covers permitted uses, safeguards, breach reporting, subcontractor flow-down, access and amendment support, return or destruction, and HHS access to records.",
+     "done_when": "Signed BAA on file for every US client that is a covered entity or business associate.",
+     "evidence": "BAA register.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.502(e)",
+      "HIPAA 164.504(e)"
+     ]
+    },
+    {
+     "code": "HIPAA-02.02",
+     "title": "Flow BAAs down to subcontractors",
+     "detail": "Get a BAA from every subcontractor that touches PHI (AWS, LLM, STT, TTS, avatar, support tools). Do not send PHI to a vendor without one. See VEND-01.",
+     "done_when": "Every PHI vendor in the data map has a signed BAA.",
+     "evidence": "Vendor BAA register.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.308(b)",
+      "HIPAA 164.314(a)"
+     ]
+    },
+    {
+     "code": "HIPAA-02.03",
+     "title": "Apply the minimum necessary standard",
+     "detail": "Limit PHI used and disclosed to the minimum needed: role-based views, redact transcripts in support tools, send only needed fields to vendors and analytics.",
+     "done_when": "Data flow review shows minimum necessary checks for each flow.",
+     "evidence": "Review record.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.502(b)",
+      "HIPAA 164.514(d)"
+     ]
+    },
+    {
+     "code": "HIPAA-02.04",
+     "title": "De-identify data before analytics or model improvement",
+     "detail": "Use Safe Harbor (remove the 18 identifiers) or expert determination before using data for analytics, and only if the BAA allows it.",
+     "done_when": "De-identification method documented and tested on a sample.",
+     "evidence": "Method doc and test result.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.514(b)"
+     ]
+    },
+    {
+     "code": "HIPAA-02.05",
+     "title": "Block marketing and sale uses of PHI without authorization",
+     "detail": "Do not use PHI for marketing a pharma product or sell PHI without the patient's written authorization. Review pharma use cases with counsel.",
+     "done_when": "Use case review signed by counsel for each pharma client.",
+     "evidence": "Review memo.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.508(a)(3)",
+      "HIPAA 164.508(a)(4)"
+     ]
+    },
+    {
+     "code": "HIPAA-02.06",
+     "title": "Support patient access, amendment and accounting requests",
+     "detail": "Be able to export a patient's records within days so the covered entity can meet access deadlines. HHS finalized a Privacy Rule update in November 2026 that shortens covered entity access response times (reported as 15 days) and expands access via personal health apps; check its compliance date.",
+     "done_when": "Export tested and contract response time agreed with each covered entity.",
+     "evidence": "Export test and contract clause.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.524",
+      "HIPAA 164.526",
+      "HIPAA 164.528"
+     ]
+    },
+    {
+     "code": "HIPAA-02.07",
+     "title": "Do a breach risk assessment for every PHI incident",
+     "detail": "Presume a breach unless a documented 4-factor assessment shows low probability of compromise: nature of PHI, who received it, whether it was acquired or viewed, and mitigation.",
+     "done_when": "Assessment template in the IR-01 playbook and used for every PHI incident.",
+     "evidence": "Template and completed assessments.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.402"
+     ]
+    },
+    {
+     "code": "HIPAA-02.08",
+     "title": "Notify covered entities of breaches quickly",
+     "detail": "The rule allows business associates up to 60 days after discovery, but commit in BAAs to a shorter time (for example 5 business days or less) and give identities of affected people and facts.",
+     "done_when": "BAA and playbook state the timing and content.",
+     "evidence": "BAA clause and playbook.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.410"
+     ]
+    },
+    {
+     "code": "HIPAA-02.09",
+     "title": "Know the covered entity's notification duties",
+     "detail": "Covered entities must notify individuals within 60 days, HHS (within 60 days if 500 or more, yearly log if fewer) and media if over 500 in a state. Prepare data your clients need for these.",
+     "done_when": "Playbook includes a client notice pack template.",
+     "evidence": "Template.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.404",
+      "HIPAA 164.406",
+      "HIPAA 164.408"
+     ]
+    },
+    {
+     "code": "HIPAA-02.10",
+     "title": "Train staff on privacy rules and sanctions",
+     "detail": "Train on permitted uses, minimum necessary, and reporting incidents; apply sanctions for violations.",
+     "done_when": "Training records and a sanctions policy exist.",
+     "evidence": "Records and policy.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.530(b)",
+      "HIPAA 164.530(e)"
+     ]
+    },
+    {
+     "code": "HIPAA-02.11",
+     "title": "Check state health privacy laws for US launches",
+     "detail": "Check state laws that cover consumer health data outside HIPAA (for example Washington My Health My Data Act) when serving patients directly for pharma brands.",
+     "done_when": "State law review done before each US launch.",
+     "evidence": "Legal review memo.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 160.203"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "VEND-01",
+   "milestone": "M4",
+   "title": "Vendor and subprocessor management",
+   "summary": "Most patient data risk sits with vendors: cloud, AI model, speech and avatar providers. Clients want a full list of subprocessors and proof each one is contracted, checked and kept from training on their data.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "Law 25",
+    "PIPEDA",
+    "PHIPA"
+   ],
+   "items": [
+    {
+     "code": "VEND-01.01",
+     "title": "Keep a subprocessor register",
+     "detail": "List every vendor with: service, data types (PHI or not), data location, retention, certifications (SOC 2, ISO 27001), contract and BAA status, owner and review date.",
+     "done_when": "Register covers 100 percent of vendors in the data map.",
+     "evidence": "Register.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC9.2",
+      "Law 25 s. 18.3"
+     ]
+    },
+    {
+     "code": "VEND-01.02",
+     "title": "Rate vendors by risk and set review depth",
+     "detail": "High risk is any vendor touching PHI or production. Require for high risk: SOC 2 Type 2 or ISO 27001 report, security questionnaire, PIA or transfer assessment, and yearly review.",
+     "done_when": "Each vendor has a risk tier and evidence matching it.",
+     "evidence": "Vendor file per vendor.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC9.2"
+     ]
+    },
+    {
+     "code": "VEND-01.03",
+     "title": "Contract zero data retention with LLM vendors",
+     "detail": "For any LLM API that sees patient input, use zero data retention or the shortest retention offered, disable abuse-monitoring storage where the vendor allows for eligible customers, and get it in writing.",
+     "done_when": "Written ZDR or retention terms on file for each LLM vendor.",
+     "evidence": "Contract or vendor confirmation.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "Law 25 s. 18.3",
+      "HIPAA 164.314(a)"
+     ]
+    },
+    {
+     "code": "VEND-01.04",
+     "title": "Ban training on customer data in every AI vendor contract",
+     "detail": "Require that vendors do not use your or clients' data to train or improve models, including STT, TTS and avatar vendors. Check API defaults and enterprise terms.",
+     "done_when": "Every AI vendor contract states no training on customer data.",
+     "evidence": "Contract clauses.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "PIPEDA 4.5",
+      "Law 25 s. 18.3"
+     ]
+    },
+    {
+     "code": "VEND-01.05",
+     "title": "Get BAAs from AI and speech vendors before any US PHI",
+     "detail": "Confirm each LLM, STT, TTS and avatar vendor signs a BAA for the services you use; some only cover specific endpoints or plans.",
+     "done_when": "BAA on file for every vendor in a US PHI flow.",
+     "evidence": "BAA register.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "HIPAA 164.308(b)",
+      "HIPAA 164.314(a)"
+     ]
+    },
+    {
+     "code": "VEND-01.06",
+     "title": "Prefer Canadian data residency for PHI",
+     "detail": "Use Canadian regions (AWS ca-central-1 or ca-west-1, Amazon Bedrock in Canada where models are offered, Canadian speech endpoints). Record any vendor processing outside Canada and its transfer assessment.",
+     "done_when": "Data map shows location for each vendor flow and assessments for non-Canadian ones.",
+     "evidence": "Data map and assessments.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "Law 25 s. 17",
+      "PIPEDA 4.1.3"
+     ]
+    },
+    {
+     "code": "VEND-01.07",
+     "title": "Protect voice and likeness data with avatar and TTS vendors",
+     "detail": "Get written terms on ownership and use of voice clones and avatar likeness, consent from the voice actor or person, and deletion at end of contract.",
+     "done_when": "Signed likeness and voice consent and vendor terms on file.",
+     "evidence": "Consent forms and contract.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 12"
+     ]
+    },
+    {
+     "code": "VEND-01.08",
+     "title": "Review vendor SOC reports and complementary controls",
+     "detail": "Read each high-risk vendor's SOC 2 report, note exceptions and the complementary user entity controls you must operate, and map them to your controls.",
+     "done_when": "Review note per vendor with CUEC mapping.",
+     "evidence": "Review notes.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC9.2"
+     ]
+    },
+    {
+     "code": "VEND-01.09",
+     "title": "Notify clients of subprocessor changes",
+     "detail": "Publish the subprocessor list and give clients advance notice (for example 30 days) before adding a vendor that processes their data.",
+     "done_when": "List published and notice process in contracts.",
+     "evidence": "List URL and clause.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC9.2",
+      "Law 25 s. 18.3"
+     ]
+    },
+    {
+     "code": "VEND-01.10",
+     "title": "Monitor vendors and plan for vendor exit",
+     "detail": "Watch vendor status pages and breach news, review vendors yearly, and keep an exit plan (data return, deletion certificate, alternative vendor) for critical ones.",
+     "done_when": "Yearly review done and exit plans exist for critical vendors.",
+     "evidence": "Review records and exit plans.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC9.2",
+      "SOC 2 A1.2"
+     ]
+    },
+    {
+     "code": "VEND-01.11",
+     "title": "Get deletion certificates at contract end",
+     "detail": "On ending a vendor, get written confirmation that data was returned or destroyed.",
+     "done_when": "Certificate on file for every ended vendor.",
+     "evidence": "Certificates.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 18.3",
+      "HIPAA 164.504(e)(2)(ii)(J)"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "HHS: HIPAA Security Rule NPRM (2025)",
+   "url": "https://www.hhs.gov/hipaa/for-professionals/security/hipaa-security-rule-nprm/index.html",
+   "used_for": "Proposed Security Rule changes"
+  },
+  {
+   "title": "Fierce Healthcare: HIPAA security rule overhaul pushed to July 2027",
+   "url": "https://www.fiercehealthcare.com/health-tech/feds-push-back-hipaa-security-rule-overhaul-july-2027",
+   "used_for": "NPRM status 2026"
+  },
+  {
+   "title": "HHS: 2026 HIPAA Privacy Rule final rule",
+   "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/2026-privacy-final-rule/index.html",
+   "used_for": "Access rights update Nov 2026"
+  },
+  {
+   "title": "HHS: Breach Notification Rule",
+   "url": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html",
+   "used_for": "Breach timelines"
+  },
+  {
+   "title": "NIST SP 800-66 Rev. 2",
+   "url": "https://csrc.nist.gov/pubs/sp/800/66/r2/final",
+   "used_for": "HIPAA Security Rule implementation"
+  },
+  {
+   "title": "eCFR 45 CFR Part 164",
+   "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164",
+   "used_for": "HIPAA section numbers"
+  },
+  {
+   "title": "Québec Act respecting the protection of personal information in the private sector (P-39.1)",
+   "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1",
+   "used_for": "Law 25 sections"
+  },
+  {
+   "title": "CAI Québec",
+   "url": "https://www.cai.gouv.qc.ca/",
+   "used_for": "PIA guide, incidents, portability"
+  },
+  {
+   "title": "Blakes: new data portability right in force in Québec",
+   "url": "https://www.blakes.com/insights/new-data-portability-right-in-force-in-quebec/",
+   "used_for": "Portability Sept 22 2024"
+  },
+  {
+   "title": "OPC: PIPEDA fair information principles",
+   "url": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/",
+   "used_for": "PIPEDA principles"
+  },
+  {
+   "title": "Ontario PHIPA",
+   "url": "https://www.ontario.ca/laws/statute/04p03",
+   "used_for": "PHIPA sections"
+  },
+  {
+   "title": "Ontario O. Reg. 329/04",
+   "url": "https://www.ontario.ca/laws/regulation/040329",
+   "used_for": "ESP and HINP duties"
+  },
+  {
+   "title": "Alberta Health Information Act",
+   "url": "https://kings-printer.alberta.ca/1266.cfm?page=H05.cfm&leg_type=Acts&isbncln=9780779858460",
+   "used_for": "Information manager, PIA"
+  },
+  {
+   "title": "W3C WCAG 2.2",
+   "url": "https://www.w3.org/TR/WCAG22/",
+   "used_for": "Accessibility criteria"
+  },
+  {
+   "title": "Ontario O. Reg. 191/11 (AODA IASR)",
+   "url": "https://www.ontario.ca/laws/regulation/110191",
+   "used_for": "Website accessibility"
+  },
+  {
+   "title": "Charter of the French language (C-11)",
+   "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11",
+   "used_for": "French requirements"
+  },
+  {
+   "title": "McCarthy Tetrault: employer obligations under the Charter from June 1 2025",
+   "url": "https://www.mccarthy.ca/en/insights/blogs/canadian-employer-advisor/employer-obligations-under-charter-french-language-coming-force-june-1-2025",
+   "used_for": "Bill 96 June 2025 changes, software"
+  },
+  {
+   "title": "Health Canada: Software as a Medical Device guidance",
+   "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/application-information/guidance-documents/software-medical-device-guidance-document.html",
+   "used_for": "SaMD status"
+  },
+  {
+   "title": "FDA: Clinical Decision Support Software guidance",
+   "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software",
+   "used_for": "CDS criteria"
+  },
+  {
+   "title": "DLA Piper: FDA updates CDS and general wellness guidances (Jan 2026)",
+   "url": "https://www.dlapiper.com/en/insights/publications/2026/01/fda-updates-its-clinical-decision-support-and-general-wellness-guidances-key-points",
+   "used_for": "2026 guidance revision"
+  },
+  {
+   "title": "PAAB Code of Advertising Acceptance",
+   "url": "https://code.paab.ca/",
+   "used_for": "Pharma promotional review"
+  },
+  {
+   "title": "Health Canada: advertising of prescription drugs to consumers",
+   "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/regulatory-requirements-advertising.html",
+   "used_for": "DTC limits"
+  },
+  {
+   "title": "ISPE GAMP 5 Second Edition",
+   "url": "https://ispe.org/publications/guidance-documents/gamp-5-guide-2nd-edition",
+   "used_for": "Risk-based validation"
+  },
+  {
+   "title": "AICPA Trust Services Criteria",
+   "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+   "used_for": "SOC 2 refs"
+  }
+ ]
+}

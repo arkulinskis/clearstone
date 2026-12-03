@@ -1,0 +1,73 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap">
+      <div class="cs-head">
+        <div class="grow">
+          <anvil-component type="Label" name="title" prop:text="Workspaces" prop:role='["cs-title"]'></anvil-component>
+          <anvil-component type="Label" name="sub" prop:role='["cs-sub"]'></anvil-component>
+        </div>
+      </div>
+
+      <div class="cs-panel" anvil:name="list_box">
+        <div class="cs-panel-head"><h2 class="cs-h3">Your workspaces</h2></div>
+        <anvil-component type="RepeatingPanel" name="ws_panel" prop:item_template="Clearstone.Items.WorkspaceRow" prop:role='["cs-rows"]'></anvil-component>
+        <div class="cs-empty" anvil:name="ws_empty">
+          <h3>No workspaces yet</h3>
+          <p>Create one below, or join your team's with an invite code.</p>
+        </div>
+      </div>
+
+      <div class="st-grid">
+        <div class="cs-panel">
+          <div class="cs-panel-head"><h2 class="cs-h3">Create a workspace</h2></div>
+          <div class="cs-panel-body st-form">
+            <label class="ui-field"><span>Workspace name</span>
+              <anvil-component type="TextBox" name="name_box" prop:placeholder="e.g. Northwind Health"></anvil-component>
+            </label>
+            <label class="ui-field"><span>What you're building <em>(optional)</em></span>
+              <anvil-component type="TextBox" name="product_box" prop:placeholder="e.g. An AI voice agent for patient support"></anvil-component>
+            </label>
+            <label class="ui-field"><span>Where it runs</span>
+              <anvil-component type="DropDown" name="stack_box"></anvil-component>
+            </label>
+            <fieldset class="st-regions">
+              <legend>Where your users and data are</legend>
+              <div class="st-checks">
+                <anvil-component type="CheckBox" name="r_canada" prop:text="Canada"></anvil-component>
+                <anvil-component type="CheckBox" name="r_quebec" prop:text="Quebec"></anvil-component>
+                <anvil-component type="CheckBox" name="r_ontario" prop:text="Ontario"></anvil-component>
+                <anvil-component type="CheckBox" name="r_us" prop:text="United States"></anvil-component>
+                <anvil-component type="CheckBox" name="r_europe" prop:text="Europe"></anvil-component>
+              </div>
+              <p class="st-hint">Regions decide which checklists apply. Leave United States unticked and the HIPAA checklists
+                start as not applicable. You can change regions later.</p>
+            </fieldset>
+            <div class="st-sample">
+              <anvil-component type="CheckBox" name="sample_box" prop:text="Start with sample progress"></anvil-component>
+              <p class="st-hint">Adds fictional team mates and two fictional clients with some work done, so you can explore.
+                For a clean start later, create another workspace without it.</p>
+            </div>
+            <anvil-component type="Label" name="create_error" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
+            <div class="st-actions">
+              <anvil-component type="Button" name="create_button" prop:text="Create workspace" prop:role='["btn", "btn-primary", "ic-plus"]'></anvil-component>
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-panel">
+          <div class="cs-panel-head"><h2 class="cs-h3">Join with an invite code</h2></div>
+          <div class="cs-panel-body st-form">
+            <p class="st-hint">An owner or admin of the workspace makes the code under Team and access and sends it to you.</p>
+            <label class="ui-field"><span>Invite code</span>
+              <anvil-component type="TextBox" name="code_box" prop:placeholder="CS-XXXXXXXX" prop:role='["st-code"]'></anvil-component>
+            </label>
+            <anvil-component type="Label" name="join_error" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
+            <div class="st-actions">
+              <anvil-component type="Button" name="join_button" prop:text="Join workspace" prop:role='["btn", "ic-key"]'></anvil-component>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

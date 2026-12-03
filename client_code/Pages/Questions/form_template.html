@@ -1,0 +1,41 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap">
+      <div class="cs-head">
+        <div class="grow">
+          <anvil-component type="Label" name="title" prop:text="Buyer questions" prop:role='["cs-title"]'></anvil-component>
+          <p class="cs-sub">The questions pharma companies, hospitals and their security, privacy and IT reviewers really ask, each linked to the checklists that let you answer them with evidence. A question is covered when every checklist behind it is complete.</p>
+        </div>
+      </div>
+
+      <div class="cs-stats qu-stats">
+        <div class="cs-stat"><anvil-component type="Label" name="c_covered" prop:role='["cs-big", "qu-n-ok"]'></anvil-component><span>covered</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="c_partly" prop:role='["cs-big"]'></anvil-component><span>partly covered</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="c_open" prop:role='["cs-big"]'></anvil-component><span>not yet</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="c_total" prop:role='["cs-big"]'></anvil-component><anvil-component type="Label" name="c_total_label" prop:role='["fine-print"]'></anvil-component></div>
+      </div>
+
+      <div class="qu-tools cs-noprint">
+        <anvil-component type="RepeatingPanel" name="theme_panel" prop:item_template="Clearstone.Items.FilterButton" prop:role='["qu-filters"]'></anvil-component>
+        <div class="qu-tools-row">
+          <label class="ui-field qu-status"><span>Status</span>
+            <anvil-component type="DropDown" name="status_box"></anvil-component>
+          </label>
+          <label class="ui-field qu-search"><span>Search</span>
+            <anvil-component type="TextBox" name="search_box" prop:placeholder="Search questions, for example backup or BAA"></anvil-component>
+          </label>
+        </div>
+      </div>
+
+      <anvil-component type="Label" name="shown" prop:role='["fine-print", "qu-shown"]'></anvil-component>
+      <anvil-component type="RepeatingPanel" name="questions_panel" prop:item_template="Clearstone.Items.QuestionRow" prop:role='["qu-list"]'></anvil-component>
+
+      <div class="ui-empty" anvil:name="empty">
+        <i class="ic ic-search"></i>
+        <h2>No questions match</h2>
+        <p>Try another theme or status, or clear the search.</p>
+        <anvil-component type="Button" name="clear_button" prop:text="Show all questions" prop:role='["btn", "btn-ghost"]'></anvil-component>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

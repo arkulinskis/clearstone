@@ -1,0 +1,7 @@
+<div class="hm-act">
+  <anvil-component type="Label" name="when" prop:role='["cs-code", "hm-act-when"]'></anvil-component>
+  <div class="hm-act-main">
+    <anvil-component type="Label" name="line" prop:role='["cs-wrap"]'></anvil-component>
+    <anvil-component type="Label" name="detail" prop:role='["fine-print", "cs-wrap"]' bind:text="self.item['detail']" bind:visible="bool(self.item['detail'])"></anvil-component>
+  </div>
+</div>

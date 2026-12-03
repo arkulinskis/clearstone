@@ -1,0 +1,11 @@
+<div class="tm-row tm-invite">
+  <div class="tm-who-text">
+    <anvil-component type="Label" name="email" prop:role='["tm-name", "cs-wrap"]' bind:text="self.item['email']"></anvil-component>
+    <anvil-component type="Label" name="meta" prop:role='["fine-print"]'></anvil-component>
+  </div>
+  <anvil-component type="Label" name="code" prop:role='["cs-code", "tm-code"]' bind:text="self.item['code']"></anvil-component>
+  <div class="tm-act">
+    <anvil-component type="Button" name="copy_button" prop:text="Copy code" prop:role='["btn", "btn-sm", "btn-ghost", "ic-copy"]'></anvil-component>
+    <anvil-component type="Button" name="cancel_button" prop:text="Cancel invite" prop:role='["btn", "btn-sm", "btn-ghost", "ic-x"]'></anvil-component>
+  </div>
+</div>

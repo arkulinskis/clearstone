@@ -1,0 +1,8 @@
+<div class="rp-theme">
+  <div class="rp-theme-head">
+    <anvil-component type="Label" name="theme" prop:role='["cs-h3"]' bind:text="self.item['theme']"></anvil-component>
+    <anvil-component type="Label" name="counts" prop:role='["fine-print"]'></anvil-component>
+  </div>
+  <anvil-component type="Clearstone.Components.Meter" name="meter" bind:value="self.item['pct']"></anvil-component>
+  <anvil-component type="RepeatingPanel" name="questions_panel" prop:item_template="Clearstone.Items.ReportQuestion" prop:role='["rp-qs", "cs-rows"]'></anvil-component>
+</div>

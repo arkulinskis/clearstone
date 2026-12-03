@@ -1,0 +1,18 @@
+<div class="cs-item">
+<a class="pl-row" anvil:name="link" href="#plan">
+  <span class="pl-row-main">
+    <span class="pl-row-top">
+      <anvil-component type="Label" name="code" prop:role='["cs-code"]' bind:text="self.item['code']"></anvil-component>
+      <anvil-component type="Label" name="title" prop:role='["pl-row-title"]' bind:text="self.item['title']"></anvil-component>
+    </span>
+    <anvil-component type="Label" name="meta" prop:role='["fine-print"]'></anvil-component>
+  </span>
+  <span class="pl-row-side">
+    <anvil-component type="Label" name="chip" prop:role='["cs-chip"]'></anvil-component>
+    <span class="pl-row-meter">
+      <anvil-component type="Clearstone.Components.Meter" name="meter" prop:label="Checklist progress"></anvil-component>
+      <anvil-component type="Label" name="pct" prop:role='["cs-num", "pl-row-pct"]'></anvil-component>
+    </span>
+  </span>
+</a>
+</div>

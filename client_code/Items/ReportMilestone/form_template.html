@@ -1,0 +1,15 @@
+<div class="rp-tr rp-ms">
+  <div class="rp-cell-main">
+    <div class="rp-line">
+      <anvil-component type="Label" name="key" prop:role='["cs-code"]' bind:text="self.item['key']"></anvil-component>
+      <anvil-component type="Label" name="title" prop:role='["rp-strong"]' bind:text="self.item['title']"></anvil-component>
+    </div>
+    <anvil-component type="Label" name="answers" prop:role='["fine-print"]'></anvil-component>
+  </div>
+  <anvil-component type="Label" name="complete" prop:role='["cs-num", "rp-c"]'></anvil-component>
+  <anvil-component type="Label" name="signed" prop:role='["cs-num", "rp-c"]'></anvil-component>
+  <div class="rp-meter-cell">
+    <anvil-component type="Label" name="pct" prop:role='["cs-num"]'></anvil-component>
+    <anvil-component type="Clearstone.Components.Meter" name="meter"></anvil-component>
+  </div>
+</div>

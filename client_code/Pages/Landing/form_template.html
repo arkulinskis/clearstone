@@ -1,0 +1,220 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="page-landing ln-page">
+      <!-- Tests and hero shots look for .lp-hero and the #auth/signup link inside it. -->
+      <section class="lp-hero ln-hero">
+        <div class="ui-wrap">
+          <div class="ln-hero-copy">
+            <h1>From MVP to <em>signed off</em></h1>
+            <p class="lp-lead">Clearstone is the plan that takes a health-AI app from working demo to something a hospital or
+              pharma buyer will sign for: compliance, security and recovery, QA and QC, and process, as checklists with
+              sign-offs and an audit trail.</p>
+            <div class="lp-cta" anvil:name="guest_cta">
+              <a class="ui-btn primary lg" href="#auth/signup">Start free <i class="ic ic-arrow"></i></a>
+              <a class="ui-btn lg" href="#inside" anvil:on-dom:click="self.jump_click">See what's inside</a>
+            </div>
+            <div class="lp-cta" anvil:name="member_cta">
+              <a class="ui-btn primary lg" href="#home">Open your plan <i class="ic ic-arrow"></i></a>
+              <a class="ui-btn lg" href="#inside" anvil:on-dom:click="self.jump_click">See what's inside</a>
+            </div>
+            <div class="lp-proof">
+              <span><i class="ic ic-check"></i>Free during early access</span>
+              <span><i class="ic ic-check"></i>Built from official sources</span>
+              <span><i class="ic ic-check"></i>Never stores patient data</span>
+            </div>
+          </div>
+
+          <figure class="ln-quarry" aria-label="Six milestones stacked like stone slabs, the top one stamped signed off">
+            <ol class="ln-slabs">
+              <li class="ln-slab ln-s6"><b>M6</b><span>Audit and enterprise ready</span><small>4 checklists</small>
+                <span class="ln-stamp" aria-hidden="true"><i class="ic ic-stamp"></i>Signed off</span></li>
+              <li class="ln-slab ln-s5"><b>M5</b><span>AI agent safety</span><small>4 checklists</small></li>
+              <li class="ln-slab ln-s4"><b>M4</b><span>Privacy and health data</span><small>5 checklists</small></li>
+              <li class="ln-slab ln-s3"><b>M3</b><span>Quality system</span><small>7 checklists</small></li>
+              <li class="ln-slab ln-s2"><b>M2</b><span>Secure and recoverable</span><small>7 checklists</small></li>
+              <li class="ln-slab ln-s1"><b>M1</b><span>Foundations</span><small>5 checklists</small></li>
+            </ol>
+            <figcaption class="ln-ground">Each milestone rests on the one below it.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="lp-section ln-asks" id="asks">
+        <div class="ui-wrap">
+          <div class="ln-head">
+            <h2>The two questions every buyer asks</h2>
+            <p>A hospital's privacy office or a pharma brand's vendor review always gets to these. Here is what your team
+              has to have done before you can answer them with dates and evidence instead of promises.</p>
+          </div>
+          <div class="ln-qs">
+            <article class="ln-q">
+              <h3 class="ln-q-text">"Is our data secure?"</h3>
+              <p class="ln-q-need">To answer it, you need:</p>
+              <ul class="ln-map">
+                <li><code class="cs-code">SEC-01</code><span>Encryption and key management</span></li>
+                <li><code class="cs-code">IAM-01</code><span>Identity and access management</span></li>
+                <li><code class="cs-code">LOG-01</code><span>Logging, monitoring and alerting</span></li>
+                <li><code class="cs-code">PEN-01</code><span>Independent penetration test</span></li>
+                <li><code class="cs-code">SOC2-01</code><span>SOC 2 Type I readiness</span></li>
+                <li><code class="cs-code">TRUST-01</code><span>Trust center and questionnaire answer pack</span></li>
+              </ul>
+              <p class="ln-q-good"><b>A good answer</b> points to encryption in transit and at rest, MFA and least privilege,
+                logging, an independent pen test and your SOC 2 status, with a trust center link.</p>
+            </article>
+            <article class="ln-q">
+              <h3 class="ln-q-text">"What happens if you crash?"</h3>
+              <p class="ln-q-need">To answer it, you need:</p>
+              <ul class="ln-map">
+                <li><code class="cs-code">BCK-01</code><span>Backups and restore testing</span></li>
+                <li><code class="cs-code">DR-01</code><span>Disaster recovery and business continuity</span></li>
+                <li><code class="cs-code">IR-01</code><span>Incident response and breach notification</span></li>
+                <li><code class="cs-code">LOG-01</code><span>Logging, monitoring and alerting</span></li>
+              </ul>
+              <p class="ln-q-good"><b>A good answer</b> states a tested RTO and RPO, backups in a second region, the dates of
+                your last restore and DR test, and what users see during an outage.</p>
+            </article>
+          </div>
+          <div class="ln-more">The library holds <anvil-component type="Label" name="q_count" prop:text="47" prop:role='["ln-n"]'></anvil-component>
+            buyer questions like these, from "Will you sign a BAA?" to "What stops the AI from giving medical advice?", each
+            mapped to the checklists that answer it.</div>
+        </div>
+      </section>
+
+      <section class="lp-section ln-inside" id="inside">
+        <div class="ui-wrap">
+          <div class="ln-head">
+            <h2>What's inside</h2>
+            <div class="ln-head-p"><anvil-component type="Label" name="cl_count" prop:text="36" prop:role='["ln-n"]'></anvil-component> checklists,
+              <anvil-component type="Label" name="it_count" prop:text="406" prop:role='["ln-n"]'></anvil-component> items and
+              <anvil-component type="Label" name="src_count" prop:text="66" prop:role='["ln-n"]'></anvil-component> official
+              sources, in six milestones you work through in order, plus a pack you copy for every client.</div>
+          </div>
+          <ol class="ln-ledger">
+            <li class="ln-row">
+              <code class="ln-key">M1</code>
+              <div class="ln-what"><h3>Foundations</h3><p>Know what you run, where the data lives and who owns each duty.</p>
+                <small>Inventory and data map, roles and policies, access, change management, people security.</small></div>
+              <div class="ln-count"><anvil-component type="Label" name="n_M1" prop:text="5" prop:role='["ln-big"]'></anvil-component><span>checklists</span></div>
+            </li>
+            <li class="ln-row">
+              <code class="ln-key">M2</code>
+              <div class="ln-what"><h3>Secure and recoverable</h3><p>Protect the data and prove you can come back from a crash.</p>
+                <small>Encryption, cloud hardening, app security, logging, backups, disaster recovery, incident response.</small></div>
+              <div class="ln-count"><anvil-component type="Label" name="n_M2" prop:text="7" prop:role='["ln-big"]'></anvil-component><span>checklists</span></div>
+            </li>
+            <li class="ln-row">
+              <code class="ln-key">M3</code>
+              <div class="ln-what"><h3>Quality system</h3><p>Build quality in (QA) and check it independently (QC) before every release.</p>
+                <small>Test strategy, environments, load testing, WCAG 2.2 AA and French, release sign-off, CAPA, clinical accuracy.</small></div>
+              <div class="ln-count"><anvil-component type="Label" name="n_M3" prop:text="7" prop:role='["ln-big"]'></anvil-component><span>checklists</span></div>
+            </li>
+            <li class="ln-row">
+              <code class="ln-key">M4</code>
+              <div class="ln-what"><h3>Privacy and health data</h3><p>Meet Canadian privacy law, provincial health laws and HIPAA where US data is involved.</p>
+                <small>PIPEDA and Quebec Law 25, PHIPA, HIPAA Security and Privacy rules, vendors and subprocessors.</small></div>
+              <div class="ln-count"><anvil-component type="Label" name="n_M4" prop:text="5" prop:role='["ln-big"]'></anvil-component><span>checklists</span></div>
+            </li>
+            <li class="ln-row">
+              <code class="ln-key">M5</code>
+              <div class="ln-what"><h3>AI agent safety</h3><p>Keep AI answers in scope, escalate to humans and catch adverse events.</p>
+                <small>Model risk, guardrails and escalation, adverse event capture, evaluation and red teaming.</small></div>
+              <div class="ln-count"><anvil-component type="Label" name="n_M5" prop:text="4" prop:role='["ln-big"]'></anvil-component><span>checklists</span></div>
+            </li>
+            <li class="ln-row">
+              <code class="ln-key">M6</code>
+              <div class="ln-what"><h3>Audit and enterprise ready</h3><p>Get independent proof: SOC 2, a penetration test and a ready answer pack.</p>
+                <small>Pen test, SOC 2 Type I readiness, the Type II observation period, trust center and answer pack.</small></div>
+              <div class="ln-count"><anvil-component type="Label" name="n_M6" prop:text="4" prop:role='["ln-big"]'></anvil-component><span>checklists</span></div>
+            </li>
+            <li class="ln-row ln-row-pc">
+              <code class="ln-key">PC</code>
+              <div class="ln-what"><h3>Per client</h3><p>Copied for every client you add, so each buyer gets its own trail.</p>
+                <small>Their security questionnaire, contracts and legal, go-live plan, and ongoing operations.</small></div>
+              <div class="ln-count"><anvil-component type="Label" name="n_PC" prop:text="4" prop:role='["ln-big"]'></anvil-component><span>checklists</span></div>
+            </li>
+          </ol>
+          <p class="ln-note">Every item says what "done" looks like, what evidence to keep and which sources it comes from.
+            Filter the plan by SOC 2, HIPAA, Law 25, PIPEDA, PHIPA, QA, QC or AI.</p>
+        </div>
+      </section>
+
+      <section class="lp-section ln-how" id="how">
+        <div class="ui-wrap">
+          <div class="ln-head"><h2>How it works</h2></div>
+          <ol class="ln-steps">
+            <li><h3>Set up a workspace</h3><p>Name your product, pick your regions and your stack. Checklists that don't apply
+              start as not applicable: no United States, no HIPAA work.</p></li>
+            <li><h3>Work the checklists</h3><p>Tick items, add evidence links and notes. A second person verifies each item
+              (maker-checker), and someone with the approve right signs off the checklist.</p></li>
+            <li><h3>Hand buyers the proof</h3><p>Share a readiness report and an answer pack for their questionnaire, showing who
+              signed what and when.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="lp-section ln-qaqc">
+        <div class="ui-wrap ln-split">
+          <div>
+            <h2>QA and QC are two different jobs</h2>
+            <p>Most early teams test as they build and call it done. Buyers in health care ask who checked the work, and
+              that has to be someone other than the person who did it.</p>
+          </div>
+          <dl class="ln-pair">
+            <div><dt>Quality assurance</dt><dd>Builds quality in: a test strategy, separate environments, load testing,
+              accessibility and French for Quebec. Covered by QA-01 to QA-04.</dd></div>
+            <div><dt>Quality control</dt><dd>Checks the result on its own: release verification and sign-off, defects traced to
+              a root cause with corrective action, and clinical accuracy review. Covered by QC-01 to QC-03.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="lp-section ln-trust">
+        <div class="ui-wrap ln-split">
+          <div>
+            <h2>Who can do what, and a record nobody can quietly edit</h2>
+            <p>Four roles: owners, admins, contributors and viewers. The right to approve is granted separately, so you choose
+              who can verify items and sign off. Taking it away never rewrites past sign-offs.</p>
+            <p>Every change goes into an append-only audit log. Each entry carries a SHA-256 hash of the one before it, so
+              one click shows whether any entry was changed or removed. Export it as CSV for your auditor.</p>
+          </div>
+          <div class="ln-log" role="img" aria-label="Example audit log: three entries, each hash linked to the previous one">
+            <div class="ln-log-row"><span class="ln-seq">#212</span><span class="ln-act">Ticked BCK-01.4 Restore test done</span><span class="ln-hash">prev 9f2c41e0 &#8594; a71d03b8</span></div>
+            <div class="ln-log-row"><span class="ln-seq">#213</span><span class="ln-act">Verified BCK-01.4</span><span class="ln-hash">prev a71d03b8 &#8594; 4be8c95f</span></div>
+            <div class="ln-log-row"><span class="ln-seq">#214</span><span class="ln-act">Signed off BCK-01</span><span class="ln-hash">prev 4be8c95f &#8594; e06a2d17</span></div>
+            <p class="ln-log-cap">Example entries. Your log shows real names and times.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section" id="faq">
+        <div class="ui-wrap">
+          <div class="ln-head"><h2>Questions</h2></div>
+          <div class="lp-faq">
+            <details><summary>Is it free?</summary><p>Yes, Clearstone is free during early access. If that changes, you'll hear
+              about it well before, and your plan and audit log stay yours.</p></details>
+            <details><summary>Is this legal advice?</summary><p>No. It is a structured plan built from official sources:
+              regulators' guidance, the laws themselves and the published frameworks. Every item links to the sources it is
+              based on, and the full list is in the app. For your own situation, talk to a lawyer or an auditor.</p></details>
+            <details><summary>Does it store patient data?</summary><p>No. Clearstone stores your checklist state, notes and links to
+              evidence that stays in your own systems. Never upload or paste personal health information into it.</p></details>
+            <details><summary>Does it make us SOC 2 or HIPAA compliant?</summary><p>It gets you ready. A SOC 2 report comes from an
+              independent auditor, and HIPAA compliance is something you keep doing. Clearstone tracks the work and the proof
+              along the way.</p></details>
+            <details><summary>Who made it?</summary><p>Arkvital, a small independent software studio. It started from the questions
+              health-AI teams keep getting from pharma and hospital buyers. Use Submit feedback in the app to tell us what is
+              missing.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section">
+        <div class="ui-wrap">
+          <div class="lp-band ln-band">
+            <div><h2>Know your answer before the buyer asks</h2><p>Set up a workspace with sample progress and look around.</p></div>
+            <a class="ui-btn lg" href="#auth/signup" anvil:name="band_link">Start free</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

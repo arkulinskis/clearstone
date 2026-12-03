@@ -1,0 +1,1458 @@
+{
+ "checklists": [
+  {
+   "code": "CQ-01",
+   "milestone": "Per-client",
+   "title": "Client security questionnaire",
+   "summary": "Every pharma or hospital client sends a security questionnaire before signing. Answering it fast, truthfully and from one approved source wins deals and avoids promises the team cannot keep.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "Law 25",
+    "PIPEDA",
+    "CAIQ v4",
+    "SIG"
+   ],
+   "items": [
+    {
+     "code": "CQ-01.01",
+     "title": "Log the questionnaire with client, format, owner and due date",
+     "detail": "Record the client, questionnaire type (SIG Lite, SIG Core, CAIQ v4, HECVAT, client spreadsheet or portal such as OneTrust or Whistic), number of questions, due date and one named owner in Clearstone. Ask the client for the version and any scoring rules.",
+     "done_when": "Questionnaire record exists with owner, due date and file or portal link.",
+     "evidence": "Clearstone record with original questionnaire file or portal screenshot.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "CQ-01.02",
+     "title": "Confirm scope: which product, data types and hosting the client will use",
+     "detail": "Write down which product modules, which data (PHI, PII, de-identified, none), which users (patients, HCPs, staff) and which regions are in scope, so answers are not over or under scoped. Confirm with the client contact by email.",
+     "done_when": "Scope note approved by the client contact in writing.",
+     "evidence": "Scope email or note attached to the record.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "CQ-01.03",
+     "title": "Map every question to an evidence item and checklist code",
+     "detail": "Tag each question with the matching checklist code (for example encryption to SEC-01, backups to BCK-01, DR to DR-01) and the evidence file that proves it. Questions with no matching evidence go on a gap list.",
+     "done_when": "100 percent of questions carry a checklist code or are on the gap list.",
+     "evidence": "Mapping sheet exported from Clearstone.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "CQ-01.04",
+     "title": "Draft answers from the approved answer pack, not from memory",
+     "detail": "Copy answers from the TRUST-01 answer pack and only edit them for client scope. Each answer states the control, the tool or setting, and how it is checked. Use Yes, No, Partial or N/A exactly as the form asks.",
+     "done_when": "Every drafted answer links to its answer pack source entry.",
+     "evidence": "Draft questionnaire with source links.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "CQ-01.05",
+     "title": "Mark planned controls honestly as planned with a target date",
+     "detail": "Where a control is in progress (for example SOC 2 Type 2 observation period), answer Partial or No with the plan and date. Never answer Yes for a control that is not live today.",
+     "done_when": "No Yes answer refers to a control that lacks current evidence.",
+     "evidence": "Reviewer sign-off note listing all Partial and Planned answers.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "CQ-01.06",
+     "title": "Record client-specific gaps and decide fix, compensate or decline",
+     "detail": "For each gap, decide one of: fix before go-live, offer a compensating control, or decline the requirement. Give each fix an owner and date and link it to the matching checklist item.",
+     "done_when": "Every gap has a decision, owner and date.",
+     "evidence": "Gap register for this client.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC3.2",
+      "SOC 2 CC9.2"
+     ]
+    },
+    {
+     "code": "CQ-01.07",
+     "title": "Second person checks answers against live evidence",
+     "detail": "A person who did not draft the answers opens the evidence for a sample of at least 20 percent of answers (and all answers on encryption, backups, DR, breach notice, data location and AI) and confirms they are true today.",
+     "done_when": "QC reviewer signs the checked sample with no open mismatches.",
+     "evidence": "QC checklist with sampled question numbers and result.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC2.3",
+      "SOC 2 CC4.1"
+     ]
+    },
+    {
+     "code": "CQ-01.08",
+     "title": "Legal and privacy review answers that become contract promises",
+     "detail": "Send answers on breach notice timing, data location, subprocessors, data deletion, liability, insurance and HIPAA or Law 25 status to legal or the privacy officer. Questionnaires are often attached to the contract as an exhibit, so answers can bind the company.",
+     "done_when": "Legal or privacy officer approval recorded on those answers.",
+     "evidence": "Approval email or Clearstone sign-off.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 3.1",
+      "PIPEDA 4.1"
+     ]
+    },
+    {
+     "code": "CQ-01.09",
+     "title": "Submit with an NDA in place and share evidence through a controlled room",
+     "detail": "Confirm a mutual NDA is signed before sending SOC 2 reports, pentest summaries or policies. Share through the trust center or a data room with expiring links and download logs, not email attachments.",
+     "done_when": "NDA on file and evidence shared through a logged channel.",
+     "evidence": "NDA copy and data room access log.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3",
+      "SOC 2 C1.1"
+     ]
+    },
+    {
+     "code": "CQ-01.10",
+     "title": "Hold the follow-up call and log every clarification",
+     "detail": "Book a 30 to 60 minute call with the client's reviewer. Bring the security lead and, for AI or clinical topics, the product owner. Log each question asked and the answer given in the client record.",
+     "done_when": "Call notes saved and all follow-up questions answered in writing.",
+     "evidence": "Call notes and follow-up email.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "CQ-01.11",
+     "title": "Turn remediation commitments into dated checklist items",
+     "detail": "Any promise made to the client (for example annual pentest shared, MFA for client admins, French UI by a date) becomes an item with owner and due date in the matching checklist, tagged with the client name.",
+     "done_when": "Each commitment appears as an item with owner and date.",
+     "evidence": "Links to the created items.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC9.2"
+     ]
+    },
+    {
+     "code": "CQ-01.12",
+     "title": "Track commitments to closure and tell the client when done",
+     "detail": "Review open commitments monthly. When one closes, send the client the evidence and update the answer pack so the next questionnaire is stronger.",
+     "done_when": "All commitments closed or re-dated with client agreement.",
+     "evidence": "Closure emails and updated answer pack entries.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3",
+      "SOC 2 CC4.2"
+     ]
+    },
+    {
+     "code": "CQ-01.13",
+     "title": "Archive the final submitted version and feed new answers into TRUST-01",
+     "detail": "Store the exact submitted file, date and reviewer. Add any new good answers to the answer pack and flag outdated ones.",
+     "done_when": "Final version archived and answer pack updated within 5 business days.",
+     "evidence": "Archived file and answer pack change log.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CL-01",
+   "milestone": "Per-client",
+   "title": "Client contracts and legal",
+   "summary": "The contract set turns security promises into legal duties: who owns data, where it lives, how fast a breach is reported, what happens to safety signals and what the client gets back when the service ends.",
+   "frameworks": [
+    "Law 25",
+    "PIPEDA",
+    "HIPAA",
+    "PHIPA",
+    "SOC 2",
+    "ICH E2D"
+   ],
+   "items": [
+    {
+     "code": "CL-01.01",
+     "title": "Agree the Master Services Agreement with liability caps and governing law",
+     "detail": "Negotiate the MSA covering scope, fees, warranties, limitation of liability (with a separate higher cap for data breach if requested), indemnities, governing law (Québec or Ontario) and order of precedence between MSA, DPA, SLA and statements of work.",
+     "done_when": "MSA signed by both parties and stored with its version.",
+     "evidence": "Signed MSA PDF.",
+     "kind": "policy",
+     "effort": "L",
+     "refs": [
+      "SOC 2 CC9.2"
+     ]
+    },
+    {
+     "code": "CL-01.02",
+     "title": "Sign a Data Processing Agreement listing data types, purposes and subprocessors",
+     "detail": "The DPA states the company acts only on the client's documented instructions, lists personal and health data categories, purposes, retention, subprocessors (AWS, LLM, TTS, avatar providers) with locations, security measures, audit rights and assistance with access requests.",
+     "done_when": "Signed DPA with current subprocessor list attached.",
+     "evidence": "Signed DPA and subprocessor annex.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "PIPEDA 4.1.3",
+      "Law 25 s. 18.3",
+      "SOC 2 CC9.2"
+     ]
+    },
+    {
+     "code": "CL-01.03",
+     "title": "Sign a Business Associate Agreement if the client is a US covered entity with PHI",
+     "detail": "If US protected health information flows, sign a BAA meeting 45 CFR 164.504(e): permitted uses, safeguards, reporting of breaches and security incidents, subcontractor BAAs, access and amendment support, return or destruction at end. Confirm BAAs exist down the chain (AWS BAA, LLM vendor BAA or zero retention terms).",
+     "done_when": "Signed BAA on file, or a written decision that no US PHI is in scope.",
+     "evidence": "Signed BAA and downstream BAA list.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.504(e)",
+      "HIPAA 164.308(b)(1)",
+      "HIPAA 164.314(a)"
+     ]
+    },
+    {
+     "code": "CL-01.04",
+     "title": "Put a written Law 25 agreement in place for processing on the client's behalf",
+     "detail": "Where the company processes personal information for a Québec client, the written mandate or contract must set the protection measures, limit use to the mandate, bar keeping the data after the mandate ends, require notice of any confidentiality incident and allow the client to verify compliance.",
+     "done_when": "Section 18.3 clauses present in the signed DPA or contract.",
+     "evidence": "Clause mapping table pointing to contract sections.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 18.3"
+     ]
+    },
+    {
+     "code": "CL-01.05",
+     "title": "Support the client's PIA before data leaves Québec",
+     "detail": "If Québec personal information is stored or processed outside Québec (including Ontario AWS region, US LLM APIs), give the client what they need for their privacy impact assessment: data map, locations, legal regime, safeguards, contract terms. The transfer needs a written agreement reflecting the PIA result.",
+     "done_when": "Client PIA inputs delivered and transfer agreement signed.",
+     "evidence": "PIA input pack and transfer clause.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "Law 25 s. 17",
+      "Law 25 s. 3.3"
+     ]
+    },
+    {
+     "code": "CL-01.06",
+     "title": "Add a data residency clause naming regions and the change process",
+     "detail": "State where data at rest and in processing lives (for example AWS ca-central-1 Montréal and ca-west-1 Calgary for backups), which subprocessors process outside Canada and for what, and that any new location needs advance written notice (for example 30 days) and a right to object.",
+     "done_when": "Residency clause signed and matches the live data map.",
+     "evidence": "Clause text and ASSET-01 data map export.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 17",
+      "PIPEDA 4.1.3"
+     ]
+    },
+    {
+     "code": "CL-01.07",
+     "title": "Sign an SLA with uptime, RTO, RPO, support hours and service credits",
+     "detail": "Define monthly uptime target (for example 99.9 percent, excluding agreed maintenance windows), RTO (for example 4 hours) and RPO (for example 1 hour or less) that DR-01 tests have actually achieved, support response times by severity, status page and a credit table.",
+     "done_when": "SLA numbers match the latest DR test results.",
+     "evidence": "Signed SLA and last DR-01 test report.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "SOC 2 A1.1",
+      "SOC 2 A1.3"
+     ]
+    },
+    {
+     "code": "CL-01.08",
+     "title": "Fix the incident and breach notice timeline in the contract",
+     "detail": "Commit to notify the client of a security or confidentiality incident affecting their data within a set time (commonly 24 to 72 hours of discovery), with named contacts, minimum content of the notice and cooperation duties. Align with HIPAA (without unreasonable delay, max 60 days) and Law 25 notice to the CAI.",
+     "done_when": "Notice clause signed and copied into the IR-01 runbook contact list.",
+     "evidence": "Clause text and runbook entry.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 3.5",
+      "HIPAA 164.410",
+      "SOC 2 CC7.4"
+     ]
+    },
+    {
+     "code": "CL-01.09",
+     "title": "Sign a safety data exchange agreement for adverse events with pharma clients",
+     "detail": "For pharma brand programs, agree a pharmacovigilance or safety data exchange agreement: what counts as an adverse event or product complaint, the 4 minimum criteria, forwarding time (often 1 business day from awareness), format, reconciliation frequency and training records.",
+     "done_when": "Agreement signed by the client's drug safety team.",
+     "evidence": "Signed safety data exchange agreement.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "ICH E2D"
+     ]
+    },
+    {
+     "code": "CL-01.10",
+     "title": "Agree who approves content and the medical, legal, regulatory review flow",
+     "detail": "State that the client owns and approves all promotional and medical content through its MLR or PRC process, that the AI may only use approved content, how changes are requested, and who is liable for off-label or unapproved statements.",
+     "done_when": "Content responsibility clause signed and named approvers listed.",
+     "evidence": "Clause text and approver list.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": []
+    },
+    {
+     "code": "CL-01.11",
+     "title": "Settle IP, AI output ownership and training data use",
+     "detail": "State who owns platform IP, client content, transcripts and AI outputs; that client data and conversations are not used to train models (company or third party) without written consent; and that third-party model and voice licenses permit commercial use.",
+     "done_when": "IP and AI clause signed; license review on file for every model used.",
+     "evidence": "Clause text and model license register.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC9.2"
+     ]
+    },
+    {
+     "code": "CL-01.12",
+     "title": "Provide insurance certificates for cyber, E&O and general liability",
+     "detail": "Send current certificates for cyber liability, technology errors and omissions and commercial general liability with limits the client requires (often 2 to 5 million CAD per claim). Calendar renewal dates.",
+     "done_when": "Certificates sent and renewal dates in the calendar.",
+     "evidence": "Insurance certificates.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC9.1"
+     ]
+    },
+    {
+     "code": "CL-01.13",
+     "title": "Define termination, data return format and certified deletion",
+     "detail": "State the export format (for example CSV and JSON plus media files), return window (for example 30 days), deletion from production and backups within a set time once backups expire, and a signed deletion certificate.",
+     "done_when": "Exit clause signed and matches BCK-01 backup retention.",
+     "evidence": "Clause text and retention schedule.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 23",
+      "HIPAA 164.504(e)(2)(ii)(J)",
+      "SOC 2 C1.2"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CD-01",
+   "milestone": "Per-client",
+   "title": "Client deployment and go-live plan",
+   "summary": "A written go-live plan shows the client that launch is controlled: their environment is set up correctly, their staff are trained, content is approved and there is a tested way back if launch goes wrong.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "Law 25",
+    "WCAG 2.2"
+   ],
+   "items": [
+    {
+     "code": "CD-01.01",
+     "title": "Run the kickoff and agree the project plan, roles and RACI",
+     "detail": "Hold a kickoff with client project lead, IT, privacy, medical or brand owner and safety contact. Agree milestones, RACI, communication channel and escalation path.",
+     "done_when": "Plan and RACI approved by client project lead.",
+     "evidence": "Kickoff deck, RACI and approved plan.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "CD-01.02",
+     "title": "Set up the client tenant and environments with least privilege",
+     "detail": "Create a separate tenant or isolated workspace, staging and production configuration, client-specific encryption keys if offered, admin accounts with MFA and named roles. Use infrastructure as code so the setup is repeatable.",
+     "done_when": "Tenant created from code and isolation test passed.",
+     "evidence": "IaC change record and isolation test output.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC6.1",
+      "SOC 2 CC6.3"
+     ]
+    },
+    {
+     "code": "CD-01.03",
+     "title": "Connect client SSO and test login, roles and deprovisioning",
+     "detail": "Configure SAML or OIDC with the client IdP (Entra ID, Okta), map groups to roles, enforce MFA, and test that disabling a user in the IdP removes access within the agreed time.",
+     "done_when": "Login, role mapping and deprovisioning tests pass in staging.",
+     "evidence": "SSO test log with screenshots.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC6.2",
+      "HIPAA 164.312(d)"
+     ]
+    },
+    {
+     "code": "CD-01.04",
+     "title": "Get written sign-off on the data flow diagram for this client",
+     "detail": "Show every data path: patient channel, web or app, AWS region, LLM, speech to text, TTS, avatar, logs, analytics, AE forwarding and backups, with locations. The client's privacy and IT owners sign it.",
+     "done_when": "Signed data flow diagram matching the DPA subprocessor list.",
+     "evidence": "Signed diagram.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 3.3",
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "CD-01.05",
+     "title": "Load client content and get MLR approval of the final AI configuration",
+     "detail": "Load only approved content, prompts, safe answers and escalation messages. Export the full configuration and sample transcripts for the client's MLR review and record the approval number.",
+     "done_when": "MLR approval reference recorded for the exact content version deployed.",
+     "evidence": "MLR approval record and content version hash.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": []
+    },
+    {
+     "code": "CD-01.06",
+     "title": "Run user acceptance testing with the client against agreed scripts",
+     "detail": "Agree UAT scripts covering happy paths, off-topic and unsafe questions, AE detection, escalation to a human, French and English, accessibility checks and failure messages. Log defects in QC-02.",
+     "done_when": "All critical and high UAT defects closed; client signs UAT.",
+     "evidence": "UAT report and client signature.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC8.1"
+     ]
+    },
+    {
+     "code": "CD-01.07",
+     "title": "Share current penetration test and retest evidence",
+     "detail": "Provide the latest independent pentest executive summary and retest letter covering the version going live. If findings are open, share the remediation plan and dates.",
+     "done_when": "No open critical or high findings on the release going live.",
+     "evidence": "Pentest summary and retest letter.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC4.1",
+      "SOC 2 CC7.1"
+     ]
+    },
+    {
+     "code": "CD-01.08",
+     "title": "Train client staff and record attendance",
+     "detail": "Train client admins, escalation responders and safety contacts on the console, handling escalations, AE forwarding, reporting incidents and their privacy duties. Keep attendance and short quiz results.",
+     "done_when": "All named client roles trained before launch.",
+     "evidence": "Attendance list, slides and quiz results.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.2"
+     ]
+    },
+    {
+     "code": "CD-01.09",
+     "title": "Write and test the rollback plan",
+     "detail": "Document how to switch off the AI agent, show a fallback message or human contact, roll back to the previous release and restore data. Rehearse it once in staging and time it.",
+     "done_when": "Rollback rehearsed in staging within the agreed time.",
+     "evidence": "Rollback runbook and rehearsal log.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC8.1",
+      "SOC 2 A1.2"
+     ]
+    },
+    {
+     "code": "CD-01.10",
+     "title": "Hold a go/no-go meeting with a signed checklist",
+     "detail": "Review UAT, pentest, MLR approval, SSO, monitoring, on-call roster, safety exchange readiness and rollback plan. Client and company owners sign go or no-go.",
+     "done_when": "Signed go/no-go record.",
+     "evidence": "Go/no-go checklist with signatures.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC8.1"
+     ]
+    },
+    {
+     "code": "CD-01.11",
+     "title": "Launch in a planned window with monitoring and named on-call",
+     "detail": "Deploy during the agreed window, watch dashboards for errors, latency and escalation volume, confirm AE forwarding works with a test case agreed with the safety team, and send a launch notice.",
+     "done_when": "Launch smoke test passes and launch notice sent.",
+     "evidence": "Deployment record and smoke test log.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC7.2",
+      "SOC 2 CC8.1"
+     ]
+    },
+    {
+     "code": "CD-01.12",
+     "title": "Run 2 to 4 weeks of hypercare with daily checks and weekly reports",
+     "detail": "Daily review of errors, escalations, AE captures and transcripts sample; weekly report to the client; fast-track fixes through normal change control.",
+     "done_when": "Hypercare exit criteria met and client agrees to move to normal support.",
+     "evidence": "Hypercare reports and exit sign-off.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC7.2"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CO-01",
+   "milestone": "Per-client",
+   "title": "Client ongoing operations",
+   "summary": "After launch the client wants proof, not promises: regular service and uptime reports, access reviews, tested recovery and clean safety reconciliation, then a clean exit if they leave.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "Law 25",
+    "ICH E2D"
+   ],
+   "items": [
+    {
+     "code": "CO-01.01",
+     "title": "Send a monthly service report",
+     "detail": "Include usage, incidents, changes deployed, open defects, escalations to humans, AE and complaint counts, and any subprocessor changes. Send by the 10th of each month.",
+     "done_when": "Report delivered every month on time.",
+     "evidence": "Monthly report archive.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "CO-01.02",
+     "title": "Report uptime against the SLA and apply credits",
+     "detail": "Calculate monthly uptime from the external monitor, list outages with cause, and apply any service credits automatically.",
+     "done_when": "Uptime report delivered and credits applied where due.",
+     "evidence": "Monitor export and credit records.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 A1.1"
+     ]
+    },
+    {
+     "code": "CO-01.03",
+     "title": "Run a quarterly access review with the client",
+     "detail": "Export all client tenant users and company staff with access to client data. Client confirms their users; company removes stale accounts within 5 business days.",
+     "done_when": "Review signed each quarter and removals done.",
+     "evidence": "Access review sheet with sign-off.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC6.2",
+      "SOC 2 CC6.3",
+      "HIPAA 164.308(a)(4)"
+     ]
+    },
+    {
+     "code": "CO-01.04",
+     "title": "Share annual DR test results with measured RTO and RPO",
+     "detail": "Run the DR-01 failover or restore test at least yearly and send the client a summary showing measured RTO and RPO against SLA targets and any fixes.",
+     "done_when": "Summary shared within 30 days of the test.",
+     "evidence": "DR test summary.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "SOC 2 A1.3",
+      "HIPAA 164.308(a)(7)(ii)(D)"
+     ]
+    },
+    {
+     "code": "CO-01.05",
+     "title": "Run a joint incident drill with the client at least yearly",
+     "detail": "Tabletop a realistic scenario (for example leaked transcript or LLM vendor outage) with client contacts. Test notice timing, contacts and decisions.",
+     "done_when": "Drill held and lessons logged as actions.",
+     "evidence": "Drill report and action list.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC7.4",
+      "SOC 2 CC7.5"
+     ]
+    },
+    {
+     "code": "CO-01.06",
+     "title": "Reconcile adverse events and complaints with the client's safety team",
+     "detail": "On the agreed schedule (often monthly), match AE and complaint records sent against records received by the client's safety database. Investigate every mismatch.",
+     "done_when": "Reconciliation signed with zero unexplained mismatches.",
+     "evidence": "Reconciliation log.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "ICH E2D"
+     ]
+    },
+    {
+     "code": "CO-01.07",
+     "title": "Re-approve content on the client's MLR cycle",
+     "detail": "Track content expiry dates (often 12 to 24 months) and label or indication changes. Resubmit changed or expiring content and remove content that loses approval.",
+     "done_when": "No expired content live.",
+     "evidence": "Content register with approval dates.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": []
+    },
+    {
+     "code": "CO-01.08",
+     "title": "Notify the client before subprocessor or data location changes",
+     "detail": "Give advance written notice (as the DPA says, for example 30 days) of new subprocessors or locations and handle objections.",
+     "done_when": "Every change notified within the contract window.",
+     "evidence": "Notice emails and subprocessor list history.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "Law 25 s. 18.3",
+      "SOC 2 CC9.2"
+     ]
+    },
+    {
+     "code": "CO-01.09",
+     "title": "Refresh renewal evidence each year",
+     "detail": "Before renewal send the current SOC 2 report or bridge letter, pentest summary, insurance certificates, updated questionnaire answers and policy changes.",
+     "done_when": "Evidence pack delivered at least 30 days before renewal.",
+     "evidence": "Renewal evidence pack.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "CO-01.10",
+     "title": "Review transcripts and AI quality samples with the client quarterly",
+     "detail": "Share sampled conversations, guardrail triggers, escalation outcomes and evaluation scores. Agree fixes and content changes.",
+     "done_when": "Quarterly review held and actions logged.",
+     "evidence": "Review notes and evaluation report.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": []
+    },
+    {
+     "code": "CO-01.11",
+     "title": "Offboard: export data, delete it and certify deletion",
+     "detail": "On termination export client data in the agreed format, disable SSO and accounts, delete data from production, logs and vendor systems, let backups expire on schedule, and send a signed deletion certificate.",
+     "done_when": "Deletion certificate sent within the contract deadline.",
+     "evidence": "Export receipt, deletion logs and certificate.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "Law 25 s. 23",
+      "HIPAA 164.504(e)(2)(ii)(J)",
+      "SOC 2 C1.2"
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "code": "Q-01",
+   "theme": "Data security",
+   "question": "Is our data secure?",
+   "who_asks": "InfoSec",
+   "why_they_ask": "It is the first question every client asks and the umbrella for all others.",
+   "good_answer": "Point to encryption in transit and at rest, MFA and least privilege, logging, an independent pentest and the SOC 2 status, with a trust center link.",
+   "covered_by": [
+    "SEC-01",
+    "IAM-01",
+    "LOG-01",
+    "PEN-01",
+    "SOC2-01",
+    "TRUST-01"
+   ]
+  },
+  {
+   "code": "Q-02",
+   "theme": "Availability and recovery",
+   "question": "What happens if you crash, go down or lose our data?",
+   "who_asks": "IT",
+   "why_they_ask": "A patient-facing service that fails or loses data harms patients and the brand.",
+   "good_answer": "State tested RTO and RPO, backups in a second region, the last restore and DR test dates, and what users see during an outage.",
+   "covered_by": [
+    "BCK-01",
+    "DR-01",
+    "LOG-01",
+    "IR-01"
+   ]
+  },
+  {
+   "code": "Q-03",
+   "theme": "Data security",
+   "question": "Is data encrypted in transit and at rest, and who manages the keys?",
+   "who_asks": "InfoSec",
+   "why_they_ask": "Encryption limits the damage of a breach or lost disk.",
+   "good_answer": "TLS 1.2 or higher everywhere, AES-256 at rest with AWS KMS, key rotation and limited key access, optional client-managed keys.",
+   "covered_by": [
+    "SEC-01"
+   ]
+  },
+  {
+   "code": "Q-04",
+   "theme": "Data security",
+   "question": "Do you have a current SOC 2 Type 2 or ISO 27001 report we can review?",
+   "who_asks": "Procurement",
+   "why_they_ask": "Independent audit reports replace dozens of questions.",
+   "good_answer": "Share the report under NDA; if Type 2 is in progress, share Type 1 or readiness letter, auditor name and the observation period dates.",
+   "covered_by": [
+    "SOC2-01",
+    "SOC2-02",
+    "TRUST-01"
+   ]
+  },
+  {
+   "code": "Q-05",
+   "theme": "Data security",
+   "question": "When was your last independent penetration test and are all high findings fixed?",
+   "who_asks": "InfoSec",
+   "why_they_ask": "Shows the controls survive a real attacker.",
+   "good_answer": "Annual test by a named firm, executive summary and retest letter showing critical and high findings closed.",
+   "covered_by": [
+    "PEN-01",
+    "SEC-03"
+   ]
+  },
+  {
+   "code": "Q-06",
+   "theme": "Data security",
+   "question": "How do you control and review access to our data by your staff?",
+   "who_asks": "InfoSec",
+   "why_they_ask": "Insider access is a common breach cause.",
+   "good_answer": "SSO with MFA, role-based least privilege, just-in-time production access, quarterly access reviews and logged access.",
+   "covered_by": [
+    "IAM-01",
+    "LOG-01",
+    "CO-01"
+   ]
+  },
+  {
+   "code": "Q-07",
+   "theme": "Data security",
+   "question": "Do you support SSO with our identity provider and MFA for all users?",
+   "who_asks": "IT",
+   "why_they_ask": "They want to control joiners and leavers centrally.",
+   "good_answer": "SAML or OIDC with Entra ID or Okta, enforced MFA, group to role mapping and deprovisioning tested.",
+   "covered_by": [
+    "IAM-01",
+    "CD-01"
+   ]
+  },
+  {
+   "code": "Q-08",
+   "theme": "Data security",
+   "question": "How do you secure your code and changes before they reach production?",
+   "who_asks": "InfoSec",
+   "why_they_ask": "Insecure changes are a main source of vulnerabilities.",
+   "good_answer": "Peer reviewed pull requests, protected branches, automated tests, dependency and secret scanning, separate environments.",
+   "covered_by": [
+    "SDLC-01",
+    "SEC-03",
+    "QA-02"
+   ]
+  },
+  {
+   "code": "Q-09",
+   "theme": "Data security",
+   "question": "How is our data separated from other clients' data?",
+   "who_asks": "InfoSec",
+   "why_they_ask": "Multi-tenant leaks expose them to other companies.",
+   "good_answer": "Tenant isolation enforced in the data layer, tested in automated tests and in the pentest.",
+   "covered_by": [
+    "SEC-03",
+    "SEC-02",
+    "PEN-01"
+   ]
+  },
+  {
+   "code": "Q-10",
+   "theme": "Data security",
+   "question": "How do you detect and respond to security events, and how fast do you tell us about a breach?",
+   "who_asks": "InfoSec",
+   "why_they_ask": "They have their own legal notice duties.",
+   "good_answer": "Central logging with alerts, on-call, written IR plan tested yearly, contractual notice within an agreed number of hours.",
+   "covered_by": [
+    "LOG-01",
+    "IR-01",
+    "CL-01"
+   ]
+  },
+  {
+   "code": "Q-11",
+   "theme": "Data security",
+   "question": "Do you run vulnerability scanning and patch on a schedule?",
+   "who_asks": "InfoSec",
+   "why_they_ask": "Unpatched systems are the easiest way in.",
+   "good_answer": "Continuous scanning of cloud, containers and dependencies with fix deadlines by severity (for example critical in 7 days).",
+   "covered_by": [
+    "SEC-02",
+    "SEC-03"
+   ]
+  },
+  {
+   "code": "Q-12",
+   "theme": "Data security",
+   "question": "Can you show logs of who accessed our data and keep them for our audits?",
+   "who_asks": "IT",
+   "why_they_ask": "Audit trails are needed for investigations and HIPAA.",
+   "good_answer": "Immutable access and admin logs kept at least 1 year (6 years for HIPAA documentation), exportable on request.",
+   "covered_by": [
+    "LOG-01",
+    "HIPAA-01"
+   ]
+  },
+  {
+   "code": "Q-13",
+   "theme": "Availability and recovery",
+   "question": "What uptime do you commit to and how do you measure it?",
+   "who_asks": "Procurement",
+   "why_they_ask": "Uptime is the SLA they will hold you to.",
+   "good_answer": "A signed SLA percentage measured by an external monitor, a public status page and service credits.",
+   "covered_by": [
+    "CL-01",
+    "CO-01",
+    "LOG-01"
+   ]
+  },
+  {
+   "code": "Q-14",
+   "theme": "Availability and recovery",
+   "question": "What are your RTO and RPO, and when did you last prove them?",
+   "who_asks": "IT",
+   "why_they_ask": "Targets without tests are guesses.",
+   "good_answer": "Specific hours and minutes plus the date and measured result of the last DR test.",
+   "covered_by": [
+    "DR-01",
+    "BCK-01"
+   ]
+  },
+  {
+   "code": "Q-15",
+   "theme": "Availability and recovery",
+   "question": "Where are backups stored, how often, and have you tested a restore?",
+   "who_asks": "IT",
+   "why_they_ask": "Untested backups often fail when needed.",
+   "good_answer": "Automated encrypted backups, cross-region copy in Canada, immutable retention and a documented restore test each quarter.",
+   "covered_by": [
+    "BCK-01",
+    "SEC-01"
+   ]
+  },
+  {
+   "code": "Q-16",
+   "theme": "Availability and recovery",
+   "question": "What happens if your AI or voice provider goes down?",
+   "who_asks": "IT",
+   "why_they_ask": "Third-party APIs are single points of failure.",
+   "good_answer": "Graceful fallback message or human handoff, provider status monitoring, and a tested switch to a backup provider where possible.",
+   "covered_by": [
+    "DR-01",
+    "VEND-01",
+    "AI-02"
+   ]
+  },
+  {
+   "code": "Q-17",
+   "theme": "Availability and recovery",
+   "question": "Do you have a business continuity plan if key staff are unavailable?",
+   "who_asks": "Procurement",
+   "why_they_ask": "Small vendors depend on a few people.",
+   "good_answer": "Written BCP with backups for each critical role, documented runbooks and shared on-call.",
+   "covered_by": [
+    "DR-01",
+    "GOV-01"
+   ]
+  },
+  {
+   "code": "Q-18",
+   "theme": "Availability and recovery",
+   "question": "Have you load tested for our expected volume of patients?",
+   "who_asks": "IT",
+   "why_they_ask": "Launch campaigns can cause traffic spikes.",
+   "good_answer": "Load test results at 2 to 3 times expected peak with latency and error rates.",
+   "covered_by": [
+    "QA-03"
+   ]
+  },
+  {
+   "code": "Q-19",
+   "theme": "Privacy and residency",
+   "question": "Where exactly is our data stored and processed, including by subprocessors?",
+   "who_asks": "Privacy",
+   "why_they_ask": "Residency drives legal risk and Law 25 transfer duties.",
+   "good_answer": "AWS Canada regions for storage, a full subprocessor list with locations, and which steps (for example LLM inference) leave Canada.",
+   "covered_by": [
+    "ASSET-01",
+    "VEND-01",
+    "PRIV-01"
+   ]
+  },
+  {
+   "code": "Q-20",
+   "theme": "Privacy and residency",
+   "question": "Does any data leave Canada, and if it leaves Québec have you done a privacy impact assessment?",
+   "who_asks": "Privacy",
+   "why_they_ask": "Law 25 requires a PIA and a written agreement before communicating personal information outside Québec.",
+   "good_answer": "Clear yes or no per data flow, a completed PIA and written agreements with each foreign processor.",
+   "covered_by": [
+    "PRIV-01",
+    "VEND-01",
+    "CL-01"
+   ]
+  },
+  {
+   "code": "Q-21",
+   "theme": "Privacy and residency",
+   "question": "Will you sign our DPA and, for US data, a BAA?",
+   "who_asks": "Privacy",
+   "why_they_ask": "Contracts are required before they can share personal or health data.",
+   "good_answer": "Yes, with a standard DPA ready, BAA template ready and downstream BAAs with AWS and AI vendors in place.",
+   "covered_by": [
+    "CL-01",
+    "HIPAA-02",
+    "VEND-01"
+   ]
+  },
+  {
+   "code": "Q-22",
+   "theme": "Privacy and residency",
+   "question": "What personal health information do you collect from patients and how do you minimize it?",
+   "who_asks": "Privacy",
+   "why_they_ask": "Less data means less risk and is required by law.",
+   "good_answer": "Data inventory per field, no collection beyond purpose, redaction of identifiers in logs and transcripts.",
+   "covered_by": [
+    "ASSET-01",
+    "PRIV-01",
+    "PRIV-02"
+   ]
+  },
+  {
+   "code": "Q-23",
+   "theme": "Privacy and residency",
+   "question": "How long do you keep conversations and how do you delete them?",
+   "who_asks": "Privacy",
+   "why_they_ask": "Retention limits are legal duties under Law 25 and PIPEDA.",
+   "good_answer": "Documented retention per data type, automated deletion, backup expiry and deletion certificates on exit.",
+   "covered_by": [
+    "PRIV-01",
+    "BCK-01",
+    "CO-01"
+   ]
+  },
+  {
+   "code": "Q-24",
+   "theme": "Privacy and residency",
+   "question": "Who is your privacy officer and how do you handle access and deletion requests?",
+   "who_asks": "Privacy",
+   "why_they_ask": "Law 25 requires a named person in charge and request handling.",
+   "good_answer": "Named privacy officer published, request process with response within 30 days, and support for client-routed requests.",
+   "covered_by": [
+    "PRIV-01",
+    "GOV-01"
+   ]
+  },
+  {
+   "code": "Q-25",
+   "theme": "Privacy and residency",
+   "question": "How do you meet PHIPA for Ontario health information custodians?",
+   "who_asks": "Privacy",
+   "why_they_ask": "Hospitals in Ontario must use agents or providers that meet PHIPA.",
+   "good_answer": "Acts as agent or electronic service provider under written agreement, keeps audit logs and follows custodian breach notice duties.",
+   "covered_by": [
+    "PRIV-02",
+    "CL-01"
+   ]
+  },
+  {
+   "code": "Q-26",
+   "theme": "Privacy and residency",
+   "question": "Are patients told they are talking to an AI and how their data is used?",
+   "who_asks": "Privacy",
+   "why_they_ask": "Transparency and consent are required and build trust.",
+   "good_answer": "Clear AI disclosure at the start, plain-language notice in English and French, consent where required.",
+   "covered_by": [
+    "PRIV-01",
+    "AI-01",
+    "QA-04"
+   ]
+  },
+  {
+   "code": "Q-27",
+   "theme": "AI safety",
+   "question": "Is our data or patient conversations used to train your or a third party's models?",
+   "who_asks": "Privacy",
+   "why_they_ask": "Training on their data could leak it or breach consent.",
+   "good_answer": "No by default, contractual zero retention or no-training terms with every model provider, written in the DPA.",
+   "covered_by": [
+    "AI-01",
+    "VEND-01",
+    "CL-01"
+   ]
+  },
+  {
+   "code": "Q-28",
+   "theme": "AI safety",
+   "question": "How do you stop the AI from giving medical advice, off-label claims or false information?",
+   "who_asks": "Medical/Legal/Regulatory",
+   "why_they_ask": "Unapproved claims create regulatory and patient-safety risk.",
+   "good_answer": "Answers limited to approved content, guardrails and refusal rules, red team testing and human review of samples.",
+   "covered_by": [
+    "AI-02",
+    "AI-04",
+    "QC-03"
+   ]
+  },
+  {
+   "code": "Q-29",
+   "theme": "AI safety",
+   "question": "What happens when a patient says something urgent such as self-harm or a medical emergency?",
+   "who_asks": "Medical/Legal/Regulatory",
+   "why_they_ask": "Missing an emergency could cause harm.",
+   "good_answer": "Detection with tested scripts, immediate safe message with emergency numbers, escalation to a human and logging.",
+   "covered_by": [
+    "AI-02",
+    "AI-04"
+   ]
+  },
+  {
+   "code": "Q-30",
+   "theme": "AI safety",
+   "question": "How do you test and monitor the AI for accuracy, bias and hallucinations?",
+   "who_asks": "Medical/Legal/Regulatory",
+   "why_they_ask": "Model behaviour drifts and changes with vendor updates.",
+   "good_answer": "Fixed evaluation sets run before every release and model change, red teaming, production sampling and thresholds.",
+   "covered_by": [
+    "AI-04",
+    "AI-01"
+   ]
+  },
+  {
+   "code": "Q-31",
+   "theme": "AI safety",
+   "question": "Which AI models and vendors do you use and what happens when they change versions?",
+   "who_asks": "IT",
+   "why_they_ask": "Vendor model changes can silently change answers.",
+   "good_answer": "Model inventory with versions pinned, re-evaluation before upgrades and client notice for material changes.",
+   "covered_by": [
+    "AI-01",
+    "VEND-01",
+    "QA-02"
+   ]
+  },
+  {
+   "code": "Q-32",
+   "theme": "AI safety",
+   "question": "How do you protect against prompt injection and the AI revealing confidential data?",
+   "who_asks": "InfoSec",
+   "why_they_ask": "LLM attacks can bypass normal security controls.",
+   "good_answer": "Input and output filtering, no secrets in prompts, least-privilege tools, OWASP LLM Top 10 tests in red teaming.",
+   "covered_by": [
+    "SEC-03",
+    "AI-04",
+    "PEN-01"
+   ]
+  },
+  {
+   "code": "Q-33",
+   "theme": "AI safety",
+   "question": "How do you capture adverse events and product complaints mentioned in conversations?",
+   "who_asks": "Pharmacovigilance",
+   "why_they_ask": "Pharma companies must collect and report AEs from programs they sponsor.",
+   "good_answer": "Automated detection plus human check, forwarding to the client's safety team within the agreed time, monthly reconciliation and trained staff.",
+   "covered_by": [
+    "AI-03",
+    "CL-01",
+    "CO-01"
+   ]
+  },
+  {
+   "code": "Q-34",
+   "theme": "AI safety",
+   "question": "Can we review and approve every message the AI can say?",
+   "who_asks": "Medical/Legal/Regulatory",
+   "why_they_ask": "MLR teams must approve promotional and medical content.",
+   "good_answer": "All content and response templates go through the client's MLR approval with version tracking; free generation is limited to approved sources.",
+   "covered_by": [
+    "QC-03",
+    "CD-01",
+    "CO-01"
+   ]
+  },
+  {
+   "code": "Q-35",
+   "theme": "Quality",
+   "question": "How do you test each release before it goes live?",
+   "who_asks": "IT",
+   "why_they_ask": "Bugs in a patient-facing tool harm users and trust.",
+   "good_answer": "Automated unit, integration and conversation tests, staging environment, release checklist with second-person sign-off.",
+   "covered_by": [
+    "QA-01",
+    "QA-02",
+    "QC-01"
+   ]
+  },
+  {
+   "code": "Q-36",
+   "theme": "Quality",
+   "question": "How do you handle defects and stop them happening again?",
+   "who_asks": "IT",
+   "why_they_ask": "They want a learning system, not repeated failures.",
+   "good_answer": "Defect tracking with severity, root cause analysis and CAPA for serious issues.",
+   "covered_by": [
+    "QC-02"
+   ]
+  },
+  {
+   "code": "Q-37",
+   "theme": "Quality",
+   "question": "Is the patient experience accessible and available in French?",
+   "who_asks": "Medical/Legal/Regulatory",
+   "why_they_ask": "Accessibility and the Charter of the French language apply in Québec.",
+   "good_answer": "WCAG 2.2 AA tested with audit results, full French experience and reviewed medical translations.",
+   "covered_by": [
+    "QA-04"
+   ]
+  },
+  {
+   "code": "Q-38",
+   "theme": "Quality",
+   "question": "Who checks clinical and medical accuracy of the content?",
+   "who_asks": "Medical/Legal/Regulatory",
+   "why_they_ask": "Wrong health information harms patients.",
+   "good_answer": "Named qualified reviewer, content review workflow and client MLR approval on record.",
+   "covered_by": [
+    "QC-03"
+   ]
+  },
+  {
+   "code": "Q-39",
+   "theme": "Contracts",
+   "question": "What liability, indemnity and insurance do you carry?",
+   "who_asks": "Procurement",
+   "why_they_ask": "They need recovery if a breach or failure happens.",
+   "good_answer": "Cyber and E&O insurance certificates with limits, and liability caps that match the risk.",
+   "covered_by": [
+    "CL-01"
+   ]
+  },
+  {
+   "code": "Q-40",
+   "theme": "Contracts",
+   "question": "What do we get back and what is deleted when the contract ends?",
+   "who_asks": "Procurement",
+   "why_they_ask": "Exit and lock-in risk.",
+   "good_answer": "Data export in standard formats within a set window and certified deletion including backups.",
+   "covered_by": [
+    "CL-01",
+    "CO-01",
+    "BCK-01"
+   ]
+  },
+  {
+   "code": "Q-41",
+   "theme": "Contracts",
+   "question": "Who owns the content, transcripts and AI outputs?",
+   "who_asks": "Medical/Legal/Regulatory",
+   "why_they_ask": "IP and confidentiality of their materials.",
+   "good_answer": "Client owns its content and data; the contract says so and bars training use.",
+   "covered_by": [
+    "CL-01",
+    "AI-01"
+   ]
+  },
+  {
+   "code": "Q-42",
+   "theme": "People and vendors",
+   "question": "Do staff pass background checks and security and privacy training?",
+   "who_asks": "InfoSec",
+   "why_they_ask": "People are a main risk for health data.",
+   "good_answer": "Background checks at hire, signed confidentiality agreements, annual training with records.",
+   "covered_by": [
+    "HR-01"
+   ]
+  },
+  {
+   "code": "Q-43",
+   "theme": "People and vendors",
+   "question": "Who are your subprocessors and how do you assess them?",
+   "who_asks": "Privacy",
+   "why_they_ask": "Their data is only as safe as your weakest vendor.",
+   "good_answer": "Published subprocessor list, risk review before onboarding, yearly review of SOC 2 reports, DPAs and BAAs.",
+   "covered_by": [
+    "VEND-01",
+    "TRUST-01"
+   ]
+  },
+  {
+   "code": "Q-44",
+   "theme": "People and vendors",
+   "question": "Do you have written security policies approved by management?",
+   "who_asks": "InfoSec",
+   "why_they_ask": "Policies show controls are intended and owned.",
+   "good_answer": "A policy set reviewed yearly, approved by leadership, with an owner for security and privacy.",
+   "covered_by": [
+    "GOV-01",
+    "TRUST-01"
+   ]
+  },
+  {
+   "code": "Q-45",
+   "theme": "People and vendors",
+   "question": "Do you know every system and dataset that holds our data?",
+   "who_asks": "InfoSec",
+   "why_they_ask": "You cannot protect what you have not listed.",
+   "good_answer": "Current system inventory and data map, updated on every change.",
+   "covered_by": [
+    "ASSET-01"
+   ]
+  },
+  {
+   "code": "Q-46",
+   "theme": "Data security",
+   "question": "Is your cloud environment hardened and monitored for misconfiguration?",
+   "who_asks": "InfoSec",
+   "why_they_ask": "Misconfigured cloud storage is a leading breach cause.",
+   "good_answer": "Private networking, no public buckets, AWS Security Hub or equivalent with CIS checks and alerts.",
+   "covered_by": [
+    "SEC-02",
+    "LOG-01"
+   ]
+  },
+  {
+   "code": "Q-47",
+   "theme": "Availability and recovery",
+   "question": "How do you run your HIPAA risk analysis and contingency plan?",
+   "who_asks": "Privacy",
+   "why_they_ask": "Required for US covered entities' business associates.",
+   "good_answer": "Documented risk analysis updated yearly and a contingency plan with backup, DR and emergency mode procedures.",
+   "covered_by": [
+    "HIPAA-01",
+    "DR-01",
+    "BCK-01"
+   ]
+  }
+ ],
+ "stacks": [
+  {
+   "name": "Cloud platform on AWS Canada with third-party LLM, TTS and avatar APIs",
+   "summary": "The core hosting can meet SOC 2 and HIPAA expectations because AWS signs a BAA, publishes SOC reports and offers Canadian regions (ca-central-1 Montréal, ca-west-1 Calgary). The weak points are the third-party AI APIs, which may process data outside Canada, retain prompts or lack a BAA.",
+   "gaps": [
+    {
+     "title": "Sign the AWS BAA and keep PHI in eligible services only",
+     "detail": "Accept the AWS BAA in AWS Artifact and check every service touching PHI is on the HIPAA eligible list.",
+     "checklists": [
+      "HIPAA-01",
+      "VEND-01"
+     ]
+    },
+    {
+     "title": "AI API data leaves Canada",
+     "detail": "LLM, speech and avatar vendors often run inference in the US. Document the flow, do the Law 25 s. 17 PIA, prefer Canadian region endpoints (for example Amazon Bedrock in ca-central-1) where available.",
+     "checklists": [
+      "PRIV-01",
+      "VEND-01",
+      "ASSET-01"
+     ]
+    },
+    {
+     "title": "Zero retention and no-training terms with each AI vendor",
+     "detail": "Get written zero data retention or no-training terms, and a BAA where US PHI is involved, from each model, TTS and avatar provider.",
+     "checklists": [
+      "VEND-01",
+      "AI-01",
+      "CL-01"
+     ]
+    },
+    {
+     "title": "Fallback when an AI provider fails",
+     "detail": "Add health checks, timeouts, a safe fallback message and human handoff; test provider outage in DR drills.",
+     "checklists": [
+      "DR-01",
+      "AI-02"
+     ]
+    },
+    {
+     "title": "Cross-region backups inside Canada",
+     "detail": "Copy encrypted backups to ca-west-1 with AWS Backup vault lock and test restores quarterly.",
+     "checklists": [
+      "BCK-01",
+      "DR-01",
+      "SEC-01"
+     ]
+    },
+    {
+     "title": "Redact PHI in logs and transcripts sent to vendors",
+     "detail": "Strip identifiers before logging and before analytics; keep raw transcripts only where the contract allows.",
+     "checklists": [
+      "LOG-01",
+      "PRIV-01"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Anvil-hosted app with a self-hosted GPU worker in an office",
+   "summary": "Anvil's hosted service is run by The Tuesday Project Ltd, a UK company; its public pages publish no SOC 2 report, no HIPAA BAA and no data region for the hosted plans, and staff said in 2020 they are not HIPAA experts. The Enterprise plan or the open-source Anvil App Server can be run on your own AWS Canada account. A talking-face GPU box in an office fails most SOC 2 and HIPAA physical and availability controls, and Wav2Lip weights are licensed for non-commercial use only.",
+   "gaps": [
+    {
+     "title": "No public SOC 2 report or BAA for hosted Anvil",
+     "detail": "Do not store PHI in hosted Anvil Data Tables until Anvil confirms a BAA and audit report in writing (sales@anvil.works). Otherwise move to Anvil Enterprise or the open-source App Server on AWS Canada.",
+     "checklists": [
+      "VEND-01",
+      "HIPAA-01",
+      "SOC2-01"
+     ]
+    },
+    {
+     "title": "Data location not published",
+     "detail": "Hosted Anvil does not state its data region; a community post says its servers are in the UK. Québec data leaving Canada needs a Law 25 s. 17 PIA and written agreement. Self-host in ca-central-1 to fix residency.",
+     "checklists": [
+      "PRIV-01",
+      "ASSET-01",
+      "CL-01"
+     ]
+    },
+    {
+     "title": "Office GPU box breaks physical and availability controls",
+     "detail": "An office PC or Ubuntu box lacks badge-controlled access, environmental protection, redundant power and network, and 24x7 monitoring that SOC 2 CC6.4 and A1.2 and HIPAA 164.310 expect. Move rendering to managed GPU hosting (for example AWS g5 or g6 instances in Canada) or make it stateless with no PHI stored.",
+     "checklists": [
+      "SEC-02",
+      "DR-01",
+      "HIPAA-01"
+     ]
+    },
+    {
+     "title": "Uplink link from office to app is a single point of failure",
+     "detail": "The worker connects out to the app; one home or office internet line or power cut stops the face. Add a second worker, health checks and a voice-only or text fallback.",
+     "checklists": [
+      "DR-01",
+      "LOG-01",
+      "QA-03"
+     ]
+    },
+    {
+     "title": "Wav2Lip weights are non-commercial",
+     "detail": "The Wav2Lip repository says it may be used only for personal, research or non-commercial purposes and the models trained on LRS2 may not be used commercially. Get a commercial license (Sync Labs) or switch to a model with a commercial license before any paid client.",
+     "checklists": [
+      "AI-01",
+      "VEND-01",
+      "CL-01"
+     ]
+    },
+    {
+     "title": "Endpoint security and encryption on the worker",
+     "detail": "Full disk encryption, automatic patching, EDR, no shared logins, and audio or text deleted after render; include the box in the asset inventory and access reviews.",
+     "checklists": [
+      "SEC-01",
+      "IAM-01",
+      "ASSET-01"
+     ]
+    },
+    {
+     "title": "Backups and DR for Anvil Data Tables",
+     "detail": "Hosted Anvil backups are not under your control or documented for RPO. Schedule your own encrypted exports to Canadian storage and test restore.",
+     "checklists": [
+      "BCK-01",
+      "DR-01"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Anvil pricing (Enterprise: dedicated instance, on-prem or cloud)",
+   "url": "https://anvil.works/pricing",
+   "used_for": "Anvil plans; no compliance claims listed"
+  },
+  {
+   "title": "Anvil Enterprise overview",
+   "url": "https://anvil.works/docs/overview/enterprise",
+   "used_for": "Self-managed hosting on own servers or public cloud account"
+  },
+  {
+   "title": "Anvil privacy policy",
+   "url": "https://anvil.works/privacy",
+   "used_for": "Operator is The Tuesday Project Ltd (UK); no data region, HIPAA or SOC 2 mentioned"
+  },
+  {
+   "title": "Anvil forum: HIPAA compliant Anvil app? (staff reply 2020)",
+   "url": "https://anvil.works/forum/t/hipaa-compliant-anvil-app/4832",
+   "used_for": "Staff: not HIPAA experts; open-source App Server needs no agreement"
+  },
+  {
+   "title": "Anvil forum: Does Anvil sign BAAs",
+   "url": "https://anvil.works/forum/t/does-anvil-sign-baas/10632",
+   "used_for": "No staff BAA answer; community says servers in UK"
+  },
+  {
+   "title": "Wav2Lip repository",
+   "url": "https://github.com/Rudrabha/Wav2Lip",
+   "used_for": "Non-commercial use only; commercial requests to Sync Labs"
+  },
+  {
+   "title": "LegisQuébec P-39.1 (private sector privacy act)",
+   "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1",
+   "used_for": "s. 17 transfer outside Québec, s. 18.3 written mandate, s. 3.5 incident notice, s. 23 destruction"
+  },
+  {
+   "title": "HHS sample business associate agreement provisions",
+   "url": "https://www.hhs.gov/hipaa/for-professionals/covered-entities/sample-business-associate-agreement-provisions/index.html",
+   "used_for": "BAA contents under 164.504(e)"
+  },
+  {
+   "title": "AWS HIPAA eligible services and BAA",
+   "url": "https://aws.amazon.com/compliance/hipaa-compliance/",
+   "used_for": "AWS BAA via AWS Artifact, eligible services"
+  },
+  {
+   "title": "CSA CAIQ v4",
+   "url": "https://cloudsecurityalliance.org/artifacts/star-level-1-security-questionnaire-caiq-v4",
+   "used_for": "Questionnaire domains"
+  },
+  {
+   "title": "Shared Assessments SIG",
+   "url": "https://sharedassessments.org/sig/",
+   "used_for": "SIG Lite and Core questionnaire topics"
+  },
+  {
+   "title": "ICH E2D post-approval safety data management",
+   "url": "https://database.ich.org/sites/default/files/E2D_Guideline.pdf",
+   "used_for": "Adverse event minimum criteria and safety data exchange"
+  },
+  {
+   "title": "AICPA Trust Services Criteria",
+   "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+   "used_for": "CC6.4 physical access, A1.1 to A1.3 availability"
+  },
+  {
+   "title": "HHS HIPAA breach notification rule",
+   "url": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html",
+   "used_for": "Business associate notice timing 164.410"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+<div class="cs-item">
+<div class="it" anvil:name="box">
+  <div class="it-top">
+    <anvil-component type="Button" name="tick" prop:text="" prop:role='["cs-tick"]'></anvil-component>
+    <div class="it-main">
+      <div class="it-line">
+        <anvil-component type="Label" name="code" prop:role='["cs-code"]' bind:text="self.item['code']"></anvil-component>
+        <anvil-component type="Label" name="kind" prop:role='["cs-chip", "cs-kind"]' bind:text="self.item['kind_label']"></anvil-component>
+        <anvil-component type="Label" name="effort" prop:role='["cs-code"]'></anvil-component>
+        <anvil-component type="Label" name="custom" prop:text="Added by your team" prop:role='["cs-chip"]' bind:visible="self.item['custom']"></anvil-component>
+      </div>
+      <anvil-component type="Label" name="title" prop:role='["it-title"]' bind:text="self.item['title']"></anvil-component>
+      <anvil-component type="Label" name="status" prop:role='["fine-print", "it-status"]'></anvil-component>
+    </div>
+    <anvil-component type="Button" name="more" prop:text="Details" prop:role='["btn", "btn-ghost", "btn-sm", "it-more"]'></anvil-component>
+  </div>
+  <div class="it-body" anvil:name="body">
+    <div class="it-grid">
+      <div class="it-cell"><h4>What to do</h4><anvil-component type="Label" name="detail" prop:role='["cs-wrap"]' bind:text="self.item['detail']"></anvil-component></div>
+      <div class="it-cell"><h4>Done when</h4><anvil-component type="Label" name="done_when" prop:role='["cs-wrap"]' bind:text="self.item['done_when'] or 'Not specified.'"></anvil-component></div>
+      <div class="it-cell"><h4>Evidence to keep</h4><anvil-component type="Label" name="hint" prop:role='["cs-wrap"]' bind:text="self.item['evidence_hint'] or 'Whatever proves it was done.'"></anvil-component></div>
+      <div class="it-cell" anvil:name="refs_box"><h4>References</h4><anvil-component type="Label" name="refs" prop:role='["cs-code", "it-refs"]'></anvil-component></div>
+    </div>
+    <div class="it-form" anvil:name="form_box">
+      <label class="ui-field"><span>Evidence, link or note</span>
+        <anvil-component type="TextArea" name="evidence_box" prop:height="70" prop:placeholder="Link to the report, ticket or screenshot (no patient data)"></anvil-component>
+      </label>
+      <div class="it-two">
+        <label class="ui-field"><span>Owner</span><anvil-component type="DropDown" name="owner_box"></anvil-component></label>
+        <label class="ui-field"><span>Due</span><anvil-component type="DatePicker" name="due_box" prop:format="%Y-%m-%d"></anvil-component></label>
+      </div>
+    </div>
+    <div class="ui-row it-actions">
+      <anvil-component type="Button" name="save_button" prop:text="Save details" prop:role='["btn", "btn-sm", "ic-check"]'></anvil-component>
+      <anvil-component type="Button" name="verify_button" prop:text="Verify" prop:role='["btn", "btn-sm", "btn-primary", "ic-shield"]'></anvil-component>
+      <anvil-component type="Button" name="unverify_button" prop:text="Remove verification" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+      <anvil-component type="Button" name="na_button" prop:text="Doesn't apply" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+      <anvil-component type="Button" name="delete_button" prop:text="Delete item" prop:role='["btn", "btn-sm", "btn-danger", "ic-trash"]'></anvil-component>
+    </div>
+    <anvil-component type="Label" name="rule" prop:role='["fine-print", "it-rule"]'></anvil-component>
+  </div>
+</div>
+</div>

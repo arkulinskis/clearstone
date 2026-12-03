@@ -1,0 +1,60 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap">
+      <nav class="cs-crumb" aria-label="Breadcrumb"><a href="#clients"><i class="ic ic-back"></i>All clients</a></nav>
+
+      <div anvil:name="missing" class="ui-empty">
+        <i class="ic ic-building"></i>
+        <h1 class="cl-missing-h">We couldn't find that client</h1>
+        <p>It may belong to another workspace, or the link is incomplete.</p>
+        <p><a class="cs-link" href="#clients">Go to your clients</a></p>
+      </div>
+
+      <div anvil:name="page">
+        <div class="cs-head">
+          <div class="grow">
+            <anvil-component type="Label" name="title" prop:role='["cs-title"]'></anvil-component>
+            <div class="ui-row cl-meta">
+              <anvil-component type="Label" name="kind" prop:role='["cs-chip", "cs-kind"]'></anvil-component>
+              <anvil-component type="Label" name="archived" prop:text="Archived" prop:role='["cs-chip", "cs-na"]'></anvil-component>
+              <anvil-component type="Label" name="contact" prop:role='["cl-contact"]'></anvil-component>
+            </div>
+            <div class="cl-countdown"><i class="ic ic-calendar"></i><anvil-component type="Label" name="golive"></anvil-component></div>
+          </div>
+          <anvil-component type="Button" name="edit_button" prop:text="Edit client" prop:role='["btn", "ic-edit"]'></anvil-component>
+        </div>
+
+        <div class="cs-stats">
+          <div class="cs-stat"><anvil-component type="Label" name="s_ready" prop:role='["cs-big"]'></anvil-component><span>readiness</span></div>
+          <div class="cs-stat"><anvil-component type="Label" name="s_own" prop:role='["cs-big"]'></anvil-component><span>this client's checklists</span></div>
+          <div class="cs-stat"><anvil-component type="Label" name="s_global" prop:role='["cs-big"]'></anvil-component><span>your global plan</span></div>
+          <div class="cs-stat"><anvil-component type="Label" name="s_complete" prop:role='["cs-big"]'></anvil-component><span>of 4 checklists complete</span></div>
+        </div>
+        <p class="fine-print cl-rule"><i class="ic ic-info"></i> Readiness is half this client's own four checklists and half your global plan. A signed-off checklist counts as fully done.</p>
+
+        <section class="cs-panel cs-gap">
+          <div class="cs-panel-head"><h2 class="cs-h2">This client's checklists</h2></div>
+          <div class="cs-panel-body">
+            <p class="cs-muted cl-panel-intro">Copied for this client only. Ticks here never change your global plan.</p>
+            <anvil-component type="RepeatingPanel" name="lists_panel" prop:item_template="Clearstone.Items.ListLink" prop:role='["cl-lists", "cs-rows"]'></anvil-component>
+          </div>
+        </section>
+
+        <section class="cs-panel">
+          <div class="cs-panel-head"><h2 class="cs-h2">What this client relies on</h2></div>
+          <div class="cs-panel-body">
+            <p class="cs-muted cl-panel-intro">These global checklists answer the questions this client's security, privacy and IT reviewers will ask. They are shared by every client.</p>
+            <anvil-component type="RepeatingPanel" name="foundation_panel" prop:item_template="Clearstone.Items.ListLink" prop:role='["cl-lists", "cs-rows"]'></anvil-component>
+          </div>
+        </section>
+
+        <section class="cs-panel">
+          <div class="cs-panel-head"><h2 class="cs-h2">Notes</h2></div>
+          <div class="cs-panel-body">
+            <anvil-component type="Label" name="notes" prop:role='["cl-notes"]'></anvil-component>
+          </div>
+        </section>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

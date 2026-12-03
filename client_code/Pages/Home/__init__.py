@@ -1,0 +1,38 @@
+from anvil import *
+
+from ._anvil_designer import HomeTemplate
+from ... import router, state
+
+
+class Home(HomeTemplate):
+    """#home, the workspace overview: readiness, the two big buyer questions, milestones, next checklists, clients,
+    my items, recent activity. Everything in one server call."""
+
+    def __init__(self, args=(), **properties):
+        super().__init__(**properties)
+        state.heading(self.title, 1)
+        d = state.call("get_home")
+        if not d or not d.get("ws"):
+            state.set_ws(None)
+            router.go("start")
+            return
+        ws = d["ws"]
+        state.set_ws(ws)
+        self.title.text = ws["name"]
+        self.sub.text = (ws["product"] + " · " if ws["product"] else "") + "You are %s%s." % (
+            ws["role_label"].lower(), " with the approve right" if ws["can_approve"] and ws["role"] != "owner" else "")
+        self.sample_badge.visible = ws["sample"]
+        o, q = d["overall"], d["questions"]
+        self.s_pct.text = state.pct(o["pct"])
+        self.s_lists.text = "%d/%d" % (o["complete"], o["lists"])
+        self.s_q.text = "%d/%d" % (q["covered"], q["total"] - q["na"])
+        self.s_ver.text = "%d/%d" % (o["verified"], o["done"]) if o["done"] else "0"
+        self.big_panel.items = d["big"]
+        self.ms_panel.items = d["milestones"]
+        self.next_panel.items = d["next"]
+        self.next_empty.visible = not d["next"]
+        self.cl_panel.items = d["clients"]
+        self.cl_empty.visible = not d["clients"]
+        self.work_panel.items = d["mine"]
+        self.work_empty.visible = not d["mine"]
+        self.act_panel.items = d["recent"]

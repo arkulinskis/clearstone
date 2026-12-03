@@ -1,0 +1,19 @@
+<div class="cl-card">
+  <div class="cl-card-top">
+    <a class="cl-name" anvil:name="name_link" href="#clients">
+      <anvil-component type="Label" name="name" prop:role='["cl-name-text"]' bind:text="self.item['name']"></anvil-component>
+    </a>
+    <anvil-component type="Label" name="kind" prop:role='["cs-chip", "cs-kind"]' bind:text="self.item['kind_label']"></anvil-component>
+    <anvil-component type="Label" name="archived" prop:text="Archived" prop:role='["cs-chip", "cs-na"]'></anvil-component>
+  </div>
+  <div class="cl-golive"><i class="ic ic-calendar"></i><anvil-component type="Label" name="golive"></anvil-component></div>
+  <div class="cl-ready">
+    <div class="cl-ready-line">
+      <span>Readiness</span>
+      <anvil-component type="Label" name="ready" prop:role='["cs-num", "cl-ready-pct"]'></anvil-component>
+    </div>
+    <anvil-component type="Clearstone.Components.Meter" name="ready_meter" bind:value="self.item['ready_pct']" prop:label="Client readiness"></anvil-component>
+    <anvil-component type="Label" name="split" prop:role='["fine-print"]'></anvil-component>
+  </div>
+  <anvil-component type="RepeatingPanel" name="lists_panel" prop:item_template="Clearstone.Items.ListLink" prop:role='["cl-mini"]'></anvil-component>
+</div>

@@ -1,0 +1,18 @@
+<div class="tm-row">
+  <div class="tm-who">
+    <anvil-component type="Clearstone.Components.Initials" name="initials"></anvil-component>
+    <div class="tm-who-text">
+      <anvil-component type="Label" name="name" prop:role='["tm-name"]'></anvil-component>
+      <anvil-component type="Label" name="added" prop:role='["fine-print"]'></anvil-component>
+    </div>
+  </div>
+  <div class="tm-access">
+    <anvil-component type="DropDown" name="role_box" prop:role='["tm-role-box"]'></anvil-component>
+    <anvil-component type="Label" name="role_text" prop:role='["cs-chip", "tm-role-text"]'></anvil-component>
+    <anvil-component type="CheckBox" name="approve_box" prop:text="Can approve"></anvil-component>
+    <anvil-component type="Label" name="approve_text" prop:role='["tm-approve-text"]'></anvil-component>
+  </div>
+  <div class="tm-act">
+    <anvil-component type="Button" name="remove_button" prop:text="Remove" prop:role='["btn", "btn-sm", "btn-ghost", "ic-trash"]'></anvil-component>
+  </div>
+</div>

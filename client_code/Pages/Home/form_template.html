@@ -1,0 +1,55 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap hm-page">
+      <div class="cs-head">
+        <div class="grow">
+          <anvil-component type="Label" name="title" prop:role='["cs-title"]'></anvil-component>
+          <anvil-component type="Label" name="sub" prop:role='["cs-sub"]'></anvil-component>
+        </div>
+        <div class="ui-row">
+          <anvil-component type="Label" name="sample_badge" prop:text="Sample workspace" prop:role='["cs-chip", "cs-part"]'></anvil-component>
+          <a class="ui-btn primary" href="#plan"><i class="ic ic-list"></i>Open the plan</a>
+        </div>
+      </div>
+
+      <div class="cs-stats">
+        <div class="cs-stat"><anvil-component type="Label" name="s_pct" prop:role='["cs-big"]'></anvil-component><span>ready, counting sign-offs</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_lists" prop:role='["cs-big"]'></anvil-component><span>checklists complete</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_q" prop:role='["cs-big"]'></anvil-component><span>buyer questions covered</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_ver" prop:role='["cs-big"]'></anvil-component><span>items verified by a second person</span></div>
+      </div>
+
+      <section class="hm-big cs-gap" aria-labelledby="hm-big-h">
+        <h2 class="cs-h2" id="hm-big-h">The two questions every buyer asks</h2>
+        <anvil-component type="RepeatingPanel" name="big_panel" prop:item_template="Clearstone.Items.BigQuestion" prop:role='["hm-bigs"]'></anvil-component>
+        <a class="cs-link" href="#questions">See all buyer questions <i class="ic ic-arrow"></i></a>
+      </section>
+
+      <div class="hm-grid cs-gap">
+        <section class="cs-panel">
+          <div class="cs-panel-head"><h2 class="cs-h3">Milestones, MVP to production</h2><a class="cs-link" href="#plan">Plan</a></div>
+          <anvil-component type="RepeatingPanel" name="ms_panel" prop:item_template="Clearstone.Items.HomeMilestone" prop:role='["cs-rows"]'></anvil-component>
+        </section>
+        <section class="cs-panel">
+          <div class="cs-panel-head"><h2 class="cs-h3">Next up</h2><span class="fine">First unfinished checklists, in milestone order</span></div>
+          <anvil-component type="RepeatingPanel" name="next_panel" prop:item_template="Clearstone.Items.ChecklistRow" prop:role='["cs-rows"]'></anvil-component>
+          <div class="cs-empty" anvil:name="next_empty"><h3>Every checklist is complete</h3><p>Keep the evidence fresh: the ongoing checklists repeat every year.</p></div>
+        </section>
+        <section class="cs-panel">
+          <div class="cs-panel-head"><h2 class="cs-h3">Clients</h2><a class="cs-link" href="#clients">All clients</a></div>
+          <anvil-component type="RepeatingPanel" name="cl_panel" prop:item_template="Clearstone.Items.HomeClient" prop:role='["cs-rows"]'></anvil-component>
+          <div class="cs-empty" anvil:name="cl_empty"><h3>No clients yet</h3><p>Add a client to get its questionnaire, contracts, go-live and ongoing-ops checklists.</p></div>
+        </section>
+        <section class="cs-panel">
+          <div class="cs-panel-head"><h2 class="cs-h3">Assigned to you</h2></div>
+          <anvil-component type="RepeatingPanel" name="work_panel" prop:item_template="Clearstone.Items.WorkRow" prop:role='["cs-rows"]'></anvil-component>
+          <div class="cs-empty" anvil:name="work_empty"><h3>Nothing assigned to you</h3><p>Open an item's details to pick an owner and a due date.</p></div>
+        </section>
+        <section class="cs-panel hm-wide">
+          <div class="cs-panel-head"><h2 class="cs-h3">Recent activity</h2><a class="cs-link" href="#audit">Audit log</a></div>
+          <anvil-component type="RepeatingPanel" name="act_panel" prop:item_template="Clearstone.Items.ActivityRow" prop:role='["cs-rows"]'></anvil-component>
+        </section>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

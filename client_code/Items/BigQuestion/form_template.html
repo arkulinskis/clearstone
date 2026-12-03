@@ -1,0 +1,9 @@
+<article class="hm-bq">
+  <div class="hm-bq-head">
+    <anvil-component type="Label" name="q" prop:role='["hm-bq-q"]' bind:text="self.item['question']"></anvil-component>
+    <anvil-component type="Label" name="chip" prop:role='["cs-chip"]'></anvil-component>
+  </div>
+  <anvil-component type="Clearstone.Components.Meter" name="meter" prop:label="Question covered"></anvil-component>
+  <anvil-component type="Label" name="lead" prop:role='["fine-print"]'></anvil-component>
+  <anvil-component type="RepeatingPanel" name="lists_panel" prop:item_template="Clearstone.Items.MiniList" prop:role='["hm-bq-lists"]'></anvil-component>
+</article>

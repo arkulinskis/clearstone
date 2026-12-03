@@ -1,0 +1,18 @@
+<div class="cs-item">
+<section class="pl-ms" anvil:name="box">
+  <div class="pl-ms-head">
+    <div class="pl-ms-key"><anvil-component type="Label" name="key" prop:role='["pl-ms-key"]' bind:text="self.item['key']"></anvil-component></div>
+    <div class="pl-ms-text">
+      <anvil-component type="Label" name="title" prop:role='["cs-h2"]' bind:text="self.item['title']"></anvil-component>
+      <anvil-component type="Label" name="goal" prop:role='["cs-sub"]' bind:text="self.item['goal']"></anvil-component>
+      <anvil-component type="Label" name="answers" prop:role='["pl-ms-answers"]'></anvil-component>
+    </div>
+    <div class="pl-ms-roll">
+      <anvil-component type="Label" name="pct" prop:role='["cs-num", "pl-ms-pct"]'></anvil-component>
+      <anvil-component type="Clearstone.Components.Meter" name="meter" prop:label="Milestone progress"></anvil-component>
+      <anvil-component type="Label" name="count" prop:role='["fine-print"]'></anvil-component>
+    </div>
+  </div>
+  <anvil-component type="RepeatingPanel" name="lists_panel" prop:item_template="Clearstone.Items.ChecklistRow" prop:role='["pl-lists"]'></anvil-component>
+</section>
+</div>

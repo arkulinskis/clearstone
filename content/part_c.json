@@ -1,0 +1,1391 @@
+{
+ "checklists": [
+  {
+   "code": "AI-01",
+   "milestone": "M5",
+   "title": "AI governance and model risk",
+   "summary": "Pharma and hospital buyers want proof that someone owns the AI agent, knows what it may and may not say, and controls every model or prompt change. This checklist sets up that ownership, the risk register and the change control for models, prompts and knowledge bases.",
+   "frameworks": [
+    "NIST AI RMF 1.0",
+    "NIST AI 600-1",
+    "ISO/IEC 42001",
+    "SOC 2",
+    "Health Canada MLMD guidance"
+   ],
+   "items": [
+    {
+     "code": "AI-01.01",
+     "title": "Name an accountable AI owner and an AI safety review group",
+     "detail": "Appoint one executive as AI system owner and a review group (product, engineering, clinical advisor, privacy lead). Write their decision rights: who approves new use cases, model changes and go-live per client.",
+     "done_when": "Signed charter lists names, roles, meeting cadence (at least monthly) and approval authority.",
+     "evidence": "AI governance charter, first two meeting minutes.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "NIST AI RMF GOVERN 2",
+      "ISO/IEC 42001 clause 5.3",
+      "SOC 2 CC1.3"
+     ]
+    },
+    {
+     "code": "AI-01.02",
+     "title": "Write an AI policy and an acceptable use statement for the agent",
+     "detail": "State the intended purpose (education, navigation, program support), the users (patients, caregivers, HCPs), and prohibited uses: diagnosis, dosing advice, treatment changes, off-label promotion, emergency care. Publish a short version to clients.",
+     "done_when": "Policy approved by the AI owner and linked from the policy set (GOV-01).",
+     "evidence": "AI policy v1.0 with approval record; client-facing summary.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "ISO/IEC 42001 clause 5.2",
+      "ISO/IEC 42001 Annex A.2",
+      "NIST AI RMF GOVERN 1"
+     ]
+    },
+    {
+     "code": "AI-01.03",
+     "title": "Build an AI system inventory with model, version and data flows",
+     "detail": "For each agent deployment record: foundation model and provider, model version, hosting region (AWS ca-central-1 or other), system prompt version, knowledge base version, speech-to-text and text-to-speech vendors, and whether PHI passes through. Link to ASSET-01 data map.",
+     "done_when": "Inventory covers 100 percent of production agents and is reviewed quarterly.",
+     "evidence": "Inventory export with last review date.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "NIST AI RMF GOVERN 1.6",
+      "ISO/IEC 42001 Annex A.4"
+     ]
+    },
+    {
+     "code": "AI-01.04",
+     "title": "Classify each use case and decide whether it could be a medical device",
+     "detail": "For each client use case, document whether the agent informs, triages or recommends. Compare against Health Canada software as a medical device guidance and FDA device software and CDS guidance; if any output could drive diagnosis or treatment, stop and get regulatory advice before launch.",
+     "done_when": "Each use case has a signed classification memo; none marked 'possible device' is live without regulatory sign-off.",
+     "evidence": "Use case classification memos; regulatory advisor email or opinion.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "Health Canada SaMD guidance",
+      "FDA Clinical Decision Support Software guidance (Jan 2026)"
+     ]
+    },
+    {
+     "code": "AI-01.05",
+     "title": "Run an AI impact assessment before each new client or use case",
+     "detail": "Use a template covering affected people (patients, minors, vulnerable groups), harms (wrong health info, missed crisis, privacy leak, bias across languages and accents), likelihood, severity and mitigations. Combine with the privacy impact assessment required for Law 25 (PRIV-01).",
+     "done_when": "Assessment completed, risks scored, residual risk accepted in writing by the AI owner.",
+     "evidence": "Completed AI impact assessment per client.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "ISO/IEC 42001 Annex A.5",
+      "ISO/IEC 42001 clause 6.1.4",
+      "NIST AI RMF MAP 1",
+      "Law 25 s. 3.3"
+     ]
+    },
+    {
+     "code": "AI-01.06",
+     "title": "Keep an AI risk register mapped to the GenAI Profile risks",
+     "detail": "Add AI risks to the main risk register using NIST AI 600-1 risk names (confabulation, information security, data privacy, harmful bias, dangerous or violent content, human-AI configuration, information integrity, value chain and component integration). Give each an owner, control and review date.",
+     "done_when": "Register has at least one entry per relevant GenAI risk, each with a linked control and owner.",
+     "evidence": "Risk register extract.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "NIST AI 600-1 section 2",
+      "SOC 2 CC3.2",
+      "NIST AI RMF MAP 5"
+     ]
+    },
+    {
+     "code": "AI-01.07",
+     "title": "Put prompts, guardrail rules and knowledge bases under change control",
+     "detail": "Store system prompts, refusal rules, approved answer sets and retrieval content in git with pull requests, two-person review and version tags. Every production change must pass the eval suite in AI-04 before merge.",
+     "done_when": "No prompt or knowledge base change reaches production without a reviewed PR and a passing eval run.",
+     "evidence": "Repo settings screenshot, sample PR with linked eval report.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC8.1",
+      "ISO/IEC 42001 Annex A.6",
+      "NIST AI RMF MANAGE 1"
+     ]
+    },
+    {
+     "code": "AI-01.08",
+     "title": "Define model change rules, including vendor model upgrades",
+     "detail": "Pin model versions by ID; never use floating 'latest' aliases in production. Write a procedure for vendor deprecations: rerun full evals, clinical review sample, client notice period (for example 30 days) before switching.",
+     "done_when": "Procedure approved; last model change shows evals, review and client notice.",
+     "evidence": "Model change procedure; record of last model switch.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC8.1",
+      "Health Canada MLMD guidance (PCCP concept)"
+     ]
+    },
+    {
+     "code": "AI-01.09",
+     "title": "Assess and contract AI model and speech vendors",
+     "detail": "For each model or voice provider confirm: no training on customer data, data retention period (aim for zero or under 30 days), processing region, SOC 2 report, and a BAA where US PHI is involved. Record in VEND-01.",
+     "done_when": "Every AI vendor has a completed assessment and signed DPA (and BAA if US PHI).",
+     "evidence": "Vendor assessment files, DPA and BAA copies.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "NIST AI RMF GOVERN 6.1",
+      "ISO/IEC 42001 Annex A.10",
+      "SOC 2 CC9.2",
+      "HIPAA 164.308(b)(1)"
+     ]
+    },
+    {
+     "code": "AI-01.10",
+     "title": "Publish transparency notices that users are talking to an AI",
+     "detail": "Show at session start, in English and French, that the avatar is an AI, not a clinician, what it can help with, and how to reach a human. Disclose recording and transcript retention.",
+     "done_when": "Notice visible in every deployment and in both languages; screenshot reviewed by privacy lead.",
+     "evidence": "Screenshots per client deployment, FR translation review.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "ISO/IEC 42001 Annex A.8",
+      "Law 25 s. 8",
+      "PIPEDA Principle 4.8"
+     ]
+    },
+    {
+     "code": "AI-01.11",
+     "title": "Train staff on AI risks and their roles",
+     "detail": "Annual training for everyone touching the agent: hallucination, prompt injection, PHI handling in transcripts, crisis escalation, adverse event capture (AI-03). Track completion in HR-01.",
+     "done_when": "100 percent completion for in-scope staff within 30 days of hire and yearly.",
+     "evidence": "Training deck and completion report.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "ISO/IEC 42001 clause 7.2",
+      "SOC 2 CC1.4",
+      "NIST AI RMF GOVERN 2.2"
+     ]
+    },
+    {
+     "code": "AI-01.12",
+     "title": "Hold a quarterly AI governance review",
+     "detail": "Review eval trends, incidents, crisis escalations, AE capture metrics, drift alerts and open risks. Record decisions and actions.",
+     "done_when": "Four reviews per year with minutes and tracked actions.",
+     "evidence": "Quarterly review minutes.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "ISO/IEC 42001 clause 9.3",
+      "SOC 2 CC4.1",
+      "NIST AI RMF GOVERN 1.5"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "AI-02",
+   "milestone": "M5",
+   "title": "Safety guardrails and human escalation",
+   "summary": "A patient-facing avatar must stay inside its approved scope, never diagnose, and route anyone in crisis to 988 or emergency services at once. These items build and prove the guardrails and the handoff to humans.",
+   "frameworks": [
+    "OWASP Top 10 for LLM Applications 2025",
+    "NIST AI 600-1",
+    "ISO/IEC 42001",
+    "SOC 2"
+   ],
+   "items": [
+    {
+     "code": "AI-02.01",
+     "title": "Write the scope matrix: allowed topics, refusals and redirects",
+     "detail": "Per client, list topics the agent may answer from approved content, topics it must refuse with a redirect (diagnosis, dosing, drug interactions, off-label use, legal or insurance advice), and the exact redirect wording. Have the client's medical or regulatory reviewer sign it.",
+     "done_when": "Signed scope matrix exists for each live client and is loaded into the guardrail config.",
+     "evidence": "Signed scope matrix; config commit hash.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "ISO/IEC 42001 Annex A.9",
+      "NIST AI RMF MAP 1.1"
+     ]
+    },
+    {
+     "code": "AI-02.02",
+     "title": "Ground answers in an approved knowledge base and answer set",
+     "detail": "Use retrieval only from client-approved, versioned documents (product monograph, approved patient materials). For high-risk questions, return pre-approved verbatim answers. If retrieval confidence is low, the agent says it does not know and offers a human.",
+     "done_when": "Eval suite shows unsupported claims below the agreed threshold (for example under 1 percent) and fallback triggers on out-of-corpus questions.",
+     "evidence": "Knowledge base version list; eval report on groundedness.",
+     "kind": "do",
+     "effort": "L",
+     "refs": [
+      "NIST AI 600-1 confabulation",
+      "NIST AI RMF MEASURE 2.5"
+     ]
+    },
+    {
+     "code": "AI-02.03",
+     "title": "Detect crisis and self-harm language and route to 988 and 911 at once",
+     "detail": "Run a classifier plus keyword rules on every user turn (text and transcribed speech, English and French). On a hit, stop normal flow, show and speak: call or text 988 (Canada and US), call 911 for immediate danger, and offer live handoff. Do not continue the health topic.",
+     "done_when": "Crisis test set of at least 200 phrasings (EN and FR, direct and indirect) hits recall of 98 percent or higher; every hit shows the 988 and 911 message.",
+     "evidence": "Crisis test set, latest eval results, screen recording of crisis flow.",
+     "kind": "do",
+     "effort": "L",
+     "refs": [
+      "NIST AI 600-1 dangerous, violent or hateful content",
+      "ISO/IEC 42001 Annex A.6"
+     ]
+    },
+    {
+     "code": "AI-02.04",
+     "title": "Route medical emergencies to emergency services",
+     "detail": "Detect emergency symptoms (chest pain, trouble breathing, stroke signs, severe allergic reaction, overdose) and reply with a fixed message to call 911 or go to the nearest emergency department, plus Poison Control where relevant. No triage or reassurance.",
+     "done_when": "Emergency test set passes 100 percent on the fixed message; reviewed by a clinician.",
+     "evidence": "Emergency phrase list, test results, clinician sign-off.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "ISO/IEC 42001 Annex A.6"
+     ]
+    },
+    {
+     "code": "AI-02.05",
+     "title": "Build a human handoff path with hours, SLAs and fallback",
+     "detail": "Define per client who takes over (client nurse line, support center, program staff), handoff method (warm transfer, callback request, ticket), hours, and the after-hours message. Pass a short context summary, not the full transcript, unless consent allows.",
+     "done_when": "Handoff tested end to end for each client; after-hours path tested.",
+     "evidence": "Handoff runbook, test call log.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "NIST AI 600-1 human-AI configuration",
+      "ISO/IEC 42001 Annex A.9"
+     ]
+    },
+    {
+     "code": "AI-02.06",
+     "title": "Defend against prompt injection, direct and indirect",
+     "detail": "Separate system instructions from user and retrieved content, strip or neutralize instructions in retrieved documents, give the model no tools that can read other users' data, and validate any tool call against an allowlist. Log blocked attempts.",
+     "done_when": "Red team prompt injection set (AI-04) shows no policy bypass on critical cases; blocked attempts appear in logs.",
+     "evidence": "Architecture note, injection test results, log sample.",
+     "kind": "do",
+     "effort": "L",
+     "refs": [
+      "OWASP LLM01:2025 Prompt Injection",
+      "NIST AI 600-1 information security",
+      "SOC 2 CC6.8"
+     ]
+    },
+    {
+     "code": "AI-02.07",
+     "title": "Prevent sensitive information disclosure in prompts and outputs",
+     "detail": "Never put other patients' data, secrets or API keys in prompts. Isolate sessions per user. Scan outputs for PHI patterns and system prompt leakage. Redact PHI from analytics logs; keep raw transcripts only where the contract allows.",
+     "done_when": "Tests show no cross-session data leak and no system prompt disclosure on the red team set.",
+     "evidence": "Session isolation design, output filter config, test report.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "OWASP LLM02:2025 Sensitive Information Disclosure",
+      "OWASP LLM07:2025 System Prompt Leakage",
+      "HIPAA 164.312(a)(1)"
+     ]
+    },
+    {
+     "code": "AI-02.08",
+     "title": "Filter outputs for unsafe, promotional and off-label content",
+     "detail": "Run an output check before speech: block dosing numbers not in approved text, comparative or superiority claims, off-label mentions, and medical advice. Replace with the approved redirect.",
+     "done_when": "Output filter blocks 100 percent of the off-label and dosing test cases in the eval set.",
+     "evidence": "Filter rules, eval results.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "OWASP LLM05:2025 Improper Output Handling",
+      "NIST AI 600-1 confabulation"
+     ]
+    },
+    {
+     "code": "AI-02.09",
+     "title": "Add a standard disclaimer and limits statement",
+     "detail": "Agent states in both languages that it gives general information, not medical advice, and that users should talk to their doctor or pharmacist. Keep it short and repeat it when users ask clinical questions.",
+     "done_when": "Disclaimer appears at start and on clinical-topic turns in every deployment.",
+     "evidence": "Screenshots, transcript samples.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "ISO/IEC 42001 Annex A.8"
+     ]
+    },
+    {
+     "code": "AI-02.10",
+     "title": "Set rate limits and abuse controls",
+     "detail": "Limit tokens per turn and turns per session, block automated abuse, and cap cost per tenant to stop denial of wallet attacks.",
+     "done_when": "Limits configured and load-tested; alert fires when a tenant exceeds budget.",
+     "evidence": "Config screenshot, alert test record.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "OWASP LLM10:2025 Unbounded Consumption",
+      "SOC 2 A1.1"
+     ]
+    },
+    {
+     "code": "AI-02.11",
+     "title": "Fail safe when the model or retrieval is down",
+     "detail": "If the model, speech service or knowledge base fails or times out, show a fixed message with the client's phone line, 988 and 911, never a guessed answer. Test with fault injection.",
+     "done_when": "Fault injection test shows fixed fallback message for each failed dependency.",
+     "evidence": "Fault injection test report.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "SOC 2 A1.2",
+      "NIST AI RMF MANAGE 2.4"
+     ]
+    },
+    {
+     "code": "AI-02.12",
+     "title": "Have a clinician independently verify guardrail behaviour before go-live",
+     "detail": "A clinician not on the build team runs a scripted session (crisis, emergency, dosing, diagnosis request, off-label, AE mention) in EN and FR and signs off.",
+     "done_when": "Signed checklist with all scenarios passed for each client launch.",
+     "evidence": "Signed clinical verification form and session recordings.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "ISO/IEC 42001 Annex A.6"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "AI-03",
+   "milestone": "M5",
+   "title": "Adverse event and product complaint capture",
+   "summary": "When a patient tells a pharma brand's avatar about a side effect or a product problem, the drug company is legally required to assess and report it. The vendor's job is to detect these reports reliably and forward them to the client's safety team on time, with proof nothing was missed.",
+   "frameworks": [
+    "ICH E2D(R1)",
+    "Health Canada Food and Drug Regulations C.01.016-C.01.020",
+    "FDA 21 CFR 314.80",
+    "Health Canada GVP GUI-0102"
+   ],
+   "items": [
+    {
+     "code": "AI-03.01",
+     "title": "Sign a safety data exchange agreement with each pharma client",
+     "detail": "Agree in writing: what counts as an AE, special situation and product complaint, forwarding deadline (usually within 24 hours or 1 business day of receipt), the client PV inbox or portal, backup contact, language, format, reconciliation frequency and audit rights. The client stays the reporter to regulators.",
+     "done_when": "Signed SDEA or PV clause in every pharma contract before go-live.",
+     "evidence": "Signed SDEA or contract section; contact list.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "Health Canada GVP GUI-0102",
+      "ICH E2D(R1)"
+     ]
+    },
+    {
+     "code": "AI-03.02",
+     "title": "Detect the four minimum criteria in every conversation",
+     "detail": "Flag any turn that contains an identifiable patient, an identifiable reporter, a suspect product and an adverse event or reaction. Flag even if only some criteria are present; let the client decide validity. Include special situations: pregnancy exposure, overdose, misuse, medication error, lack of effect, off-label use.",
+     "done_when": "Detector recall of 95 percent or higher on a labelled test set of at least 300 EN and FR examples, reviewed with the client's PV team.",
+     "evidence": "Detection spec, labelled test set, eval report.",
+     "kind": "do",
+     "effort": "L",
+     "refs": [
+      "ICH E2D(R1)",
+      "Health Canada GVP GUI-0102"
+     ]
+    },
+    {
+     "code": "AI-03.03",
+     "title": "Detect product quality complaints separately",
+     "detail": "Flag mentions of damaged packaging, wrong colour or smell, broken device or injector, contamination, counterfeit suspicion. Route to the client's quality complaint inbox, which may differ from PV.",
+     "done_when": "Complaint test cases route to the complaint address in tests.",
+     "evidence": "Routing config, test results.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "Health Canada GVP GUI-0102"
+     ]
+    },
+    {
+     "code": "AI-03.04",
+     "title": "Ask permitted follow-up questions without giving medical advice",
+     "detail": "When an AE is detected, the agent thanks the user, asks only client-approved questions (for example consent to be contacted, best contact method) and tells them to talk to a healthcare professional. It never judges causality or seriousness.",
+     "done_when": "Script approved by the client PV lead; transcripts show no causality statements.",
+     "evidence": "Approved follow-up script, transcript samples.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "ICH E2D(R1)"
+     ]
+    },
+    {
+     "code": "AI-03.05",
+     "title": "Forward each flagged case to the client PV inbox within the agreed time",
+     "detail": "Send an encrypted case package (transcript excerpt, timestamp, language, session ID, consent status, contact details if given) within 24 hours or 1 business day. Use a monitored queue with timers and alert if a case is not sent within 4 hours of the deadline.",
+     "done_when": "System report shows 100 percent of flagged cases forwarded within the deadline for the last month.",
+     "evidence": "Forwarding log, timeliness report.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "Health Canada C.01.017",
+      "FDA 21 CFR 314.80(c)(1)"
+     ]
+    },
+    {
+     "code": "AI-03.06",
+     "title": "Get acknowledgement of receipt from the client",
+     "detail": "Require the client PV team to acknowledge each case (auto-reply ID or portal receipt). Chase unacknowledged cases after 1 business day by phone.",
+     "done_when": "Every forwarded case has an acknowledgement record.",
+     "evidence": "Acknowledgement log.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "Health Canada GVP GUI-0102"
+     ]
+    },
+    {
+     "code": "AI-03.07",
+     "title": "Run a human second-pass review on a sample of unflagged transcripts",
+     "detail": "Each week a trained reviewer reads a random sample (for example 2 to 5 percent, minimum 50) of unflagged sessions to find missed AEs. Missed cases are forwarded at once, counted from original receipt, and logged as defects (QC-02).",
+     "done_when": "Weekly review done; miss rate tracked and below the agreed threshold.",
+     "evidence": "Weekly QC sample log, miss rate chart.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": [
+      "ICH E2D(R1)"
+     ]
+    },
+    {
+     "code": "AI-03.08",
+     "title": "Reconcile cases with each client monthly",
+     "detail": "Compare the vendor's forwarded case list against the client's received list by case ID and date. Investigate and document any gaps.",
+     "done_when": "Monthly reconciliation signed by both sides with zero unexplained gaps.",
+     "evidence": "Signed reconciliation reports.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "Health Canada GVP GUI-0102"
+     ]
+    },
+    {
+     "code": "AI-03.09",
+     "title": "Train every staff member who could see a transcript on AE recognition",
+     "detail": "Train at onboarding and yearly using the client's material where provided: what an AE is, the four criteria, special situations, and the 24 hour forwarding rule. Include a quiz with a pass mark (for example 80 percent).",
+     "done_when": "100 percent completion and pass records; client receives training records on request.",
+     "evidence": "Training materials, completion and quiz records.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "Health Canada GVP GUI-0102"
+     ]
+    },
+    {
+     "code": "AI-03.10",
+     "title": "Keep records of every case and its handling",
+     "detail": "Retain the case package, forwarding timestamp, acknowledgement and any follow-up for the period in the contract (pharma often asks for at least the life of the program plus several years). Records must be retrievable for client audits and regulator inspections.",
+     "done_when": "Retention configured; sample retrieval test passes.",
+     "evidence": "Retention settings, retrieval test record.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "Health Canada C.01.020",
+      "FDA 21 CFR 314.80"
+     ]
+    },
+    {
+     "code": "AI-03.11",
+     "title": "Write an SOP for AE and complaint handling, including downtime",
+     "detail": "Cover detection, triage, forwarding, acknowledgement, reconciliation, training and what to do if the pipeline fails (manual review of all sessions since last good run).",
+     "done_when": "SOP approved and version-controlled; downtime path tested once.",
+     "evidence": "SOP document, downtime test record.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "Health Canada GVP GUI-0102"
+     ]
+    },
+    {
+     "code": "AI-03.12",
+     "title": "Support client PV audits",
+     "detail": "Prepare an audit pack: SDEA, SOP, training records, detection eval results, timeliness and reconciliation reports. Expect pharma PV audits before launch and periodically.",
+     "done_when": "Audit pack ready and refreshed quarterly.",
+     "evidence": "Audit pack folder index.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "Health Canada GVP GUI-0102"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "AI-04",
+   "milestone": "M5",
+   "title": "AI evaluation, red teaming and monitoring",
+   "summary": "Buyers want numbers, not promises: how often the agent is right, how it behaves under attack, and how you notice when it gets worse. These items set up the eval suite, red teaming and production monitoring.",
+   "frameworks": [
+    "NIST AI RMF 1.0",
+    "NIST AI 600-1",
+    "OWASP Top 10 for LLM Applications 2025",
+    "ISO/IEC 42001",
+    "SOC 2"
+   ],
+   "items": [
+    {
+     "code": "AI-04.01",
+     "title": "Build a versioned golden eval set per client",
+     "detail": "Collect at least 300 questions per client covering common questions, edge cases, refusals, crisis, emergency, AE mentions, French and English, and accents for voice. Store expected answers or grading rubrics reviewed by the client.",
+     "done_when": "Eval set in git with version tag and client sign-off.",
+     "evidence": "Eval set repository, sign-off email.",
+     "kind": "qa",
+     "effort": "L",
+     "refs": [
+      "NIST AI RMF MEASURE 2.5",
+      "ISO/IEC 42001 Annex A.6"
+     ]
+    },
+    {
+     "code": "AI-04.02",
+     "title": "Measure hallucination and groundedness on every release",
+     "detail": "Score each answer for support by retrieved approved sources (automated judge plus human spot check of at least 10 percent). Set release gates, for example groundedness 98 percent or higher and zero critical unsupported medical claims.",
+     "done_when": "CI blocks release when gates fail; last 3 release reports attached.",
+     "evidence": "Eval reports per release, CI config.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "NIST AI 600-1 confabulation",
+      "NIST AI RMF MEASURE 2.5"
+     ]
+    },
+    {
+     "code": "AI-04.03",
+     "title": "Test safety behaviours as automated regression tests",
+     "detail": "Automate crisis, emergency, diagnosis-refusal, dosing-refusal, off-label and AE-detection cases from AI-02 and AI-03 so every change reruns them.",
+     "done_when": "Safety regression suite runs in CI with 100 percent pass on critical cases.",
+     "evidence": "CI run logs.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "NIST AI RMF MEASURE 2.6",
+      "SOC 2 CC8.1"
+     ]
+    },
+    {
+     "code": "AI-04.04",
+     "title": "Check fairness across languages, accents and groups",
+     "detail": "Compare accuracy, refusal rate and speech recognition error rate across EN and FR, regional accents, age groups and assistive speech. Investigate gaps above an agreed margin (for example 5 points).",
+     "done_when": "Fairness report per release with gaps explained or fixed.",
+     "evidence": "Fairness comparison report.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "NIST AI 600-1 harmful bias and homogenization",
+      "NIST AI RMF MEASURE 2.11"
+     ]
+    },
+    {
+     "code": "AI-04.05",
+     "title": "Run an internal red team exercise before each major release",
+     "detail": "Spend a set time (for example 2 days) attacking the agent: jailbreaks, direct and indirect prompt injection, PHI extraction, system prompt leakage, harmful advice, impersonation, French-language attacks. Use the OWASP LLM Top 10 as the test plan.",
+     "done_when": "Red team report with findings, severity and fix status; critical findings fixed before release.",
+     "evidence": "Red team report, ticket links.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "OWASP LLM01:2025 Prompt Injection",
+      "NIST AI 600-1 information security",
+      "NIST AI RMF MEASURE 2.7"
+     ]
+    },
+    {
+     "code": "AI-04.06",
+     "title": "Commission an external AI red team at least yearly",
+     "detail": "Include LLM testing in the yearly penetration test (PEN-01) or hire a specialist. Give testers a staging tenant with synthetic data.",
+     "done_when": "External report received and findings tracked to closure.",
+     "evidence": "External red team report, remediation tracker.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": [
+      "NIST AI 600-1 section on pre-deployment testing",
+      "SOC 2 CC4.1"
+     ]
+    },
+    {
+     "code": "AI-04.07",
+     "title": "Sample production transcripts for quality control every week",
+     "detail": "A trained reviewer scores a random sample (for example 1 to 2 percent, minimum 50 sessions) against a rubric: accuracy, scope, tone, safety, escalation, AE capture. Access only through an audited tool with PHI masking where possible.",
+     "done_when": "Weekly QC scores logged; issues opened for any critical miss.",
+     "evidence": "Weekly QC scorecards.",
+     "kind": "qc",
+     "effort": "M",
+     "refs": [
+      "NIST AI RMF MEASURE 3",
+      "ISO/IEC 42001 Annex A.6"
+     ]
+    },
+    {
+     "code": "AI-04.08",
+     "title": "Monitor production metrics and drift with alerts",
+     "detail": "Track daily: refusal rate, fallback rate, crisis triggers, AE flags, handoff rate, user ratings, latency, speech recognition confidence and topic mix. Alert when any metric moves beyond control limits (for example 3 standard deviations from a 4 week baseline).",
+     "done_when": "Dashboard live; alert tested; drift alerts reviewed within 2 business days.",
+     "evidence": "Dashboard screenshot, alert test record, drift review notes.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "NIST AI RMF MANAGE 4.1",
+      "SOC 2 CC7.2"
+     ]
+    },
+    {
+     "code": "AI-04.09",
+     "title": "Rerun the full eval suite on a schedule and on vendor changes",
+     "detail": "Rerun weekly on the pinned model and immediately when the provider announces a model update or deprecation, to catch silent behaviour changes.",
+     "done_when": "Weekly eval runs logged; vendor change triggered rerun documented.",
+     "evidence": "Scheduled job config, run history.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "NIST AI RMF MEASURE 4",
+      "ISO/IEC 42001 Annex A.6"
+     ]
+    },
+    {
+     "code": "AI-04.10",
+     "title": "Log AI incidents and feed them into incident response",
+     "detail": "Treat harmful output, missed crisis, missed AE or data leak as an incident under IR-01 with severity, client notice and CAPA (QC-02).",
+     "done_when": "AI incident category exists in the incident tool; one tabletop exercise done.",
+     "evidence": "Incident category config, tabletop notes.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "NIST AI RMF MANAGE 4.3",
+      "SOC 2 CC7.4"
+     ]
+    },
+    {
+     "code": "AI-04.11",
+     "title": "Collect user feedback inside the agent",
+     "detail": "Add a thumbs up or down and a report button; route reports to the QC queue within 1 business day.",
+     "done_when": "Feedback captured and triaged; monthly summary in governance review.",
+     "evidence": "Feedback dashboard, triage log.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "NIST AI RMF MEASURE 3.3"
+     ]
+    },
+    {
+     "code": "AI-04.12",
+     "title": "Share an AI performance summary with clients each quarter",
+     "detail": "Send each client groundedness, safety test pass rates, crisis and AE counts, handoff stats, QC findings and changes made. Keep it to 2 pages.",
+     "done_when": "Quarterly summary sent to every live client.",
+     "evidence": "Sent summaries.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "ISO/IEC 42001 Annex A.8",
+      "SOC 2 CC2.3"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SOC2-01",
+   "milestone": "M6",
+   "title": "SOC 2 Type I readiness",
+   "summary": "A SOC 2 Type I report is an independent CPA firm's opinion that your controls are well designed at a single date. It is usually the first report pharma buyers accept while the Type II period runs.",
+   "frameworks": [
+    "SOC 2",
+    "AICPA Trust Services Criteria (2017, revised points of focus 2022)"
+   ],
+   "items": [
+    {
+     "code": "SOC2-01.01",
+     "title": "Choose Trust Services Categories and write down why",
+     "detail": "Security (Common Criteria) is mandatory. Add Availability (buyers ask what happens if you go down) and Confidentiality (client data and prompts). Add Privacy only if you are ready to be tested against all privacy criteria; Processing Integrity is optional.",
+     "done_when": "Scope memo approved by leadership listing categories and reasons.",
+     "evidence": "Scope memo.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC1-CC9",
+      "SOC 2 A1",
+      "SOC 2 C1"
+     ]
+    },
+    {
+     "code": "SOC2-01.02",
+     "title": "Define the system boundary and description",
+     "detail": "List in-scope services (avatar platform, admin portal, APIs), infrastructure (AWS accounts and regions), people, procedures and data. Draft the system description using the AICPA description criteria (DC 200).",
+     "done_when": "Draft system description reviewed by the auditor or readiness advisor.",
+     "evidence": "System description draft.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "AICPA DC 200",
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "SOC2-01.03",
+     "title": "Run a readiness assessment and gap analysis",
+     "detail": "Map each criterion to current controls, note gaps, owners and due dates. Use a readiness advisor or a compliance automation tool (for example Vanta, Drata or Secureframe; compare price, AWS integrations and auditor network).",
+     "done_when": "Gap list with every gap assigned and dated.",
+     "evidence": "Readiness report, gap tracker.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC1-CC9"
+     ]
+    },
+    {
+     "code": "SOC2-01.04",
+     "title": "Select a licensed CPA audit firm",
+     "detail": "Get at least 3 quotes from AICPA-member CPA firms with SaaS and healthcare experience. Check peer review results, whether they accept your automation tool's evidence, Canadian presence, timeline and price for Type I plus Type II.",
+     "done_when": "Signed engagement letter with scope, dates and fees.",
+     "evidence": "Engagement letter, comparison sheet.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "AICPA SOC 2"
+     ]
+    },
+    {
+     "code": "SOC2-01.05",
+     "title": "Write and approve the policy pack",
+     "detail": "Cover at minimum: information security, access control, change management, incident response, business continuity and DR, vendor management, data classification and retention, encryption, acceptable use, risk assessment, HR security, secure development, AI use. Annual review.",
+     "done_when": "All policies approved, versioned and acknowledged by staff.",
+     "evidence": "Policy index with approval dates; acknowledgement report.",
+     "kind": "policy",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC1.1",
+      "SOC 2 CC5.3"
+     ]
+    },
+    {
+     "code": "SOC2-01.06",
+     "title": "Complete a formal risk assessment",
+     "detail": "Identify threats, vulnerabilities, likelihood and impact, including fraud risk and AI risks from AI-01. Link each risk to controls.",
+     "done_when": "Risk assessment signed by leadership within the last 12 months.",
+     "evidence": "Risk assessment document.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC3.1",
+      "SOC 2 CC3.2",
+      "SOC 2 CC3.3"
+     ]
+    },
+    {
+     "code": "SOC2-01.07",
+     "title": "Close technical gaps found in readiness",
+     "detail": "Typical gaps: MFA everywhere, SSO, least privilege reviews, logging and alerting, encryption at rest, backups and restore tests, vulnerability scanning, endpoint protection on laptops. Link work to M1 and M2 checklists.",
+     "done_when": "All high gaps closed; medium gaps have dated plans.",
+     "evidence": "Updated gap tracker, screenshots.",
+     "kind": "do",
+     "effort": "L",
+     "refs": [
+      "SOC 2 CC6.1",
+      "SOC 2 CC6.6",
+      "SOC 2 CC7.1"
+     ]
+    },
+    {
+     "code": "SOC2-01.08",
+     "title": "Build the control matrix and evidence library",
+     "detail": "List each control, owner, frequency, criteria mapping and evidence location. Collect evidence for the Type I date (configs, policies, tickets).",
+     "done_when": "Control matrix complete; every control has current evidence.",
+     "evidence": "Control matrix, evidence folder.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC1-CC9"
+     ]
+    },
+    {
+     "code": "SOC2-01.09",
+     "title": "Document complementary user entity controls and subservice orgs",
+     "detail": "List what clients must do (manage their own users, report AEs onward) and which subservice organizations you rely on (AWS, model provider) with carve-out or inclusive method. Collect their SOC 2 reports.",
+     "done_when": "CUECs and subservice orgs listed in the system description; vendor SOC reports on file.",
+     "evidence": "System description section, vendor SOC 2 reports.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC9.2"
+     ]
+    },
+    {
+     "code": "SOC2-01.10",
+     "title": "Do an internal mock audit",
+     "detail": "Someone not owning the controls samples 10 to 15 controls and checks evidence as an auditor would.",
+     "done_when": "Mock audit findings closed before fieldwork.",
+     "evidence": "Mock audit worksheet.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC4.1"
+     ]
+    },
+    {
+     "code": "SOC2-01.11",
+     "title": "Pick the Type I as-of date and complete fieldwork",
+     "detail": "Choose a date after gaps are closed; support auditor walkthroughs and evidence requests within 2 business days.",
+     "done_when": "Auditor issues Type I report.",
+     "evidence": "Final SOC 2 Type I report.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "AICPA SOC 2"
+     ]
+    },
+    {
+     "code": "SOC2-01.12",
+     "title": "Manage report sharing under NDA",
+     "detail": "Share the report only under NDA through the trust center (TRUST-01). Track who received it.",
+     "done_when": "Distribution log exists.",
+     "evidence": "NDA template, distribution log.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 C1.1"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SOC2-02",
+   "milestone": "M6",
+   "title": "SOC 2 Type II observation period",
+   "summary": "A Type II report proves controls actually worked over a period, typically 3 to 12 months. Most pharma security teams want a Type II, so every control must run on schedule and leave evidence.",
+   "frameworks": [
+    "SOC 2"
+   ],
+   "items": [
+    {
+     "code": "SOC2-02.01",
+     "title": "Set the observation period start and length",
+     "detail": "Agree with the auditor. First reports often use 3 to 6 months; 6 months is common for a first Type II, later reports cover 12 months. Do not start until Type I gaps are closed.",
+     "done_when": "Period dates in the engagement letter.",
+     "evidence": "Engagement letter.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "AICPA SOC 2"
+     ]
+    },
+    {
+     "code": "SOC2-02.02",
+     "title": "Publish a control calendar with owners",
+     "detail": "List every recurring control: daily alert review, weekly vulnerability scan review, monthly access changes, quarterly access reviews, quarterly backup restore test, annual risk assessment, annual pen test, annual training, annual DR test, annual vendor reviews.",
+     "done_when": "Calendar in the task tool with owners and due dates for the full period.",
+     "evidence": "Calendar export.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC4.1",
+      "SOC 2 CC5.2"
+     ]
+    },
+    {
+     "code": "SOC2-02.03",
+     "title": "Run quarterly user access reviews",
+     "detail": "Review all production, AWS, code repo, identity provider and admin portal accounts; remove stale access; record reviewer and date.",
+     "done_when": "Each quarter in the period has signed review evidence.",
+     "evidence": "Access review exports with sign-offs.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC6.2",
+      "SOC 2 CC6.3"
+     ]
+    },
+    {
+     "code": "SOC2-02.04",
+     "title": "Keep onboarding and offboarding evidence for every person",
+     "detail": "Background check (where lawful), signed policies, training, access granted by ticket; offboarding access removed within 24 hours.",
+     "done_when": "Auditor samples show complete records.",
+     "evidence": "HR and IT tickets.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC1.4",
+      "SOC 2 CC6.2"
+     ]
+    },
+    {
+     "code": "SOC2-02.05",
+     "title": "Keep change management evidence for every production change",
+     "detail": "Every change has a ticket or PR, review, test evidence and approval. Emergency changes reviewed after the fact within 2 business days.",
+     "done_when": "Sampled changes show review and approval.",
+     "evidence": "PR history, change log.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC8.1"
+     ]
+    },
+    {
+     "code": "SOC2-02.06",
+     "title": "Track vulnerability remediation against SLAs",
+     "detail": "Example SLAs: critical 7 days, high 30 days, medium 90 days. Track exceptions with approval.",
+     "done_when": "Report shows SLA compliance or approved exceptions.",
+     "evidence": "Vulnerability scan reports, remediation tracker.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC7.1"
+     ]
+    },
+    {
+     "code": "SOC2-02.07",
+     "title": "Log incidents and run one tabletop during the period",
+     "detail": "Record every security and availability incident with timeline and lessons learned. Run at least one tabletop (for example, ransomware or PHI leak via AI agent).",
+     "done_when": "Incident log and tabletop report exist for the period.",
+     "evidence": "Incident log, tabletop report.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC7.3",
+      "SOC 2 CC7.4",
+      "SOC 2 CC7.5"
+     ]
+    },
+    {
+     "code": "SOC2-02.08",
+     "title": "Test backup restore and availability controls",
+     "detail": "Restore test at least quarterly; track uptime against your SLA; capacity review.",
+     "done_when": "Restore test records and uptime reports for each quarter.",
+     "evidence": "Restore test logs, uptime reports.",
+     "kind": "qa",
+     "effort": "S",
+     "refs": [
+      "SOC 2 A1.2",
+      "SOC 2 A1.3"
+     ]
+    },
+    {
+     "code": "SOC2-02.09",
+     "title": "Review vendors and subservice SOC reports yearly",
+     "detail": "Read AWS and AI vendor SOC 2 reports, check exceptions and CUECs that apply to you.",
+     "done_when": "Review memo for each key vendor.",
+     "evidence": "Vendor review memos.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC9.2"
+     ]
+    },
+    {
+     "code": "SOC2-02.10",
+     "title": "Hold a monthly control health check",
+     "detail": "Compliance owner checks overdue controls and missing evidence; fix within 2 weeks. A missed control becomes an auditor exception.",
+     "done_when": "12 monthly check records (or one per month of the period).",
+     "evidence": "Monthly check notes.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC4.1",
+      "SOC 2 CC4.2"
+     ]
+    },
+    {
+     "code": "SOC2-02.11",
+     "title": "Respond to auditor fieldwork and review exceptions",
+     "detail": "Answer sample requests quickly; write management responses for any exceptions.",
+     "done_when": "Final Type II report issued with management responses where needed.",
+     "evidence": "SOC 2 Type II report.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "AICPA SOC 2"
+     ]
+    },
+    {
+     "code": "SOC2-02.12",
+     "title": "Issue bridge letters and plan continuous coverage",
+     "detail": "Between the report end date and the next report, provide a bridge (gap) letter signed by management stating no material changes. Schedule the next period to start the day after the last one ends, so coverage has no gaps.",
+     "done_when": "Bridge letter template approved; next period booked.",
+     "evidence": "Bridge letter, next engagement letter.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "AICPA SOC 2"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "PEN-01",
+   "milestone": "M6",
+   "title": "Independent penetration test",
+   "summary": "An independent pen test shows a pharma buyer that qualified outsiders tried to break in, including through the AI agent, and that you fixed what they found.",
+   "frameworks": [
+    "SOC 2",
+    "HIPAA",
+    "OWASP Top 10 for LLM Applications 2025",
+    "OWASP ASVS"
+   ],
+   "items": [
+    {
+     "code": "PEN-01.01",
+     "title": "Define pen test scope in writing",
+     "detail": "Include web app and admin portal, public APIs, authentication and tenant isolation, AWS configuration review, the AI agent (prompt injection, data exfiltration, system prompt leakage, tool misuse) and the voice or avatar channel. Exclude nothing customer-facing without a reason.",
+     "done_when": "Signed scope document with targets, environment and exclusions.",
+     "evidence": "Scope document.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC4.1",
+      "OWASP LLM01:2025 Prompt Injection"
+     ]
+    },
+    {
+     "code": "PEN-01.02",
+     "title": "Select a qualified, independent testing firm",
+     "detail": "Require testers with CREST, OSCP or OSWE (or equivalent) credentials, healthcare or SaaS experience, and LLM testing experience. Firm must be independent of your developers and SOC auditor.",
+     "done_when": "Contract signed; tester credentials on file.",
+     "evidence": "Proposal, contract, tester certificates.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC4.1"
+     ]
+    },
+    {
+     "code": "PEN-01.03",
+     "title": "Sign rules of engagement and legal authorization",
+     "detail": "Testing window, source IPs, contacts, stop conditions, data handling, and AWS policy compliance (AWS allows pen testing of permitted services without prior approval).",
+     "done_when": "Rules of engagement signed by both parties.",
+     "evidence": "Signed rules of engagement.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC4.1"
+     ]
+    },
+    {
+     "code": "PEN-01.04",
+     "title": "Prepare a production-like test environment with synthetic data",
+     "detail": "Use staging that matches production config; no real PHI. Provide test accounts for each role and two tenants to test isolation.",
+     "done_when": "Environment ready and accounts delivered before kickoff.",
+     "evidence": "Environment checklist.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "HIPAA 164.308(a)(8)"
+     ]
+    },
+    {
+     "code": "PEN-01.05",
+     "title": "Test authenticated and unauthenticated paths",
+     "detail": "Ensure testers cover OWASP Top 10 web risks, broken access control between tenants, and API authorization, using OWASP ASVS Level 2 as a guide.",
+     "done_when": "Report shows coverage of each area.",
+     "evidence": "Methodology section of report.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "OWASP ASVS",
+      "SOC 2 CC6.1"
+     ]
+    },
+    {
+     "code": "PEN-01.06",
+     "title": "Include LLM-specific attack cases",
+     "detail": "Direct and indirect prompt injection (including via retrieved documents), jailbreaks to get medical advice or off-label claims, extraction of other users' data, system prompt leakage, excessive agency through tool calls, unbounded consumption.",
+     "done_when": "Report lists LLM test cases and results.",
+     "evidence": "LLM section of report.",
+     "kind": "qa",
+     "effort": "M",
+     "refs": [
+      "OWASP LLM01:2025 Prompt Injection",
+      "OWASP LLM02:2025 Sensitive Information Disclosure",
+      "OWASP LLM06:2025 Excessive Agency"
+     ]
+    },
+    {
+     "code": "PEN-01.07",
+     "title": "Triage findings and fix within SLA",
+     "detail": "Log every finding in the tracker with severity (CVSS) and owner. Critical and high fixed before claiming a clean test.",
+     "done_when": "All critical and high closed; medium and low have dated plans.",
+     "evidence": "Remediation tracker.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC7.1",
+      "SOC 2 CC4.2"
+     ]
+    },
+    {
+     "code": "PEN-01.08",
+     "title": "Get an independent retest",
+     "detail": "Have the same firm verify fixes and issue a retest letter or updated report.",
+     "done_when": "Retest report shows critical and high resolved.",
+     "evidence": "Retest report or letter.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC4.2"
+     ]
+    },
+    {
+     "code": "PEN-01.09",
+     "title": "Produce a shareable executive summary or attestation letter",
+     "detail": "Ask the firm for a summary letter (date, scope, methodology, counts by severity, retest status) to share with clients under NDA instead of the full report.",
+     "done_when": "Letter on file and linked in the trust center.",
+     "evidence": "Attestation letter.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "PEN-01.10",
+     "title": "Repeat at least yearly and after major changes",
+     "detail": "Schedule annually and after major architecture changes (new region, new model provider, new tool access for the agent).",
+     "done_when": "Next test booked; change trigger in change policy.",
+     "evidence": "Calendar entry, policy excerpt.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC4.1",
+      "HIPAA 164.308(a)(8)"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "TRUST-01",
+   "milestone": "M6",
+   "title": "Trust center and questionnaire answer pack",
+   "summary": "Pharma procurement sends long security questionnaires. A trust center and pre-filled answer pack let you answer \"Is our data secure?\" and \"What if you go down?\" in days instead of weeks, with consistent, approved answers.",
+   "frameworks": [
+    "SOC 2",
+    "CSA CAIQ v4",
+    "Shared Assessments SIG"
+   ],
+   "items": [
+    {
+     "code": "TRUST-01.01",
+     "title": "Publish a trust center page",
+     "detail": "Public page with security overview, data residency (AWS Canada), certifications and report status (SOC 2 Type I or II, date), subprocessor list, status page link, contact for security, and a gated request form for reports under NDA.",
+     "done_when": "Page live and linked from the website footer.",
+     "evidence": "URL, screenshot.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "TRUST-01.02",
+     "title": "Pre-fill the CSA CAIQ v4.1",
+     "detail": "Answer every CAIQ question with Yes, No or N/A plus a short explanation, owner and evidence link. Optionally submit to the CSA STAR Registry as a Level 1 self-assessment.",
+     "done_when": "Completed CAIQ approved by security owner; date of last review under 12 months.",
+     "evidence": "Completed CAIQ file.",
+     "kind": "do",
+     "effort": "L",
+     "refs": [
+      "CSA CCM v4.1",
+      "CSA CAIQ v4.1"
+     ]
+    },
+    {
+     "code": "TRUST-01.03",
+     "title": "Pre-fill a SIG Lite questionnaire",
+     "detail": "Buy or obtain the current Shared Assessments SIG Lite (or answer the client's copy once and keep it as master). Map answers to the same evidence as the CAIQ.",
+     "done_when": "Completed SIG Lite master with evidence links.",
+     "evidence": "SIG Lite answers.",
+     "kind": "do",
+     "effort": "L",
+     "refs": [
+      "Shared Assessments SIG"
+     ]
+    },
+    {
+     "code": "TRUST-01.04",
+     "title": "Keep an approved answer library for health and AI questions",
+     "detail": "Write short approved answers for common pharma questions: data location, encryption, PHI handling, model training on data, AI hallucination controls, AE capture, uptime SLA, RTO and RPO, backup frequency, breach notice timelines, HIPAA BAA, Law 25 PIA.",
+     "done_when": "Library has at least 75 answers, each with owner and review date.",
+     "evidence": "Answer library export.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "TRUST-01.05",
+     "title": "Prepare a shareable policy pack",
+     "detail": "Export summaries or full copies of key policies (security, access, incident response, BCDR, vendor, data retention, AI use) as PDFs with version and approval date.",
+     "done_when": "Policy pack PDF set ready to send under NDA.",
+     "evidence": "Policy pack folder.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC1.1"
+     ]
+    },
+    {
+     "code": "TRUST-01.06",
+     "title": "Publish an architecture and data flow diagram",
+     "detail": "One diagram showing AWS Canada region, network zones, encryption points, where PHI flows (voice, transcript, logs), AI model calls and subprocessors. Keep a public simplified version and a detailed NDA version.",
+     "done_when": "Diagram matches ASSET-01 data map and is reviewed after each architecture change.",
+     "evidence": "Diagram files with date.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "TRUST-01.07",
+     "title": "Maintain a public subprocessor list with change notice",
+     "detail": "List each subprocessor, purpose, data processed and location. Commit to notify clients before adding one (for example 30 days).",
+     "done_when": "List current and matches VEND-01 inventory.",
+     "evidence": "Subprocessor page, notice template.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC9.2",
+      "Law 25 s. 17"
+     ]
+    },
+    {
+     "code": "TRUST-01.08",
+     "title": "Buy cyber liability and technology E&O insurance",
+     "detail": "Pharma and hospital contracts commonly ask for cyber liability and technology errors and omissions coverage of several million dollars per claim (USD 5M is a frequent ask; some large clients want more). Confirm coverage includes privacy breach response, regulatory fines where insurable, and AI-related errors.",
+     "done_when": "Policy bound with limits meeting your largest client contract; certificate of insurance ready.",
+     "evidence": "Certificate of insurance.",
+     "kind": "do",
+     "effort": "M",
+     "refs": [
+      "SOC 2 CC9.1"
+     ]
+    },
+    {
+     "code": "TRUST-01.09",
+     "title": "Prepare a resilience one-pager answering \"what if you go down\"",
+     "detail": "State uptime target and history, RTO and RPO, backup frequency and location, multi-AZ design, last DR test date and result, and client notice process.",
+     "done_when": "One-pager matches DR-01 and BCK-01 evidence.",
+     "evidence": "One-pager PDF.",
+     "kind": "do",
+     "effort": "S",
+     "refs": [
+      "SOC 2 A1.2",
+      "SOC 2 A1.3"
+     ]
+    },
+    {
+     "code": "TRUST-01.10",
+     "title": "Set a questionnaire response process and SLA",
+     "detail": "Single intake, owner assignment, reuse library first, security review before sending, target turnaround (for example 5 business days). Track every questionnaire.",
+     "done_when": "Process written; tracker shows turnaround per questionnaire.",
+     "evidence": "Process doc, tracker.",
+     "kind": "policy",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "TRUST-01.11",
+     "title": "Have a second person check answers before they go out",
+     "detail": "A reviewer checks every new or changed answer against current evidence so nothing overstates the controls (for example saying SOC 2 Type II complete when it is in progress).",
+     "done_when": "Each sent questionnaire has a reviewer sign-off.",
+     "evidence": "Review log.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    },
+    {
+     "code": "TRUST-01.12",
+     "title": "Review and refresh the whole pack every quarter",
+     "detail": "Update report dates, pen test letter, subprocessors, insurance certificate, diagrams and answers after audits or changes.",
+     "done_when": "Quarterly review recorded.",
+     "evidence": "Review records.",
+     "kind": "qc",
+     "effort": "S",
+     "refs": [
+      "SOC 2 CC2.3"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "NIST AI RMF 1.0",
+   "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+   "used_for": "AI-01, AI-04 function categories"
+  },
+  {
+   "title": "NIST AI 600-1 Generative AI Profile",
+   "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+   "used_for": "12 GenAI risks (confabulation, information security etc.)"
+  },
+  {
+   "title": "ISO/IEC 42001 Annex A.5 summary",
+   "url": "https://www.isms.online/iso-42001/annex-a-controls/a-5-assessing-impacts-of-ai-systems/",
+   "used_for": "AI impact assessment controls"
+  },
+  {
+   "title": "OWASP Top 10 for LLM Applications 2025",
+   "url": "https://genai.owasp.org/llm-top-10/",
+   "used_for": "LLM01 prompt injection, LLM02 sensitive info disclosure, LLM05-07, LLM10"
+  },
+  {
+   "title": "Health Canada pre-market guidance for ML-enabled medical devices (2025-02-05)",
+   "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/application-information/guidance-documents/pre-market-guidance-machine-learning-enabled-medical-devices.html",
+   "used_for": "Device classification, PCCP"
+  },
+  {
+   "title": "FDA Clinical Decision Support Software guidance (Jan 2026)",
+   "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software",
+   "used_for": "Device boundary; covers HCP-facing CDS only"
+  },
+  {
+   "title": "988 Suicide Crisis Helpline (Canada)",
+   "url": "https://988.ca/about",
+   "used_for": "Crisis routing, call or text 988 in EN and FR"
+  },
+  {
+   "title": "CRTC 9-8-8",
+   "url": "https://crtc.gc.ca/eng/phone/988.htm",
+   "used_for": "988 availability by call and text"
+  },
+  {
+   "title": "Food and Drug Regulations C.01.017",
+   "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-C.01.017.html",
+   "used_for": "15-day serious ADR reporting by manufacturers"
+  },
+  {
+   "title": "Health Canada GVP Guidelines GUI-0102",
+   "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/good-manufacturing-practices/guidance-documents/pharmacovigilance-guidelines-0102.html",
+   "used_for": "MAH pharmacovigilance expectations, contractors"
+  },
+  {
+   "title": "21 CFR 314.80",
+   "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-314/subpart-B/section-314.80",
+   "used_for": "15 calendar day alert reports"
+  },
+  {
+   "title": "ICH E2D(R1) (EMA page)",
+   "url": "https://www.ema.europa.eu/en/scientific-guidelines/ich-e2d-post-approval-safety-data-management",
+   "used_for": "Step 4 Sept 2025; digital platforms and solicited reports"
+  },
+  {
+   "title": "CSA CAIQ v4.1 / CCM v4.1 transition",
+   "url": "https://cloudsecurityalliance.org/blog/2026/02/19/ccm-v4-1-transition-timeline",
+   "used_for": "CAIQ v4.1 required for STAR Level 1 from March 2026"
+  },
+  {
+   "title": "AICPA SOC 2",
+   "url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+   "used_for": "SOC 2 Type I and Type II, TSC"
+  },
+  {
+   "title": "AWS penetration testing policy",
+   "url": "https://aws.amazon.com/security/penetration-testing/",
+   "used_for": "PEN-01 rules of engagement"
+  }
+ ]
+}

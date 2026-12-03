@@ -1,0 +1,14 @@
+<div class="rp-tr rp-so">
+  <div class="rp-cell-main">
+    <div class="rp-line">
+      <anvil-component type="Label" name="code" prop:role='["cs-code"]' bind:text="self.item['code']"></anvil-component>
+      <anvil-component type="Label" name="title" prop:role='["rp-strong"]' bind:text="self.item['title']"></anvil-component>
+    </div>
+    <anvil-component type="Label" name="client" prop:role='["fine-print"]'></anvil-component>
+  </div>
+  <div class="rp-cell-main">
+    <anvil-component type="Label" name="by" prop:role='["rp-strong"]' bind:text="self.item['by']"></anvil-component>
+    <anvil-component type="Label" name="at" prop:role='["fine-print"]'></anvil-component>
+  </div>
+  <anvil-component type="Label" name="note" prop:role='["rp-note"]'></anvil-component>
+</div>

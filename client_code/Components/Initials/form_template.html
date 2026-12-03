@@ -1,0 +1,15 @@
+---
+custom_component: true
+properties:
+  - name: name
+    type: string
+    default_value: ""
+    description: A person's name; the circle shows their initials
+    default_binding_prop: true
+toolbox_item:
+  title: Initials
+  group: Clearstone
+help_text: |
+  A round avatar with someone's initials. An example of a custom component: a property with a setter that redraws.
+---
+<span class="ui-avatar"><anvil-component type="Label" name="letters" prop:role='["initials"]'></anvil-component></span>

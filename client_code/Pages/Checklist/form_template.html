@@ -1,0 +1,60 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ck-page">
+      <nav class="cs-crumb" aria-label="Breadcrumb">
+        <a href="#plan" anvil:name="crumb_plan">Plan</a><a href="#clients" anvil:name="crumb_clients">Clients</a><span aria-hidden="true">/</span>
+        <a href="#plan" anvil:name="crumb_b"><anvil-component type="Label" name="crumb_text"></anvil-component></a>
+      </nav>
+      <div class="ck-layout">
+        <div class="ck-mainhead">
+          <anvil-component type="Label" name="code" prop:role='["cs-code", "ck-code"]'></anvil-component>
+          <anvil-component type="Label" name="title" prop:role='["cs-title"]'></anvil-component>
+          <anvil-component type="Label" name="summary" prop:role='["cs-sub"]'></anvil-component>
+          <anvil-component type="Label" name="frameworks" prop:role='["fine-print", "ck-fw"]'></anvil-component>
+        </div>
+        <aside class="ck-side cs-panel" aria-label="Sign-off">
+          <div class="cs-panel-body">
+            <div anvil:name="signed_box" class="ck-signed">
+              <anvil-component type="Label" name="stamp" prop:text="Signed off" prop:role='["cs-stamp"]'></anvil-component>
+              <anvil-component type="Label" name="signed_line" prop:role='["ck-signed-line"]'></anvil-component>
+              <anvil-component type="Label" name="sign_note" prop:role='["fine-print", "cs-wrap"]'></anvil-component>
+              <anvil-component type="Button" name="reopen_button" prop:text="Reopen sign-off" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+            </div>
+            <div anvil:name="unsigned_box">
+              <h2 class="cs-h3">Sign-off</h2>
+              <p class="fine ck-explain">An approver signs off the checklist as a whole. It doesn't tick any item; reports count it as
+                fully done.</p>
+              <anvil-component type="Button" name="sign_button" prop:text="Sign off this checklist" prop:role='["btn", "btn-primary", "btn-block", "ic-stamp"]'></anvil-component>
+              <anvil-component type="Label" name="no_right" prop:text="You need the approve right to sign off. An owner or admin can grant it under Team and access." prop:role='["fine-print"]'></anvil-component>
+            </div>
+            <div anvil:name="na_box" class="ck-na">
+              <anvil-component type="Label" name="na_line" prop:role='["msg-note"]'></anvil-component>
+              <anvil-component type="Button" name="applicable_button" prop:text="Mark applicable again" prop:role='["btn", "btn-sm"]'></anvil-component>
+            </div>
+            <div class="ck-meters">
+              <div><span class="fine">Items ticked</span><anvil-component type="Clearstone.Components.Meter" name="tick_meter" prop:label="Items ticked"></anvil-component><anvil-component type="Label" name="tick_text" prop:role='["cs-num", "ck-mtext"]'></anvil-component></div>
+              <div><span class="fine">In reports</span><anvil-component type="Clearstone.Components.Meter" name="report_meter" prop:tone="good" prop:label="Counted in reports"></anvil-component><anvil-component type="Label" name="report_text" prop:role='["cs-num", "ck-mtext"]'></anvil-component></div>
+            </div>
+            <anvil-component type="Button" name="na_list_button" prop:text="This checklist doesn't apply" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+          </div>
+        </aside>
+        <div class="ck-items">
+          <div class="cs-filters" role="group" aria-label="Show items">
+            <anvil-component type="RepeatingPanel" name="filter_panel" prop:item_template="Clearstone.Items.FilterChip" prop:role='["contents"]'></anvil-component>
+            <span class="ui-spacer"></span>
+            <anvil-component type="Button" name="expand_button" prop:text="Open all" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+            <anvil-component type="Button" name="add_button" prop:text="Add an item" prop:role='["btn", "btn-sm", "ic-plus"]'></anvil-component>
+          </div>
+          <div class="cs-panel">
+            <anvil-component type="RepeatingPanel" name="items_panel" prop:item_template="Clearstone.Items.ItemRow" prop:role='["cs-rows"]'></anvil-component>
+            <div class="cs-empty" anvil:name="empty"><h3>Nothing to show</h3><p>No items match this filter.</p></div>
+          </div>
+          <div class="ck-qs" anvil:name="qs_box">
+            <h2 class="cs-h2">Buyer questions this checklist helps answer</h2>
+            <anvil-component type="RepeatingPanel" name="qs_panel" prop:item_template="Clearstone.Items.QuestionLink" prop:role='["ck-qlist"]'></anvil-component>
+          </div>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>
