@@ -108,9 +108,9 @@ def _csv(org, rows):
     w.writerow(["code", "theme", "who_asks", "question", "status", "coverage_pct", "our_answer", "answered_by",
                 "answered_at_utc", "supporting_checklists"])
     for r in rows:
-        w.writerow([r["code"], r["theme"], r["who"], r["question"], STATUS_LABEL[r["status"]], r["pct"], r["answer"],
-                    r["by"], r["at"] or "", "; ".join("%s %s (%d%%)" % (s["code"], s["title"], s["pct"])
-                                                      for s in r["support"])])
+        w.writerow([W.safe_cell(x) for x in (
+            r["code"], r["theme"], r["who"], r["question"], STATUS_LABEL[r["status"]], r["pct"], r["answer"], r["by"],
+            r["at"] or "", "; ".join("%s %s (%d%%)" % (s["code"], s["title"], s["pct"]) for s in r["support"]))])
     return buf.getvalue()
 
 

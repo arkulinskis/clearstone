@@ -236,6 +236,23 @@ assert v["intact"] and v["checked"] == au["total"], v
 row = T.audit.get(seq=3, org=T.orgs.get(name="Acme Health AI"))
 row["detail"] = "tampered"
 assert call("verify_audit")["intact"] is False, "the hash chain catches an edited entry"
+# with the App Secret audit_key, new entries are HMAC-signed; a forger without the key can't recompute them
+anvil.secrets.SECRETS["audit_key"] = "test-audit-key-0123456789"
+row["detail"] = row["detail"]
+ws_k = ok(call("create_org", "Keyed Co", "", "cloud", ["Canada"]))["ws"]
+ok(call("save_answer", "Q-01", "=HYPERLINK(\"http://evil\")"))
+vk = ok(call("verify_audit"))
+assert vk["intact"] and vk["keyed"] and vk["signed"] == vk["checked"] and vk["head"], vk
+korg = T.orgs.get(name="Keyed Co")
+krow = T.audit.get(seq=1, org=korg)
+import hashlib as _h
+krow["detail"] = "forged"
+raw = "|".join(["", "1", krow["when"].strftime("%Y-%m-%dT%H:%M:%SZ"), krow["user_name"], krow["action"], krow["target"], "forged"])
+krow["hash"] = _h.sha256(raw.encode()).hexdigest()
+assert call("verify_audit")["intact"] is False, "re-hashing without the key is caught"
+assert "'=HYPERLINK" in anvil.server.call("export_answer_pack", "csv").get_bytes().decode(), "CSV formulas are neutralised"
+del anvil.secrets.SECRETS["audit_key"]
+ok(call("switch_org", ws["id"]))
 # viewers read only
 dora = person("dora@example.com", "Dora")
 as_user(ana)

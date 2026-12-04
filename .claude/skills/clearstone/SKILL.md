@@ -132,7 +132,8 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   the global plan. Custom items are item_state rows with `custom` = {title, detail, done_when, kind} and code
   `<LIST>.C<n>`.
 - **Permissions:** `Workspace.ctx(need)` with need "edit" | "manage" | "approve"; every change calls `Workspace.log`
-  (append-only, SHA-256 chain in orgs.audit_head/audit_seq; `verify_audit` recomputes it).
+  (append-only chain in orgs.audit_head/audit_seq; HMAC-SHA256 'k1:' hashes when the App Secret `audit_key` is set,
+  plain SHA-256 otherwise; `verify_audit` recomputes it). CSV exports pass cells through `Workspace.safe_cell`.
 - **Reports rule:** `Plan.summarize` -> report_done = applicable if signed_off else done. Don't change it without the user.
 - **CSS files:** cs.css (shared), cs-plan.css (home/plan/checklist/items, prefixes hm- pl- ck- it-), cs-landing.css
   (ln- st-), cs-pages.css (cl- qu- rp- tm- lg-).

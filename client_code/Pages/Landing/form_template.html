@@ -19,7 +19,7 @@
             </div>
             <div class="lp-proof">
               <span><i class="ic ic-check"></i>Free during early access</span>
-              <span><i class="ic ic-check"></i>Built from official sources</span>
+              <span><i class="ic ic-check"></i>Built from laws, regulators and published frameworks</span>
               <span><i class="ic ic-check"></i>Never stores patient data</span>
             </div>
           </div>
@@ -86,7 +86,7 @@
             <h2>What's inside</h2>
             <div class="ln-head-p"><anvil-component type="Label" name="cl_count" prop:text="36" prop:role='["ln-n"]'></anvil-component> checklists,
               <anvil-component type="Label" name="it_count" prop:text="406" prop:role='["ln-n"]'></anvil-component> items and
-              <anvil-component type="Label" name="src_count" prop:text="66" prop:role='["ln-n"]'></anvil-component> official
+              <anvil-component type="Label" name="src_count" prop:text="66" prop:role='["ln-n"]'></anvil-component>
               sources, in six milestones you work through in order, plus a pack you copy for every client.</div>
           </div>
           <ol class="ln-ledger">
@@ -171,11 +171,13 @@
       <section class="lp-section ln-trust">
         <div class="ui-wrap ln-split">
           <div>
-            <h2>Who can do what, and a record nobody can quietly edit</h2>
+            <h2>Who can do what, and a record that shows any edit</h2>
             <p>Four roles: owners, admins, contributors and viewers. The right to approve is granted separately, so you choose
               who can verify items and sign off. Taking it away never rewrites past sign-offs.</p>
-            <p>Every change goes into an append-only audit log. Each entry carries a SHA-256 hash of the one before it, so
-              one click shows whether any entry was changed or removed. Export it as CSV for your auditor.</p>
+            <p>Every change goes into an append-only audit log. Each entry is fingerprinted together with the one before it,
+              so one click shows whether any entry was changed or removed. With an audit key set, the fingerprints are
+              signed (HMAC-SHA256) and even someone with database access can't rewrite history without it showing.
+              Export it as CSV for your auditor.</p>
           </div>
           <div class="ln-log" role="img" aria-label="Example audit log: three entries, each hash linked to the previous one">
             <div class="ln-log-row"><span class="ln-seq">#212</span><span class="ln-act">Ticked BCK-01.4 Restore test done</span><span class="ln-hash">prev 9f2c41e0 &#8594; a71d03b8</span></div>
@@ -192,9 +194,9 @@
           <div class="lp-faq">
             <details><summary>Is it free?</summary><p>Yes, Clearstone is free during early access. If that changes, you'll hear
               about it well before, and your plan and audit log stay yours.</p></details>
-            <details><summary>Is this legal advice?</summary><p>No. It is a structured plan built from official sources:
-              regulators' guidance, the laws themselves and the published frameworks. Every item links to the sources it is
-              based on, and the full list is in the app. For your own situation, talk to a lawyer or an auditor.</p></details>
+            <details><summary>Is this legal advice?</summary><p>No. It is a structured plan built from the laws themselves, regulators'
+              guidance and published frameworks, plus some expert commentary. Every item names the framework sections it is
+              based on, and the full source list is in the app. For your own situation, talk to a lawyer or an auditor.</p></details>
             <details><summary>Does it store patient data?</summary><p>No. Clearstone stores your checklist state, notes and links to
               evidence that stays in your own systems. Never upload or paste personal health information into it.</p></details>
             <details><summary>Does it make us SOC 2 or HIPAA compliant?</summary><p>It gets you ready. A SOC 2 report comes from an

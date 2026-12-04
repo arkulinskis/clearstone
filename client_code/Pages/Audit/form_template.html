@@ -16,7 +16,8 @@
 
       <details class="lg-how">
         <summary>How the chain proves nothing was changed</summary>
-        <p>Each entry stores a SHA-256 fingerprint of its own contents (number, time, person, action, target, detail) together with the fingerprint of the entry before it. Changing or deleting any old entry breaks every fingerprint after it. Verify the chain recomputes all of them from the first entry and tells you whether they still match.</p>
+        <p>Each entry stores a fingerprint of its own contents (number, time, person, action, target, detail) together with the fingerprint of the entry before it. Changing or deleting any old entry breaks every fingerprint after it. Verify the chain recomputes all of them from the first entry and tells you whether they still match.</p>
+        <p>When the app's owner sets an audit key, fingerprints are signed with it (HMAC-SHA256), so even someone with direct database access can't rewrite entries and recompute the chain. Without the key they are plain SHA-256: edits made without recomputing every later fingerprint still show. For extra assurance, note the head fingerprint shown after a check (for example in your monthly report): any later rewrite changes it.</p>
       </details>
 
       <div class="lg-tools">

@@ -56,6 +56,9 @@ settings; every change is logged with a SHA-256 chain (prev hash + seq + time + 
 3. Accept the **Schema Mismatch** alert with **"The schema of the source code is correct"**.
 4. **App Secrets**: create `admin_emails` = your email (never written in the code). Run it, sign in with **Continue with
    Google** using that email (it becomes the admin), then **Publish**.
+4b. Recommended: App Secret `audit_key` = a long random text (keep a copy offline). New audit entries are then
+   HMAC-signed, so a database edit can't be hidden by recomputing the chain. Don't change or delete it later:
+   entries signed with it can only be verified with it.
 5. Admin status report (users, rows, errors): `/_/api/admin/status` while signed in as an admin.
 6. Lifetime access ($34, optional): everything stays free until you add the App Secret `stripe_secret_key`.
    Gate a paid feature with `lifetime.gate("Name")` (client) and `Lifetime.unlocked(user)` (server); review buyers

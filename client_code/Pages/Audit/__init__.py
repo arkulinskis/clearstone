@@ -55,8 +55,10 @@ class Audit(AuditTemplate):
         if not r:
             return
         if r.get("intact"):
-            self.verify_result.text = "The chain is intact: all %s check out, so nothing was changed or removed." % (
-                state.plural(r.get("checked") or 0, "entry", "entries"))
+            self.verify_result.text = "The chain is intact: all %s check out, so nothing was changed or removed. %s Head fingerprint: %s" % (
+                state.plural(r.get("checked") or 0, "entry", "entries"),
+                "Entries are signed with the audit key." if r.get("keyed") else
+                "No audit key is set, so entries use plain SHA-256.", r.get("head") or "none")
             self.verify_result.role = ["msg-note"]
         else:
             self.verify_result.text = "The chain is broken after checking %s. %s" % (

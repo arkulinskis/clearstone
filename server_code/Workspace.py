@@ -12,6 +12,7 @@ Audit log: one row per change, append-only, with a per-workspace SHA-256 chain (
 so verify_audit() can show nobody edited or deleted history.
 """
 import hashlib
+import hmac
 import secrets as pysecrets
 
 import anvil.server
@@ -88,10 +89,30 @@ def get_ws():
 
 
 # ------------------------------------------------------------------ audit
-def _digest(prev, seq, when, who, action, target, detail):
+def audit_key():
+    """The App Secret `audit_key` (any long random text). With it, every entry's fingerprint is an HMAC-SHA256 that
+    only the app can compute, so someone who can edit the database can't rewrite entries and recompute the chain.
+    Without it the chain is plain SHA-256: it still catches edits made without recomputing every later hash."""
+    try:
+        import anvil.secrets
+        k = anvil.secrets.get_secret("audit_key")
+    except Exception:
+        k = None
+    return (k or "").encode("utf-8") or None
+
+
+def _digest(prev, seq, when, who, action, target, detail, key=None):
     raw = "|".join([prev or "", str(int(seq)), when.strftime("%Y-%m-%dT%H:%M:%SZ"), who or "", action or "",
-                    target or "", detail or ""])
-    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+                    target or "", detail or ""]).encode("utf-8")
+    if key:
+        return "k1:" + hmac.new(key, raw, hashlib.sha256).hexdigest()
+    return hashlib.sha256(raw).hexdigest()
+
+
+def safe_cell(v):
+    """CSV cell that a spreadsheet won't run as a formula."""
+    v = "" if v is None else str(v)
+    return "'" + v if v[:1] in ("=", "+", "-", "@", "\t", "\r") else v
 
 
 @tables.in_transaction
@@ -100,7 +121,7 @@ def log(org, user, action, target="", detail="", is_demo=False):
     when = C.now().replace(microsecond=0)
     who = C.name_of(user) if user is not None else "Clearstone"
     prev = org["audit_head"] or ""
-    h = _digest(prev, seq, when, who, action, target, detail[:500])
+    h = _digest(prev, seq, when, who, action, target, detail[:500], audit_key())
     app_tables.audit.add_row(org=org, seq=seq, when=when, user=user, user_name=who, action=action, target=target,
                              detail=detail[:500], prev_hash=prev, hash=h, is_demo=is_demo)
     org.update(audit_seq=seq, audit_head=h)
@@ -131,17 +152,23 @@ def get_audit(limit=200, query=""):
 def verify_audit():
     """Recompute the hash chain. ok=True when every row links to the one before and nothing is missing."""
     me, org, m, p = ctx()
-    prev, n = "", 0
+    prev, n, key, keyed = "", 0, audit_key(), 0
     for r in app_tables.audit.search(tables.order_by("seq"), org=org):
         n += 1
         if int(r["seq"]) != n or (r["prev_hash"] or "") != prev:
-            return C.ok(intact=False, checked=n, problem="Entry %d is missing or out of order." % n)
-        when = r["when"]
-        h = _digest(prev, r["seq"], when, r["user_name"], r["action"], r["target"], r["detail"])
+            return C.ok(intact=False, checked=n, problem="Entry %d is missing or out of order." % n, keyed=bool(key))
+        signed = (r["hash"] or "").startswith("k1:")
+        if signed and not key:
+            return C.ok(intact=False, checked=n, keyed=False,
+                        problem="Entry %d was signed with the audit key, which is no longer set." % n)
+        h = _digest(prev, r["seq"], r["when"], r["user_name"], r["action"], r["target"], r["detail"],
+                    key if signed else None)
         if h != r["hash"]:
-            return C.ok(intact=False, checked=n, problem="Entry %d was changed after it was written." % n)
+            return C.ok(intact=False, checked=n, problem="Entry %d was changed after it was written." % n, keyed=bool(key))
+        keyed += 1 if signed else 0
         prev = h
-    return C.ok(intact=prev == (org["audit_head"] or ""), checked=n, problem="")
+    return C.ok(intact=prev == (org["audit_head"] or ""), checked=n, problem="", keyed=bool(key), signed=keyed,
+                head=(prev or "")[-16:])
 
 
 @anvil.server.callable(require_user=True)
@@ -152,7 +179,8 @@ def export_audit_csv():
     w = csv.writer(buf)
     w.writerow(["seq", "when_utc", "who", "action", "target", "detail", "hash"])
     for r in app_tables.audit.search(tables.order_by("seq"), org=org):
-        w.writerow([int(r["seq"]), C.iso(r["when"]), r["user_name"], r["action"], r["target"], r["detail"], r["hash"]])
+        w.writerow([int(r["seq"]), C.iso(r["when"]), safe_cell(r["user_name"]), safe_cell(r["action"]),
+                    safe_cell(r["target"]), safe_cell(r["detail"]), r["hash"]])
     log(org, me, "Exported the audit log")
     import anvil
     return anvil.BlobMedia("text/csv", buf.getvalue().encode("utf-8"), name="clearstone-audit-log.csv")
