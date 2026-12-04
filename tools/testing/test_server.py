@@ -218,6 +218,12 @@ assert qs["counts"]["total"] == len(LB.QUESTIONS) and qs["questions"][0]["code"]
 ok(call("save_answer", "Q-01", "AES-256 at rest, TLS 1.2+ in transit."))
 assert call("get_questions")["questions"][0]["answer"].startswith("AES")
 bad(call("save_answer", "Q-999", "x"))
+pack = call_media = anvil.server.call("export_answer_pack", "html")
+html = pack.get_bytes().decode("utf-8")
+assert "Acme Health AI" in html and "AES-256 at rest" in html and "Is our data secure" in html and "Not answered yet" in html
+assert "<script" not in html.lower()
+csvm = anvil.server.call("export_answer_pack", "csv")
+assert csvm.get_bytes().decode("utf-8").splitlines()[0].startswith("code,theme,who_asks,question")
 # home + report + audit chain
 h = call("get_home")
 assert h["ws"]["name"] == "Acme Health AI" and len(h["milestones"]) == 6 and h["big"][0]["code"] == "Q-01"

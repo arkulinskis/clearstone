@@ -1,6 +1,9 @@
 from anvil import *
 
 from ._anvil_designer import QuestionsTemplate
+import anvil.media
+import anvil.server
+
 from ... import state
 
 STATUSES = [("Any status", ""), ("Covered", "covered"), ("Partly covered", "partly"), ("Not yet", "open"),
@@ -81,3 +84,14 @@ class Questions(QuestionsTemplate):
         self.status_box.selected_value = ""
         self.search_box.text = ""
         self._draw()
+
+    @handle("pack_button", "click")
+    def pack_button_click(self, **event_args):
+        """A printable page with every question, the team's answers and the evidence behind them."""
+        anvil.media.download(anvil.server.call("export_answer_pack", "html"))
+        state.toast("Answer pack downloaded. Open it and print to PDF to send it.", "ok")
+
+    @handle("csv_button", "click")
+    def csv_button_click(self, **event_args):
+        """The same answers as a spreadsheet, to paste into a buyer's questionnaire."""
+        anvil.media.download(anvil.server.call("export_answer_pack", "csv"))

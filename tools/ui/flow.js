@@ -149,6 +149,10 @@
       ok(true, 'questions: save your answer');
     }
 
+    await click('.qu-pack button', 'Download answer pack');
+    await until(() => /Answer pack downloaded/.test(document.body.textContent), 'answer pack downloaded', 30000);
+    ok(true, 'questions: download the answer pack');
+
     // ---- report
     await page('#report', () => $('.rp-page') && /counts as/i.test($('.rp-page').textContent), 'report');
     ok(/Northwind|Flow Health AI/.test($('.rp-page').textContent), 'report: workspace name');
