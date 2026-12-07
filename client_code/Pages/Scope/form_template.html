@@ -1,0 +1,42 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap sc-page">
+      <div class="cs-head">
+        <div class="grow">
+          <anvil-component type="Label" name="title" prop:text="Compliance profile" prop:role='["cs-title"]'></anvil-component>
+          <anvil-component type="Label" name="sub" prop:role='["cs-sub"]'></anvil-component>
+        </div>
+        <a class="ui-btn" href="#frameworks"><i class="ic ic-shield"></i>Frameworks</a>
+      </div>
+
+      <div class="sc-grid">
+        <section class="cs-panel sc-intake" aria-labelledby="sc-intake-h">
+          <div class="cs-panel-head"><h2 class="cs-h3" id="sc-intake-h">About your business</h2><span class="fine">8 questions</span></div>
+          <div class="cs-panel-body">
+            <anvil-component type="RepeatingPanel" name="q_panel" prop:item_template="Clearstone.Items.IntakeQuestion" prop:role='["sc-qs"]'></anvil-component>
+          </div>
+        </section>
+
+        <section class="sc-result" aria-labelledby="sc-result-h">
+          <div class="sc-sticky">
+            <h2 class="cs-h2" id="sc-result-h">What applies to you</h2>
+            <anvil-component type="Label" name="result_sub" prop:role='["cs-sub", "sc-result-sub"]'></anvil-component>
+            <anvil-component type="RepeatingPanel" name="flag_panel" prop:item_template="Clearstone.Items.FlagNote" prop:role='["sc-flags"]'></anvil-component>
+            <anvil-component type="RepeatingPanel" name="sug_panel" prop:item_template="Clearstone.Items.SuggestRow" prop:role='["sc-sugs"]'></anvil-component>
+            <div class="cs-panel sc-apply">
+              <div class="cs-panel-body">
+                <anvil-component type="Label" name="plan_line" prop:role='["sc-plan-line"]'></anvil-component>
+                <anvil-component type="Label" name="plan_out" prop:role='["fine-print"]'></anvil-component>
+                <anvil-component type="Label" name="error" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
+                <div class="ui-row sc-apply-row">
+                  <anvil-component type="Button" name="apply_button" prop:text="Apply to my plan" prop:role='["btn", "btn-primary", "ic-check"]'></anvil-component>
+                  <anvil-component type="Label" name="no_manage" prop:role='["fine-print"]' prop:text="Only owners and admins can change the profile."></anvil-component>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

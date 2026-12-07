@@ -22,15 +22,19 @@ PAGES = {
     "clients": ("user", "Clients"),
     "client": ("user", "Client"),
     "questions": ("user", "Buyer questions"),
+    "scope": ("user", "Compliance profile"),
+    "frameworks": ("user", "Frameworks"),
+    "framework": ("user", "Framework"),
     "report": ("user", "Readiness report"),
     "team": ("user", "Team and access"),
     "audit": ("user", "Audit log"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
-NAV = [("home", "Overview", "home"), ("plan", "Plan", "list"), ("clients", "Clients", "building"),
+NAV = [("home", "Overview", "home"), ("frameworks", "Frameworks", "shield"), ("plan", "Plan", "list"),
        ("questions", "Questions", "chat")]
-WS_PAGES = {"home", "plan", "list", "clients", "client", "questions", "report", "team", "audit"}  # need a workspace
+WS_PAGES = {"home", "plan", "list", "clients", "client", "questions", "report", "team", "audit", "scope", "frameworks",
+            "framework"}  # need a workspace
 APP_NAME = "Clearstone"
 _r: dict = {"after": "", "listening": False}
 
@@ -67,6 +71,15 @@ def _form(name):
     if name == "questions":
         from .Pages.Questions import Questions
         return Questions
+    if name == "scope":
+        from .Pages.Scope import Scope
+        return Scope
+    if name == "frameworks":
+        from .Pages.Frameworks import Frameworks
+        return Frameworks
+    if name == "framework":
+        from .Pages.Framework import Framework
+        return Framework
     if name == "report":
         from .Pages.Report import Report
         return Report

@@ -145,7 +145,8 @@ def main():
         guest = [("landing", "#landing"), ("auth", "#auth/signup")]
         member = [("home", "#home"), ("plan", "#plan"), ("checklist", "#list/BCK-01"), ("clientlist", "#list/DR-01"),
                   ("clients", "#clients"), ("questions", "#questions"), ("report", "#report"), ("team", "#team"),
-                  ("audit", "#audit"), ("start", "#start"), ("profile", "#profile")]
+                  ("audit", "#audit"), ("start", "#start"), ("profile", "#profile"), ("scope", "#scope"),
+                  ("frameworks", "#frameworks"), ("framework", "#framework/soc2")]
         for window, tag in (("1280,1000", ""), ("390,844", "_phone")):
             for theme in ("light", "dark"):
                 js = "UI.setTheme(%s)" % json.dumps(theme)

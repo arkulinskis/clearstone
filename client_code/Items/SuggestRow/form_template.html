@@ -1,0 +1,14 @@
+<div class="sc-sug-wrap">
+  <anvil-component type="Label" name="tier_head" prop:role='["sc-tier"]'></anvil-component>
+  <div class="sc-sug" anvil:name="row">
+    <anvil-component type="CheckBox" name="box" prop:role='["sc-sug-box"]'></anvil-component>
+    <div class="sc-sug-main">
+      <div class="sc-sug-top">
+        <anvil-component type="Label" name="name" prop:role='["sc-sug-name"]' bind:text="self.item['name']"></anvil-component>
+        <anvil-component type="Label" name="kind" prop:role='["cs-chip", "cs-kind"]' bind:text="self.item['kind']"></anvil-component>
+      </div>
+      <anvil-component type="Label" name="reasons" prop:role='["sc-sug-why"]'></anvil-component>
+      <a class="cs-link sc-sug-link" anvil:name="link" href="#frameworks"><anvil-component type="Label" name="link_text"></anvil-component></a>
+    </div>
+  </div>
+</div>

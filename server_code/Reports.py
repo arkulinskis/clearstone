@@ -5,6 +5,7 @@ from anvil.tables import app_tables
 
 from . import common as C
 from . import Clients
+from . import Frameworks as F
 from . import Library as LB
 from . import Plan
 from . import Questions
@@ -50,8 +51,10 @@ def get_home():
             st, pct, lst = Questions.coverage(by_code, q)
             big.append({"code": code, "question": q["question"], "status": st, "pct": pct,
                         "lists": [{"code": s["code"], "title": s["title"], "pct": s["pct"]} for s in lst]})
+    prof = F.profile_of(org)
     return {"ws": ws, "overall": g, "milestones": ms, "next": nxt, "clients": clients, "recent": recent,
-            "questions": Questions.counts(org, by_code), "big": big, "mine": Plan.my_work()}
+            "questions": Questions.counts(org, by_code), "big": big, "mine": Plan.my_work(),
+            "frameworks": F.summary_for(org, me), "answered": bool(prof.get("answered")), "flags": F.flags(prof)}
 
 
 @anvil.server.callable(require_user=True)
@@ -68,12 +71,7 @@ def get_report():
         mine = [s for s in sums if s["milestone"] == mi["key"]]
         ms.append({"key": mi["key"], "title": mi["title"], "answers": mi["answers"], "roll": Plan.roll(mine),
                    "lists": mine})
-    fw = []
-    for f in LB.FILTERS:
-        mine = [s for s in sums if f in s["tags"]]
-        r = Plan.roll(mine)
-        if r["lists"]:
-            fw.append({"name": f, "roll": r})
+    fw = F.summary_for(org, me)
     g = Plan.roll(sums)
     clients = [Clients.client_dict(cl, scopes, g) for cl in
                app_tables.clients.search(tables.order_by("name"), org=org, archived=False)]

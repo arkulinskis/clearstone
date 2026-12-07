@@ -19,6 +19,21 @@
         <div class="cs-stat"><anvil-component type="Label" name="s_ver" prop:role='["cs-big"]'></anvil-component><span>items verified by a second person</span></div>
       </div>
 
+      <div class="sc-cta cs-gap" anvil:name="cta">
+        <div>
+          <h2 class="cs-h3">Which frameworks apply to you?</h2>
+          <p>Answer eight questions about your customers, product, data and AI. Clearstone suggests the laws, standards and buyer frameworks that apply, and scopes the plan to them.</p>
+        </div>
+        <a class="ui-btn primary" href="#scope">Set up the compliance profile</a>
+      </div>
+      <anvil-component type="RepeatingPanel" name="flag_panel" prop:item_template="Clearstone.Items.FlagNote" prop:role='["sc-flags", "cs-gap"]'></anvil-component>
+
+      <section class="cs-panel cs-gap" aria-labelledby="hm-fw-h">
+        <div class="cs-panel-head"><h2 class="cs-h3" id="hm-fw-h">Frameworks in scope</h2><a class="cs-link" href="#frameworks">All frameworks</a></div>
+        <anvil-component type="RepeatingPanel" name="fw_panel" prop:item_template="Clearstone.Items.FrameworkCard" prop:role='["cs-rows", "hm-fws"]'></anvil-component>
+        <div class="cs-empty" anvil:name="fw_empty"><h3>No frameworks chosen</h3><p>The compliance profile suggests them.</p></div>
+      </section>
+
       <section class="hm-big cs-gap" aria-labelledby="hm-big-h">
         <h2 class="cs-h2" id="hm-big-h">The two questions every buyer asks</h2>
         <anvil-component type="RepeatingPanel" name="big_panel" prop:item_template="Clearstone.Items.BigQuestion" prop:role='["hm-bigs"]'></anvil-component>

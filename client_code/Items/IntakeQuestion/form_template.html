@@ -1,0 +1,5 @@
+<fieldset class="sc-q">
+  <legend><anvil-component type="Label" name="title" prop:role='["sc-q-title"]' bind:text="self.item['title']"></anvil-component></legend>
+  <anvil-component type="Label" name="hint" prop:role='["fine-print"]' bind:text="self.item['hint']"></anvil-component>
+  <anvil-component type="RepeatingPanel" name="opts" prop:item_template="Clearstone.Items.IntakeOption" prop:role='["sc-opts"]'></anvil-component>
+</fieldset>

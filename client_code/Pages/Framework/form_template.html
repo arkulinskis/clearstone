@@ -1,0 +1,35 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap fw-page">
+      <nav class="cs-crumb" aria-label="Breadcrumb"><a href="#frameworks">Frameworks</a><span aria-hidden="true">/</span><anvil-component type="Label" name="crumb"></anvil-component></nav>
+      <div class="cs-head">
+        <div class="grow">
+          <anvil-component type="Label" name="title" prop:role='["cs-title"]'></anvil-component>
+          <anvil-component type="Label" name="sub" prop:role='["cs-sub"]'></anvil-component>
+        </div>
+        <div class="ui-row">
+          <anvil-component type="Label" name="chip" prop:role='["cs-chip"]'></anvil-component>
+          <anvil-component type="Button" name="toggle_button" prop:role='["btn"]'></anvil-component>
+        </div>
+      </div>
+      <div class="fw-why" anvil:name="why_box">
+        <h2 class="cs-h3">Why it applies to you</h2>
+        <anvil-component type="Label" name="why" prop:role='["fw-why-text"]'></anvil-component>
+      </div>
+      <div class="fw-facts">
+        <div><h2 class="cs-h3">What it is</h2><anvil-component type="Label" name="what" prop:role='["fw-fact"]'></anvil-component></div>
+        <div><h2 class="cs-h3">Who asks for it</h2><anvil-component type="Label" name="asks" prop:role='["fw-fact"]'></anvil-component></div>
+        <div><h2 class="cs-h3">What a buyer gets as proof</h2><anvil-component type="Label" name="proof" prop:role='["fw-fact"]'></anvil-component></div>
+        <div><h2 class="cs-h3">Typical effort</h2><anvil-component type="Label" name="time" prop:role='["fw-fact"]'></anvil-component><anvil-component type="Label" name="body" prop:role='["fine-print"]'></anvil-component></div>
+      </div>
+      <div class="cs-stats fw-stats">
+        <div class="cs-stat"><anvil-component type="Label" name="s_met" prop:role='["cs-big"]'></anvil-component><span>requirements met</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_pct" prop:role='["cs-big"]'></anvil-component><span>of applicable requirements</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_ev" prop:role='["cs-big"]'></anvil-component><span>plan evidence behind them</span></div>
+      </div>
+      <p class="pl-rule fw-rule">Open a requirement to see the checklists that produce its evidence. Someone with the approve right marks it met when the evidence is there. Like a checklist sign-off, the tick is independent: it doesn't tick checklist items, and ticking items doesn't mark it met.</p>
+      <anvil-component type="RepeatingPanel" name="req_panel" prop:item_template="Clearstone.Items.ReqRow" prop:role='["qu-list"]'></anvil-component>
+      <anvil-component type="Label" name="missing" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
+    </div>
+  </anvil-block>
+</anvil-form>

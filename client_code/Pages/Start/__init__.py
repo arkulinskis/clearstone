@@ -40,10 +40,20 @@ class Start(StartTemplate):
             self.sub.text = ("Set up your first workspace, or join your team's with an invite code. "
                              "A workspace holds one product's plan, team and clients.")
 
-    def _done(self, r, message):
+    def _done(self, r, message, page="home"):
         state.set_ws(r["ws"])
         state.toast(message, "ok")
-        router.go("home")
+        router.go(page)
+
+    @handle("example_button", "click")
+    def example_button_click(self, **event_args):
+        self.example_button.enabled = False
+        try:
+            r = state.call("create_example")
+        finally:
+            self.example_button.enabled = True
+        if r:
+            self._done(r, "Opened the Medical Advisor example")
 
     def _switch(self, org_id, **event_args):
         r = state.call("switch_org", org_id)
@@ -85,8 +95,10 @@ class Start(StartTemplate):
                            self.stack_box.selected_value or "other", regions, bool(self.sample_box.checked))
         finally:
             self.create_button.enabled = True
-        if r:
-            self._done(r, "Workspace created")
+        if r and self.sample_box.checked:
+            self._done(r, "Workspace created with sample progress")
+        elif r:
+            self._done(r, "Workspace created. Next: a few questions about your business.", "scope")
 
     # ------------------------------------------------------------ join
     def _clean_code(self):

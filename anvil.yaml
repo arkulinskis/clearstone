@@ -711,9 +711,67 @@ db_schema:
         width: 200
       name: is_demo
       type: bool
+    - admin_ui:
+        order: 10
+        width: 200
+      name: profile
+      type: simpleObject
+    - admin_ui:
+        order: 11
+        width: 200
+      name: frameworks
+      type: simpleObject
     indexes: []
     server: full
     title: Workspaces
+  req_state:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: org
+      target: orgs
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: code
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: status
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: by
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 4
+        width: 200
+      name: by_name
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: at
+      type: datetime
+    - admin_ui:
+        order: 6
+        width: 200
+      name: note
+      type: string
+    - admin_ui:
+        order: 7
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Framework requirements
   subscriptions:
     client: none
     columns:
@@ -884,9 +942,10 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: "A checklist plan from MVP to production: SOC 2, HIPAA, Quebec Law 25, disaster recovery, QA and QC, AI safety, with sign-offs and an audit log."
-  logo_img: "asset:icon-512.png"
-  title: "Clearstone: compliance and QA checklists for apps"
+  description: 'A checklist plan from MVP to production: SOC 2, HIPAA, Quebec Law 25, disaster recovery, QA and QC, AI safety,
+    with sign-offs and an audit log.'
+  logo_img: asset:icon-512.png
+  title: 'Clearstone: compliance and QA checklists for apps'
 name: Clearstone
 native_deps:
   head_html: |
@@ -943,7 +1002,7 @@ native_deps:
     <link rel="stylesheet" href="_/theme/cs.css?v=8cd357f5cb">
     <link rel="stylesheet" href="_/theme/cs-plan.css?v=5ba6dce240">
     <link rel="stylesheet" href="_/theme/cs-landing.css?v=3a35fadc01">
-    <link rel="stylesheet" href="_/theme/cs-pages.css?v=38ed546b63">
+    <link rel="stylesheet" href="_/theme/cs-pages.css?v=642a9d129f">
     <script src="_/theme/app-kit.js?v=78201cab5f"></script>
 package_name: Clearstone
 runtime_options:

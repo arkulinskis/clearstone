@@ -1,0 +1,34 @@
+<div class="qu-wrap">
+<div class="qu-row fw-req" anvil:name="row">
+  <div class="qu-top" anvil:name="top" anvil:on-dom:click="self.top_click">
+    <div class="qu-top-main">
+      <div class="qu-top-meta">
+        <anvil-component type="Label" name="code" prop:role='["cs-code"]' bind:text="self.item['code']"></anvil-component>
+        <anvil-component type="Label" name="who" prop:role='["qu-theme"]'></anvil-component>
+      </div>
+      <anvil-component type="Label" name="title" prop:role='["qu-q"]' bind:text="self.item['title']"></anvil-component>
+      <anvil-component type="Label" name="ask" prop:role='["qu-who"]' bind:text="self.item['ask']"></anvil-component>
+    </div>
+    <div class="qu-top-side">
+      <anvil-component type="Label" name="chip" prop:role='["cs-chip", "cs-open"]'></anvil-component>
+      <button type="button" class="qu-toggle" anvil:name="toggle" aria-expanded="false"><i class="ic ic-chevron"></i></button>
+    </div>
+  </div>
+  <div class="fw-req-ev">
+    <anvil-component type="Clearstone.Components.Meter" name="meter" prop:label="Plan evidence"></anvil-component>
+    <anvil-component type="Label" name="ev" prop:role='["fine-print"]'></anvil-component>
+  </div>
+
+  <div class="qu-body" anvil:name="body">
+    <h3 class="cs-h3 qu-sub fw-first">Plan checklists that produce the evidence</h3>
+    <anvil-component type="RepeatingPanel" name="lists_panel" prop:item_template="Clearstone.Items.EvidenceLink" prop:role='["cl-lists", "cs-rows"]'></anvil-component>
+    <anvil-component type="Label" name="note" prop:role='["msg-note", "fw-req-note"]'></anvil-component>
+    <div class="ui-row fw-req-actions" anvil:name="actions">
+      <anvil-component type="Button" name="met_button" prop:text="Mark met" prop:role='["btn", "btn-primary", "btn-sm", "ic-check"]'></anvil-component>
+      <anvil-component type="Button" name="na_button" prop:text="Not applicable" prop:role='["btn", "btn-ghost", "btn-sm"]'></anvil-component>
+      <anvil-component type="Button" name="open_button" prop:text="Reopen" prop:role='["btn", "btn-ghost", "btn-sm"]'></anvil-component>
+    </div>
+    <anvil-component type="Label" name="no_right" prop:role='["fine-print"]' prop:text="Someone with the approve right marks requirements met or not applicable."></anvil-component>
+  </div>
+</div>
+</div>

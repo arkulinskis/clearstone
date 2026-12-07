@@ -44,7 +44,7 @@ class Shell(ShellTemplate):
             self.admin_link.visible = bool(me.get("is_admin"))
             ws = state.ws()
             self.menu_ws.text = ("Workspace: %s (%s)" % (ws["name"], ws.get("role_label", ""))) if ws else "No workspace yet"
-            for el in (self.ws_report, self.ws_team, self.ws_audit):
+            for el in (self.ws_scope, self.ws_clients, self.ws_report, self.ws_team, self.ws_audit):
                 el.visible = bool(ws)
         self._show_theme()
 

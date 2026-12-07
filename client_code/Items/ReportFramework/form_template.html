@@ -1,5 +1,8 @@
 <div class="rp-tr rp-fw">
-  <anvil-component type="Label" name="name" prop:role='["rp-strong"]' bind:text="self.item['name']"></anvil-component>
+  <div class="rp-fw-name">
+    <anvil-component type="Label" name="name" prop:role='["rp-strong"]' bind:text="self.item['name']"></anvil-component>
+    <anvil-component type="Label" name="why" prop:role='["fine-print"]'></anvil-component>
+  </div>
   <anvil-component type="Label" name="complete" prop:role='["cs-num", "rp-c"]'></anvil-component>
   <anvil-component type="Label" name="item_count" prop:role='["cs-num", "rp-c"]'></anvil-component>
   <div class="rp-meter-cell">

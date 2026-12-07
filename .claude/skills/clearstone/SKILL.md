@@ -13,7 +13,8 @@ Audit, Workspaces (Start), Landing (the startup website).
 
 **Where it lives:**
 - Folder `C:\Users\arkvi\Documents\CLAUDE\clearstone\` = the git clone of **github.com/arkulinskis/clearstone**, branch `master`.
-  "git" layout: the folder *is* the Anvil app. Anvil pulls master; pushing is the deploy. Live: not yet (planned clearstone.anvil.app).
+  "git" layout: the folder *is* the Anvil app. Anvil pulls master; pushing is the deploy. Live: https://clearstone.anvil.app
+  (editor https://anvil.works/build/apps/UXWJASVPRTHHO2V2).
 - Made from `C:\Users\arkvi\Documents\CLAUDE\APP_MAKER\template-forms` (native Anvil Forms, Nov 2026). Anvil's own agent
   skills describe the same model: `client-forms`, `data-models`, `server-code`, `client-modules`, `anvil-yaml`
   (github.com/anvil-works/anvil-agent-references; see APP_MAKER/ANVIL_NOTES.md, "Native Anvil Forms").
@@ -134,6 +135,15 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
 - **Permissions:** `Workspace.ctx(need)` with need "edit" | "manage" | "approve"; every change calls `Workspace.log`
   (append-only chain in orgs.audit_head/audit_seq; HMAC-SHA256 'k1:' hashes when the App Secret `audit_key` is set,
   plain SHA-256 otherwise; `verify_audit` recomputes it). CSV exports pass cells through `Workspace.safe_cell`.
+- **Compliance profile and frameworks (2026-12-07, the user's ask: "ISO and SOC 2 style compliances to tick",
+  frameworks suggested from the business, not just location, driving the checklist):** `Frameworks.py` = intake
+  QUESTIONS, `suggest(profile)` (tiers law/buyer/rec/later + reasons), `needed(code, profile, selected)` decides which
+  checklists the profile controls, `apply_to_plan` switches them (na_reason prefix `Profile:`; never undoes a person's
+  own n/a). `frameworks_data.py` = the catalogue; requirement codes live in req_state rows (never renumber). A
+  requirement's met tick needs the approve right and is independent of its checklists. Before the intake is answered,
+  AI and content checklists stay in scope. orgs.profile + orgs.frameworks hold the answers and the selection.
+- **Lens (the user, 2026-12-07):** a client (health AI avatar company selling to pharma) needs to know what compliance
+  its medical app needs. The flagship example is "Medical Advisor" (Sample.create_example); keep every company invented.
 - **Reports rule:** `Plan.summarize` -> report_done = applicable if signed_off else done. Don't change it without the user.
 - **CSS files:** cs.css (shared), cs-plan.css (home/plan/checklist/items, prefixes hm- pl- ck- it-), cs-landing.css
   (ln- st-), cs-pages.css (cl- qu- rp- tm- lg-).

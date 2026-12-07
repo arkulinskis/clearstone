@@ -273,6 +273,77 @@ ok(call("switch_org", ws_b["id"]))
 assert call("get_ws")["name"] == "Acme Health AI"
 as_user(bob)
 bad(call("switch_org", ws2["id"]), "not a member")
+# compliance profile -> frameworks -> plan scope; framework requirements
+FW = M["Frameworks"]
+as_user(ana)
+ok(call("switch_org", ws["id"]))
+sc = call("get_scope")
+assert len(sc["intake"]) == 8 and not sc["answered"] and "pipeda" in sc["selected"] and "law25" in sc["selected"]
+assert "hipaa" not in sc["selected"], "no US data, no HIPAA"
+med = {"customers": ["pharma", "providers"], "users": ["patients"], "does": ["educate", "support", "triage"],
+       "data": ["phi", "voice"], "ai": ["genai", "avatar"], "regions": ["Canada", "Quebec", "Ontario", "United States"],
+       "gxp": "unsure", "stage": "pilot", "junk": 1}
+pv = call("preview_scope", med)
+tiers = {x["key"]: x["tier"] for x in pv["suggestions"]}
+assert tiers["device"] == "law" and tiers["hipaa"] == "law" and tiers["phipa"] == "law" and tiers["soc2"] == "buyer", tiers
+assert tiers["pv"] == "buyer" and tiers["promo"] == "buyer" and tiers["gdpr"] == "later" and tiers["gxp"] == "rec", tiers
+assert any("medical device" in f["title"] for f in pv["flags"])
+assert FW.clean_profile({"does": ["nope", "treat"], "gxp": "maybe"}) ["does"] == ["treat"]
+bad(call("apply_scope", dict(med, regions=[]), ["soc2"]), "regions required")
+assert denied("apply_scope", med, ["junk"]) is False
+as_user(bob)
+assert denied("apply_scope", med, ["soc2"]), "contributors can't change the profile"
+assert denied("set_requirement", "SOC2.CC6", "met"), "marking met needs the approve right"
+as_user(ana)
+sel = pv["selected"] + ["nonsense"]
+r = ok(call("apply_scope", med, sel))
+plan = {x["code"]: x for m in call("get_plan")["milestones"] for x in m["lists"]}
+assert plan["HIPAA-01"]["in_scope"] and plan["REG-01"]["in_scope"] and plan["PROMO-01"]["in_scope"]
+assert not plan["GDPR-01"]["in_scope"] and plan["GDPR-01"]["na_reason"].startswith("Profile:")
+assert T.orgs.get(name="Acme Health AI")["frameworks"] == pv["selected"], "unknown keys dropped"
+# a person's own not-applicable survives the profile; the profile only switches back what it switched off
+ok(call("set_applicable", "PEN-01", None, False, "Pen test bought by the client"))
+ok(call("apply_scope", dict(med, regions=["Canada"]), pv["selected"]))
+assert not {x["code"]: x for m in call("get_plan")["milestones"] for x in m["lists"]}["PEN-01"]["in_scope"]
+ok(call("set_applicable", "PEN-01", None, True))
+fws = call("get_frameworks")
+assert fws["answered"] and fws["frameworks"][0]["selected"] and "reqs" not in fws["frameworks"][0]
+bad(call("get_framework", "nope"))
+f1 = call("get_framework", "soc2")["framework"]
+assert len(f1["reqs"]) == 15 and f1["roll"]["met"] == 0 and f1["reqs"][0]["lists"][0]["code"] == "GOV-01"
+bad(call("set_requirement", "NOPE.1", "met"))
+bad(call("set_requirement", "SOC2.CC6", "na", ""), "n/a needs a reason")
+ok(call("set_requirement", "SOC2.CC6", "met", "Access review Q4"))
+ok(call("set_requirement", "SOC2.P", "na", "Privacy category not in the audit scope"))
+f2 = call("get_framework", "soc2")["framework"]
+assert f2["roll"]["met"] == 1 and f2["roll"]["na"] == 1 and f2["roll"]["applicable"] == 14
+cc6 = [q for q in f2["reqs"] if q["code"] == "SOC2.CC6"][0]
+assert cc6["by"] == "Ana" and cc6["note"] == "Access review Q4"
+ok(call("set_requirement", "SOC2.CC6", "open"))
+assert call("get_framework", "soc2")["framework"]["roll"]["met"] == 0
+ok(call("set_framework", "gdpr", True))
+assert {x["code"]: x for m in call("get_plan")["milestones"] for x in m["lists"]}["GDPR-01"]["in_scope"]
+bad(call("set_framework", "nope", True))
+assert call("get_home")["frameworks"] and call("get_report")["frameworks"][0]["roll"]["applicable"] > 0
+# the Medical Advisor example
+as_user(dora)
+ex = ok(call("create_example"))["ws"]
+assert ex["name"] == "Medical Advisor (example)" and ex["sample"]
+eo = T.orgs.get(name="Medical Advisor (example)")
+assert eo["profile"]["answered"] and "soc2" in eo["frameworks"] and "iso27001" not in eo["frameworks"]
+ep = {x["code"]: x for m in call("get_plan")["milestones"] for x in m["lists"]}
+assert ep["REG-01"]["in_scope"] and ep["HIPAA-01"]["in_scope"] and not ep["GDPR-01"]["in_scope"] and not ep["ISMS-01"]["in_scope"]
+efw = call("get_frameworks")
+assert sum(f["roll"]["met"] for f in efw["frameworks"] if f["selected"]) == len(M["Sample"].EXAMPLE_MET)
+assert len(call("get_home")["clients"]) == 2 and call("get_home")["answered"]
+print("example frameworks:", len(eo["frameworks"]))
+# every requirement points at real checklists and unique codes
+codes = [r["code"] for f in FW.FRAMEWORKS for r in f["reqs"]]
+assert len(codes) == len(set(codes)), "duplicate requirement code"
+for f in FW.FRAMEWORKS:
+    for r in f["reqs"]:
+        assert r["lists"] and all(c in LB.BY_CODE for c in r["lists"]), r["code"]
+
 # demo people
 as_user(admin)
 ok(call("demo_remove"))

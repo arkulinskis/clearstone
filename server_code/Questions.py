@@ -8,7 +8,7 @@ from . import Library as LB
 from . import Plan
 from . import Workspace as W
 
-THEMES = ["Data security", "Availability and recovery", "Privacy and residency", "AI safety", "Quality",
+THEMES = ["Data security", "Availability and recovery", "Privacy and residency", "Regulatory", "AI safety", "Quality",
           "Contracts", "People and vendors"]
 
 

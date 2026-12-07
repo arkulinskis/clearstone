@@ -48,7 +48,8 @@
     await until(() => window.UI_READY && document.querySelector('.hm-page a[href^="#client/"]'), 'sample workspace overview', 60000);
     const CLIENT = document.querySelector('.hm-page a[href^="#client/"]').getAttribute('href');
     const WS_PAGES = ['#home', '#plan', '#list/BCK-01', '#list/DR-01', '#clients', CLIENT, '#list/CQ-01/' + CLIENT.split('/')[1],
-                      '#questions', '#report', '#team', '#audit', '#start', '#profile'];
+                      '#questions', '#report', '#team', '#audit', '#start', '#profile',
+                      '#scope', '#frameworks', '#framework/soc2'];
     for (const h of WS_PAGES) await check(h);
     log.push(bad.length ? 'PROBLEMS: ' + bad.join(' | ') : 'PASSED');
     return { ok: !bad.length, log: log };

@@ -64,6 +64,33 @@
     const sb = $('.st-sample input[type=checkbox]'); if (sb && !sb.checked) sb.click();
     await click('button', 'Create workspace');
     await until(() => window.UI_READY && $('.hm-page') && $$('.hm-bq').length === 2, 'overview with sample progress', 60000);
+    ok($('.sc-cta') && $('.sc-cta').offsetParent, 'overview: asks for the compliance profile');
+    // ---- compliance profile: answers -> suggested frameworks -> plan scope
+    await page('#scope', () => $('.sc-page') && $$('.sc-q').length === 8 && $$('.sc-sug').length > 10, 'compliance profile', 60000);
+    ok(true, 'new workspace: the compliance profile with 8 questions and suggested frameworks');
+    const optLabel = (t) => $$('.sc-opt label').find((l) => l.textContent.trim().startsWith(t));
+    optLabel('Pharmaceutical').click();
+    optLabel('Patients and caregivers').click();
+    optLabel('Assesses symptoms').click();
+    optLabel('Health information').click();
+    optLabel('A large language model').click();
+    await until(() => /medical device/i.test($('.sc-result').textContent) && /Your buyers will ask/.test($('.sc-result').textContent) && /Required by law/.test($('.sc-result').textContent), 'live suggestions', 30000);
+    ok(/Required by law/.test($('.sc-result').textContent) && /Your buyers will ask/.test($('.sc-result').textContent), 'profile: frameworks grouped by tier, with the medical device warning');
+    await click('.sc-apply button', 'Apply to my plan');
+    await until(() => window.UI_READY && $('.fw-page') && $$('.fw-card').length > 10, 'frameworks page', 60000);
+    ok(/SOC 2/.test($('.fw-page').textContent) && /Medical device/.test($('.fw-page').textContent), 'frameworks: SOC 2 and medical device rules in the plan');
+    $$('.fw-card').find((a) => /SOC 2/.test(a.textContent)).click();
+    await until(() => window.UI_READY && $$('.fw-req').length === 15, 'SOC 2 requirements', 30000);
+    $('.fw-req .qu-top').click();
+    await until(() => $$('.fw-req .cl-list').length > 0, 'requirement opened');
+    await click('.fw-req button', 'Mark met');
+    await until(() => $('.cs-reason textarea'), 'mark met dialog');
+    type($('.cs-reason textarea'), 'Board charter signed');
+    await click('.cs-reason .anvil-role-btn-primary button', 'Mark met');
+    await until(() => $('.fw-stats').textContent.indexOf('1/15') >= 0, 'requirement met', 30000);
+    ok(true, 'framework: a requirement marked met with a note');
+    await page('#home', () => $('.hm-page') && $$('.hm-bq').length === 2, 'overview with sample progress', 60000);
+    ok($$('.anvil-role-hm-fws .fw-card').length > 5, 'overview: frameworks in scope');
     ok(/Flow Health AI/.test($('.hm-page').textContent), 'workspace created with sample progress');
     ok(/Is our data secure/.test($('.hm-page').textContent) && /crash/.test($('.hm-page').textContent), 'overview: the two big buyer questions');
     ok($$('.hm-ms').length === 6, 'overview: six milestones');
@@ -168,6 +195,12 @@
     await click('button', 'Verify the chain');
     await until(() => /intact|unbroken|verified|checked/i.test(document.body.textContent.split('Verify the chain').pop()), 'chain verified');
     ok(!/changed after|missing or out of order/i.test(document.body.textContent), 'audit: the hash chain is intact');
+
+    // ---- the Medical Advisor example
+    await page('#start', () => $('.st-example'), 'workspaces');
+    await click('.st-example button', 'Open the example');
+    await until(() => window.UI_READY && $('.hm-page') && /Medical Advisor/.test($('.hm-page').textContent) && $$('.anvil-role-hm-fws .fw-card').length >= 10, 'example overview', 60000);
+    ok(/Northbridge Pharma/.test($('.hm-page').textContent), 'example: Medical Advisor with its pharma client');
 
     // ---- profile: change the name
     await page('#profile', () => $('.pf-grid'), 'profile');

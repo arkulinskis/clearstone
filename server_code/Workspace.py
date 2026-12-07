@@ -204,8 +204,8 @@ def create_org(name, product="", stack="other", regions=None, sample=False):
                                added_by_name=C.name_of(me), is_demo=False)
     me["current_org"] = org
     log(org, me, "Created the workspace", name, "Regions: %s. Stack: %s." % (", ".join(regions) or "none", STACKS[stack]))
-    from . import Plan
-    Plan.apply_regions(org, me, regions)
+    from . import Frameworks
+    Frameworks.setup_new(org, me, regions)
     if sample:
         from . import Sample
         Sample.fill(org, me)
@@ -219,8 +219,12 @@ def update_org(name, product, stack, regions):
     if len(name) < 2:
         return C.fail("Give the workspace a name (at least 2 characters).")
     regions = [r for r in (regions or []) if r in REGIONS]
+    moved = sorted(regions) != sorted(org["regions"] or [])
     org.update(name=name, product=C.text(product, 300), stack=stack if stack in STACKS else "other", regions=regions)
     log(org, me, "Changed workspace settings", name, "Regions: %s." % (", ".join(regions) or "none"))
+    if moved:
+        from . import Frameworks
+        Frameworks.regions_changed(org, me, regions)
     return C.ok(ws=ws_dict(me))
 
 

@@ -5,7 +5,7 @@ from ... import router, state
 
 
 class Home(HomeTemplate):
-    """#home, the workspace overview: readiness, the two big buyer questions, milestones, next checklists, clients,
+    """#home, the workspace overview: readiness, the compliance profile (frameworks in scope, warnings), the two big buyer questions, milestones, next checklists, clients,
     my items, recent activity. Everything in one server call."""
 
     def __init__(self, args=(), **properties):
@@ -27,6 +27,10 @@ class Home(HomeTemplate):
         self.s_lists.text = "%d/%d" % (o["complete"], o["lists"])
         self.s_q.text = "%d/%d" % (q["covered"], q["total"] - q["na"])
         self.s_ver.text = "%d/%d" % (o["verified"], o["done"]) if o["done"] else "0"
+        self.cta.visible = not d.get("answered")
+        self.flag_panel.items = d.get("flags") or []
+        self.fw_panel.items = d.get("frameworks") or []
+        self.fw_empty.visible = not d.get("frameworks")
         self.big_panel.items = d["big"]
         self.ms_panel.items = d["milestones"]
         self.next_panel.items = d["next"]

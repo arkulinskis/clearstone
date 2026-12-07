@@ -8,19 +8,39 @@ tamper-evident audit log. First audience: health-AI teams selling to pharma and 
 Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
 
 - **App repo:** github.com/arkulinskis/clearstone (branch `master`). Anvil pulls `master`.
-- **Live:** not published yet (planned https://clearstone.anvil.app)
+- **Live:** https://clearstone.anvil.app (Anvil editor: https://anvil.works/build/apps/UXWJASVPRTHHO2V2)
 
 ## What it does
 
 **The library** (server-only data, `server_code/library_data.py`, built from `content/part_*.json` by
-`tools/build_library.py`): 6 milestones (M1 Foundations, M2 Secure and recoverable, M3 Quality system, M4 Privacy and
-health data, M5 AI agent safety, M6 Audit and enterprise ready) + 4 per-client checklists (CQ-01 security
-questionnaire, CL-01 contracts and legal, CD-01 deployment and go-live, CO-01 ongoing operations): 36 checklists,
-406 items (each with what to do, done when, evidence to keep, kind build/QA/QC/policy, effort, framework refs),
-47 buyer questions mapped to checklists, 2 stack profiles (AWS Canada cloud; Anvil + office GPU worker) with gaps,
-and the sources (official AICPA, HHS, CAI, OPC, IPC, NIST, Health Canada, FDA, ICH, OWASP pages). Researched 2026-12-03.
+`tools/build_library.py`): 6 milestones (M1 Foundations, M2 Secure and recoverable, M3 Quality system, M4 Privacy,
+health and pharma rules, M5 AI agent safety, M6 Audit and enterprise ready) + 4 per-client checklists (CQ-01 security
+questionnaire, CL-01 contracts and legal, CD-01 deployment and go-live, CO-01 ongoing operations): 41 checklists,
+459 items (each with what to do, done when, evidence to keep, kind build/QA/QC/policy, effort, framework refs),
+52 buyer questions mapped to checklists, 2 stack profiles (AWS Canada cloud; Anvil + office GPU worker) with gaps,
+and the sources (official AICPA, HHS, CAI, OPC, IPC, NIST, Health Canada, FDA, ICH, OWASP pages). Researched 2026-12-03;
+2026-12-07 added REG-01 medical device status (SaMD), GXP-01 computerised system validation (Part 11, Annex 11),
+ISMS-01 ISO 27001, GDPR-01 EU GDPR and AI Act, PROMO-01 pharma content rules, and 5 regulatory buyer questions.
 
-**Workspaces and roles:** sign up, create a workspace (product, stack, regions; no US = HIPAA starts out of scope) or
+**Compliance profile (#scope):** eight questions about the business (who pays, who uses it, what it does, data, AI,
+regions, GxP records, stage). `server_code/Frameworks.py` suggests every framework with a tier (required by law / your
+buyers will ask / recommended / not needed now) and the reasons, citing the answers, plus headline warnings (this may be
+a medical device, prescription drug advertising, automated decisions, children's data). Answers preview live; "Apply to
+my plan" saves the profile and the ticked frameworks and switches plan checklists in or out of scope (a person's own
+"not applicable" is never undone by the profile). A new workspace starts here.
+
+**Frameworks (#frameworks, #framework/<key>):** 18 frameworks in `server_code/frameworks_data.py` (SOC 2, ISO 27001,
+HIPAA, PIPEDA, Law 25, PHIPA, medical device rules, ISO 13485, IEC 62304, GxP Part 11/Annex 11, pharmacovigilance,
+pharma content rules, AI management, OWASP LLM Top 10, GDPR, EU AI Act, WCAG 2.2, French language), 130 requirements
+(SOC 2 CC1 to CC9, A1, C1, PI1, P; ISO 27001 clauses 4 to 10 and Annex A themes; HIPAA 164.308 to 164.316 ...). Each
+requirement shows the plan checklists that produce its evidence; an approver marks it met or not applicable (with a
+reason), independent of the checklists, like a sign-off. What it is, who asks, the proof a buyer gets, typical effort.
+
+**Medical Advisor example:** one click on #start creates "Medical Advisor (example)": an AI voice and video avatar for
+pharma patient support programs, hospitals and charities in Canada and the US, profiled, scoped to 13 frameworks, with
+sample progress, two invented clients (Northbridge Pharma, Lakeshore Health Network) and 21 requirements met.
+
+**Workspaces and roles:** sign up, create a workspace (product, stack, regions; then the compliance profile) or
 join with an invite code; optional sample progress (fictional team mates + two fictional clients). Roles: owner,
 admin, contributor, viewer; the approve right is a separate grant (owners always). Removing someone's approve right
 keeps everything they already approved. Several workspaces per person, switch on the Workspaces page.
@@ -34,7 +54,7 @@ open/close all. Sign-off panel: an approver signs off the checklist as a whole w
 items, and reports count it as fully done while its items stay open (the user's rule). Reopen with a reason; mark a
 whole checklist not applicable (managers). The buyer questions it helps answer.
 
-**Overview (#home):** readiness, the two big buyer questions with the checklists behind them, milestones, next
+**Overview (#home):** readiness, frameworks in scope and profile warnings, the two big buyer questions with the checklists behind them, milestones, next
 unfinished checklists, clients with go-live countdowns, items assigned to me, recent activity.
 
 **Clients (#clients, #client/<id>):** each client gets its own four checklists; readiness = half its own checklists,
@@ -43,7 +63,7 @@ half the global plan; go-live date, notes, archive.
 **Buyer questions (#questions):** the 47 questions by theme with coverage (covered / partly / not yet), why buyers ask,
 what a good answer looks like, linked checklists, and your team's saved answer.
 
-**Readiness report (#report):** printable: milestones, frameworks, clients, sign-off register, out-of-scope list with
+**Readiness report (#report):** printable: milestones, frameworks in scope (requirements met, plan evidence), clients, sign-off register, out-of-scope list with
 reasons, question coverage, stack gaps.
 
 **Team and access (#team), audit log (#audit):** members, roles, approve rights, invites (single-use codes), workspace
@@ -76,7 +96,7 @@ What this project uses besides its own code. Generated by `APP_MAKER/tools/libra
 
 **Built into the browser:** localStorage, Clipboard.
 
-**Anvil platform:** Anvil, Anvil Data Tables, Anvil JS bridge (anvil.js), Anvil Secrets, Anvil Users, Anvil Google service, Anvil HTTP, Anvil Media.
+**Anvil platform:** Anvil, Anvil Data Tables, Anvil JS bridge (anvil.js), Anvil Secrets, Anvil Users, Anvil Email, Anvil Google service, Anvil HTTP, Anvil timezones (anvil.tz), Anvil Media.
 
 **Build and test tools (not shipped):** axe-core, Node.js, Headless Chrome (DevTools Protocol), PyYAML.
 

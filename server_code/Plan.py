@@ -93,19 +93,6 @@ def list_row(org, client, code):
     return r
 
 
-def apply_regions(org, user, regions):
-    """HIPAA checklists are out of scope when no US data is involved (can be switched back on)."""
-    us = "United States" in (regions or [])
-    for code in ("HIPAA-01", "HIPAA-02"):
-        r = list_row(org, None, code)
-        if not us and r["applicable"] is not False:
-            r.update(applicable=False, na_reason="No United States patients or US covered-entity clients.")
-            W.log(org, user, "Marked not applicable", code, "No US data selected.")
-        elif us and r["applicable"] is False:
-            r.update(applicable=True, na_reason="")
-            W.log(org, user, "Marked applicable", code, "US data selected.")
-
-
 def get_client(org, client_id):
     if not client_id:
         return None

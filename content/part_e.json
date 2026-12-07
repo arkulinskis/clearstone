@@ -1,0 +1,855 @@
+{
+  "checklists": [
+    {
+      "code": "REG-01",
+      "milestone": "M4",
+      "title": "Medical device status and licensing (SaMD)",
+      "summary": "The first question a pharma regulatory team asks about a health app: is this software a medical device? If it diagnoses, triages, recommends a treatment or drives clinical decisions for a specific person, Health Canada (and the FDA or EU) may regulate it as Software as a Medical Device. This checklist gets a written, defensible answer and, if it is a device, the licence route.",
+      "frameworks": [
+        "Health Canada Medical Devices Regulations",
+        "Health Canada SaMD guidance",
+        "ISO 13485",
+        "IEC 62304",
+        "ISO 14971",
+        "FDA",
+        "EU MDR"
+      ],
+      "items": [
+        {
+          "code": "REG-01.01",
+          "title": "Write the intended use statement",
+          "detail": "One page in plain words: who uses the software (patients, caregivers, clinicians), for which condition, what it does with the information, what it never does (for example: does not diagnose, does not change doses), and the setting (home, clinic). Every feature, marketing line and AI prompt must stay inside this statement.",
+          "done_when": "Intended use statement is approved by the founder and a regulatory or clinical advisor, versioned, and linked from the product requirements.",
+          "evidence": "Signed intended use statement with version and date.",
+          "kind": "policy",
+          "effort": "S",
+          "refs": [
+            "Food and Drugs Act s. 2 (definition of device)",
+            "Health Canada SaMD guidance (2019)"
+          ]
+        },
+        {
+          "code": "REG-01.02",
+          "title": "Decide device status with a written rationale",
+          "detail": "Walk each feature through Health Canada's SaMD guidance. General health education, administrative help, adherence reminders and answers copied from an approved product monograph are usually not a device. Symptom assessment, triage advice, dose suggestions or risk scores for a named patient usually are. Record the reasoning feature by feature.",
+          "done_when": "A device status memo lists every feature, the conclusion (device or not) and the reason, reviewed by someone with regulatory experience.",
+          "evidence": "Device status memo and reviewer's sign-off.",
+          "kind": "policy",
+          "effort": "M",
+          "refs": [
+            "Health Canada SaMD guidance (2019)",
+            "IMDRF SaMD N12"
+          ]
+        },
+        {
+          "code": "REG-01.03",
+          "title": "Check the clinical decision support exclusion",
+          "detail": "Software that supports a clinician is excluded from device rules only when it does not process medical images or signals, shows the basis of its recommendation, and the clinician can review that basis and does not rely mainly on the software. Document how each clinician-facing feature meets these points, or accept that it is a device.",
+          "done_when": "Each clinician-facing feature has a yes/no against every exclusion criterion, with screenshots showing the basis of each recommendation.",
+          "evidence": "CDS criteria table with screenshots.",
+          "kind": "do",
+          "effort": "S",
+          "refs": [
+            "Health Canada SaMD guidance (2019)",
+            "FD&C Act s. 520(o)(1)(E)",
+            "FDA CDS guidance (2022)"
+          ]
+        },
+        {
+          "code": "REG-01.04",
+          "title": "Classify the device if it is one (Class I to IV)",
+          "detail": "Apply the classification rules in Schedule 1 of the Medical Devices Regulations, using Health Canada's SaMD examples. Higher risk to the patient and a more serious condition mean a higher class. Most patient-facing triage or treatment software lands in Class II or above.",
+          "done_when": "Class is decided with the rule cited, or the memo states clearly that the product is not a device.",
+          "evidence": "Classification worksheet citing the Schedule 1 rule.",
+          "kind": "policy",
+          "effort": "S",
+          "refs": [
+            "Medical Devices Regulations SOR/98-282 Schedule 1"
+          ]
+        },
+        {
+          "code": "REG-01.05",
+          "title": "Plan the licence route and timeline",
+          "detail": "Class II, III and IV devices need a Medical Device Licence before sale, which needs an ISO 13485 quality system certified under MDSAP. Class I devices need no licence but importers and distributors need an establishment licence. Put the route, fees and lead time into the go-to-market plan so pharma clients see a realistic date.",
+          "done_when": "Licence route, owner, estimated fees and timeline are written into the roadmap and shared with clients who asked.",
+          "evidence": "Regulatory roadmap page.",
+          "kind": "do",
+          "effort": "S",
+          "refs": [
+            "Medical Devices Regulations SOR/98-282 ss. 26, 32, 44",
+            "MDSAP"
+          ]
+        },
+        {
+          "code": "REG-01.06",
+          "title": "Set up an ISO 13485 quality system if it is a Class II+ device",
+          "detail": "Write the quality manual and procedures for document control, design controls, supplier control, complaint handling, nonconforming product and CAPA. Reuse the QA, QC and CAPA checklists in this plan as the operational layer. Book an MDSAP audit with a recognised auditing organisation.",
+          "done_when": "Quality manual and required procedures are approved and an MDSAP audit date is booked, or the item is marked not applicable with the memo as reason.",
+          "evidence": "Quality manual, procedure index, MDSAP booking.",
+          "kind": "policy",
+          "effort": "L",
+          "refs": [
+            "ISO 13485:2016",
+            "MDSAP"
+          ]
+        },
+        {
+          "code": "REG-01.07",
+          "title": "Plan for machine learning changes (PCCP)",
+          "detail": "If the device uses machine learning, write a predetermined change control plan: which model changes you will make (retraining, new data, prompt changes), how each is validated, and which changes need a new submission. Without it, each model update can need regulator review.",
+          "done_when": "Change control plan lists allowed change types, validation tests and acceptance criteria, and is linked to the AI governance checklist.",
+          "evidence": "Predetermined change control plan.",
+          "kind": "policy",
+          "effort": "M",
+          "refs": [
+            "Health Canada MLMD pre-market guidance",
+            "FDA PCCP guidance (2024)"
+          ]
+        },
+        {
+          "code": "REG-01.08",
+          "title": "Write the incident reporting and recall procedure",
+          "detail": "Device manufacturers must report incidents that led or could lead to death or serious deterioration in health, and run recalls. Define how a safety signal from support, AI monitoring or a client reaches the regulatory owner, the reporting deadlines, and how you would pull or patch a version.",
+          "done_when": "Procedure names the owner, deadlines and steps, and a tabletop exercise has been run once.",
+          "evidence": "Procedure and tabletop exercise notes.",
+          "kind": "policy",
+          "effort": "M",
+          "refs": [
+            "Medical Devices Regulations SOR/98-282 ss. 59 to 61.1, 63 to 65"
+          ]
+        },
+        {
+          "code": "REG-01.09",
+          "title": "Prepare cybersecurity evidence for a device submission",
+          "detail": "Regulators expect a threat model, a software bill of materials (SBOM), a plan for patching known vulnerabilities and penetration test results. Reuse the application security and pen test checklists; add the SBOM and a coordinated vulnerability disclosure policy.",
+          "done_when": "Threat model, SBOM, vulnerability management plan and disclosure policy are filed together in the regulatory folder.",
+          "evidence": "Cybersecurity file index.",
+          "kind": "do",
+          "effort": "M",
+          "refs": [
+            "Health Canada pre-market cybersecurity guidance (2019)",
+            "FD&C Act s. 524B"
+          ]
+        },
+        {
+          "code": "REG-01.10",
+          "title": "Check US and EU device rules before selling there",
+          "detail": "In the US, software devices go through 510(k), De Novo or PMA and the manufacturer follows the FDA Quality Management System Regulation (aligned with ISO 13485 since February 2026). In the EU, Rule 11 of the MDR puts most diagnostic or therapeutic software in Class IIa or higher. Record the decision per market.",
+          "done_when": "A per-market table (Canada, US, EU) states device status and route, reviewed before any launch outside Canada.",
+          "evidence": "Per-market device table.",
+          "kind": "policy",
+          "effort": "S",
+          "refs": [
+            "21 CFR 820 (QMSR)",
+            "EU MDR 2017/745 Annex VIII Rule 11"
+          ]
+        },
+        {
+          "code": "REG-01.11",
+          "title": "Re-check device status on every new feature",
+          "detail": "Add a question to the change request template: does this change the intended use, add a recommendation for a specific person, or add a new user group? A yes sends the change to the regulatory owner before build.",
+          "done_when": "Change template includes the device question and the last three feature changes show it answered.",
+          "evidence": "Change template and three example tickets.",
+          "kind": "qc",
+          "effort": "S",
+          "refs": [
+            "ISO 13485:2016 clause 7.3.9",
+            "Health Canada SaMD guidance (2019)"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GXP-01",
+      "milestone": "M3",
+      "title": "Computerised system validation (GxP, Part 11, Annex 11)",
+      "summary": "When a pharma company uses your records in regulated work (pharmacovigilance, clinical trials, quality), its QA team treats you as a GxP supplier. They will audit you and expect a validated system with audit trails and controlled electronic signatures. This checklist gets you audit ready without slowing down releases.",
+      "frameworks": [
+        "FDA 21 CFR Part 11",
+        "EU GMP Annex 11",
+        "GAMP 5",
+        "ICH E6(R3)"
+      ],
+      "items": [
+        {
+          "code": "GXP-01.01",
+          "title": "Ask each pharma client whether your records are GxP",
+          "detail": "For every client, write down which records you create (conversation transcripts, adverse event forms, consent logs, reports) and whether the client uses any of them in pharmacovigilance, clinical trials or quality decisions. Only GxP records need the full controls below.",
+          "done_when": "Each pharma client has a signed record classification, and the list of GxP records is in the system inventory.",
+          "evidence": "Record classification per client.",
+          "kind": "policy",
+          "effort": "S",
+          "refs": [
+            "GAMP 5 Second Edition",
+            "FDA 21 CFR 11.1"
+          ]
+        },
+        {
+          "code": "GXP-01.02",
+          "title": "Prepare for supplier audits",
+          "detail": "Pharma QA will send a supplier questionnaire and may audit on site or remotely. Prepare a supplier pack: company overview, quality policy, organisation chart, SDLC summary, validation approach, training records, incident and CAPA process, subcontractor list.",
+          "done_when": "Supplier pack exists, a named person hosts audits, and a mock audit has been run once.",
+          "evidence": "Supplier pack and mock audit notes.",
+          "kind": "do",
+          "effort": "M",
+          "refs": [
+            "GAMP 5 Second Edition (supplier assessment)",
+            "EU GMP Annex 11 section 3"
+          ]
+        },
+        {
+          "code": "GXP-01.03",
+          "title": "Write user requirements and a risk assessment",
+          "detail": "List the requirements for every GxP function (for example: every adverse event mention is captured and forwarded within one business day). Rate each by risk to patient safety, product quality and data integrity. High risk functions get deeper testing.",
+          "done_when": "Requirements are numbered, each has a risk rating and a test approach, and the client's QA has reviewed them.",
+          "evidence": "User requirements specification with risk ratings.",
+          "kind": "do",
+          "effort": "M",
+          "refs": [
+            "GAMP 5 Second Edition",
+            "ICH Q9(R1)"
+          ]
+        },
+        {
+          "code": "GXP-01.04",
+          "title": "Run risk-based validation testing",
+          "detail": "Test the high risk requirements with scripted tests and recorded results; lower risk ones with unscripted or automated tests. Keep test evidence (screenshots, logs, CI runs) with the tester's name and date. Validate the configured system the client will use, not only the code.",
+          "done_when": "Every requirement has passing test evidence proportional to its risk, deviations are logged and resolved.",
+          "evidence": "Test protocols, executed results, deviation log.",
+          "kind": "qa",
+          "effort": "L",
+          "refs": [
+            "GAMP 5 Second Edition",
+            "FDA Computer Software Assurance guidance"
+          ]
+        },
+        {
+          "code": "GXP-01.05",
+          "title": "Keep a secure, time-stamped audit trail",
+          "detail": "Every create, change and delete of a GxP record writes who, when (synchronised UTC time), what changed and why. Users cannot edit or switch off the audit trail. Clients can review it, and it is kept as long as the record.",
+          "done_when": "A test shows a changed record keeps its old value, the user, the time and the reason, and that no role can delete audit entries.",
+          "evidence": "Audit trail test record and screenshots.",
+          "kind": "do",
+          "effort": "M",
+          "refs": [
+            "FDA 21 CFR 11.10(e)",
+            "EU GMP Annex 11 section 9"
+          ]
+        },
+        {
+          "code": "GXP-01.06",
+          "title": "Limit access and check authority",
+          "detail": "Only named, trained people can create, approve or change GxP records. The system checks role before each action (for example, only a pharmacovigilance reviewer can close an adverse event case). Accounts are never shared.",
+          "done_when": "Role matrix exists, an access review shows no shared accounts, and a test proves an unauthorised role is refused.",
+          "evidence": "Role matrix, access review, refusal test.",
+          "kind": "do",
+          "effort": "S",
+          "refs": [
+            "FDA 21 CFR 11.10(d), 11.10(g)",
+            "EU GMP Annex 11 section 12"
+          ]
+        },
+        {
+          "code": "GXP-01.07",
+          "title": "Control electronic signatures",
+          "detail": "Where someone signs a GxP record, show the printed name, date and time and the meaning (review, approval, responsibility). Link the signature to the record so it cannot be copied to another. Each signature is unique to one person and needs two components (for example ID and password) at signing.",
+          "done_when": "Signed records display name, time and meaning, and a test shows a signature cannot be moved or reused.",
+          "evidence": "Signature screenshots and test record.",
+          "kind": "do",
+          "effort": "M",
+          "refs": [
+            "FDA 21 CFR 11.50, 11.70, 11.100, 11.200",
+            "EU GMP Annex 11 section 14"
+          ]
+        },
+        {
+          "code": "GXP-01.08",
+          "title": "Keep records readable and exportable for the retention period",
+          "detail": "Agree the retention period with each client (pharmacovigilance records are often kept for many years). Make sure records and their audit trails can be exported in a readable form at any time, including after the contract ends.",
+          "done_when": "Retention periods are in each contract, and an export of a full record with its audit trail has been produced and checked.",
+          "evidence": "Contract clause and sample export.",
+          "kind": "do",
+          "effort": "S",
+          "refs": [
+            "FDA 21 CFR 11.10(b), 11.10(c)",
+            "EU GMP Annex 11 sections 7, 8"
+          ]
+        },
+        {
+          "code": "GXP-01.09",
+          "title": "Change control and periodic review",
+          "detail": "Changes to GxP functions go through impact assessment, testing and approval before release, and clients are told about changes that affect them. Once a year, review the system: incidents, changes, open deviations, and whether it is still in a validated state.",
+          "done_when": "Change records show impact assessment and approval, and the first annual periodic review is filed.",
+          "evidence": "Change records and periodic review report.",
+          "kind": "qc",
+          "effort": "S",
+          "refs": [
+            "EU GMP Annex 11 sections 10, 11"
+          ]
+        },
+        {
+          "code": "GXP-01.10",
+          "title": "Traceability matrix and validation summary report",
+          "detail": "Link every requirement to its risk rating, its tests and their results. Close validation with a summary report that states the system is fit for its intended use, lists open deviations and is signed by quality.",
+          "done_when": "Matrix shows no requirement without a passing test, and the summary report is signed.",
+          "evidence": "Traceability matrix and signed validation summary report.",
+          "kind": "qc",
+          "effort": "M",
+          "refs": [
+            "GAMP 5 Second Edition"
+          ]
+        },
+        {
+          "code": "GXP-01.11",
+          "title": "Train the team on data integrity (ALCOA+)",
+          "detail": "Records must be attributable, legible, contemporaneous, original and accurate, plus complete, consistent, enduring and available. Train everyone who touches GxP records once a year and at onboarding, and keep the training records.",
+          "done_when": "Training records show every relevant person trained in the last 12 months.",
+          "evidence": "Training log.",
+          "kind": "policy",
+          "effort": "S",
+          "refs": [
+            "MHRA GxP Data Integrity Guidance (2018)",
+            "WHO TRS 1033 Annex 4"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ISMS-01",
+      "milestone": "M6",
+      "title": "ISO 27001 information security management system",
+      "summary": "ISO/IEC 27001 is the certificate global pharma companies, especially in Europe, accept for information security. Where SOC 2 is a report on your controls, ISO 27001 certifies the management system that runs them: scope, risk assessment, Statement of Applicability, internal audit and management review. Most SOC 2 evidence is reusable.",
+      "frameworks": [
+        "ISO/IEC 27001:2022",
+        "ISO/IEC 27002:2022",
+        "SOC 2"
+      ],
+      "items": [
+        {
+          "code": "ISMS-01.01",
+          "title": "Define the ISMS scope and context",
+          "detail": "Write which products, locations, teams and cloud accounts the management system covers, the internal and external issues that affect security, and what interested parties (clients, patients, regulators) expect. Keep the scope tight for the first certificate: the product pharma clients buy.",
+          "done_when": "Scope statement and context analysis are approved by management.",
+          "evidence": "ISMS scope document.",
+          "kind": "policy",
+          "effort": "S",
+          "refs": [
+            "ISO/IEC 27001:2022 clauses 4.1 to 4.4"
+          ]
+        },
+        {
+          "code": "ISMS-01.02",
+          "title": "Approve the security policy and measurable objectives",
+          "detail": "Top management signs an information security policy and sets objectives you can measure (for example: critical vulnerabilities fixed in 7 days, restore tested quarterly). Objectives get owners and are reviewed.",
+          "done_when": "Signed policy and an objectives table with owners and targets.",
+          "evidence": "Policy and objectives register.",
+          "kind": "policy",
+          "effort": "S",
+          "refs": [
+            "ISO/IEC 27001:2022 clauses 5.2, 6.2"
+          ]
+        },
+        {
+          "code": "ISMS-01.03",
+          "title": "Run the risk assessment",
+          "detail": "Use one documented method: list assets and threats, rate likelihood and impact, compare with your acceptance criteria. Reuse the system inventory and data map. Repeat at planned intervals and after big changes.",
+          "done_when": "Risk register with ratings, owners and dates, produced with the documented method.",
+          "evidence": "Risk assessment method and register.",
+          "kind": "do",
+          "effort": "M",
+          "refs": [
+            "ISO/IEC 27001:2022 clauses 6.1.2, 8.2"
+          ]
+        },
+        {
+          "code": "ISMS-01.04",
+          "title": "Write the risk treatment plan and Statement of Applicability",
+          "detail": "Decide a treatment for each risk and go through all 93 Annex A controls (organizational, people, physical, technological). The Statement of Applicability says, for each control, whether it applies, why, and whether it is in place. Risk owners approve the residual risk.",
+          "done_when": "Statement of Applicability covers all 93 controls with justification, and risk owners have signed the treatment plan.",
+          "evidence": "Statement of Applicability and signed risk treatment plan.",
+          "kind": "policy",
+          "effort": "M",
+          "refs": [
+            "ISO/IEC 27001:2022 clause 6.1.3",
+            "ISO/IEC 27001:2022 Annex A"
+          ]
+        },
+        {
+          "code": "ISMS-01.05",
+          "title": "Competence, awareness and document control",
+          "detail": "Keep records of who has which security role and their training, make sure everyone knows the policy and their part, and control documents (versions, approval, where the current one lives).",
+          "done_when": "Training records, an awareness session log and a document register with versions exist.",
+          "evidence": "Competence records and document register.",
+          "kind": "policy",
+          "effort": "S",
+          "refs": [
+            "ISO/IEC 27001:2022 clauses 7.2, 7.3, 7.5"
+          ]
+        },
+        {
+          "code": "ISMS-01.06",
+          "title": "Run an internal audit",
+          "detail": "An independent person (not auditing their own work; can be an outside consultant) audits the whole ISMS against the standard and your own procedures before the certification audit. Findings go into corrective action.",
+          "done_when": "Internal audit programme, completed audit report and findings logged.",
+          "evidence": "Internal audit report.",
+          "kind": "qc",
+          "effort": "M",
+          "refs": [
+            "ISO/IEC 27001:2022 clause 9.2"
+          ]
+        },
+        {
+          "code": "ISMS-01.07",
+          "title": "Hold a management review",
+          "detail": "Top management reviews audit results, risks, objectives, incidents, client feedback and resources, and records decisions. Do this at least once before certification and then yearly.",
+          "done_when": "Minutes cover every required input and list decisions with owners.",
+          "evidence": "Management review minutes.",
+          "kind": "policy",
+          "effort": "S",
+          "refs": [
+            "ISO/IEC 27001:2022 clause 9.3"
+          ]
+        },
+        {
+          "code": "ISMS-01.08",
+          "title": "Close nonconformities with corrective action",
+          "detail": "Every audit finding and security incident gets a root cause, a correction and an action that stops it happening again, with a check that the action worked. Reuse the CAPA process from the quality system.",
+          "done_when": "Every internal audit finding has root cause, action and effectiveness check recorded.",
+          "evidence": "Corrective action log.",
+          "kind": "qc",
+          "effort": "S",
+          "refs": [
+            "ISO/IEC 27001:2022 clause 10.2"
+          ]
+        },
+        {
+          "code": "ISMS-01.09",
+          "title": "Pick an accredited certification body and pass Stage 1",
+          "detail": "Choose a certification body accredited for ISO/IEC 27001 (in Canada, accredited by the Standards Council of Canada or another IAF member). Stage 1 reviews your documents and readiness; fix what it finds before Stage 2.",
+          "done_when": "Contract signed with an accredited body and the Stage 1 report has no open major findings.",
+          "evidence": "Accreditation proof and Stage 1 report.",
+          "kind": "do",
+          "effort": "S",
+          "refs": [
+            "ISO/IEC 17021-1",
+            "ISO/IEC 27006-1"
+          ]
+        },
+        {
+          "code": "ISMS-01.10",
+          "title": "Pass Stage 2, then keep the certificate",
+          "detail": "Stage 2 tests that the controls work in practice. The certificate lasts three years with surveillance audits in years one and two and a recertification audit in year three. Put these dates in the compliance calendar.",
+          "done_when": "Certificate issued and surveillance dates in the calendar.",
+          "evidence": "ISO 27001 certificate and audit calendar.",
+          "kind": "do",
+          "effort": "L",
+          "refs": [
+            "ISO/IEC 27001:2022",
+            "ISO/IEC 17021-1"
+          ]
+        },
+        {
+          "code": "ISMS-01.11",
+          "title": "Map SOC 2 and ISO 27001 so evidence is collected once",
+          "detail": "Use the published mapping between the SOC 2 Trust Services Criteria and ISO 27001 to tag each piece of evidence with both. One access review, one restore test, one pen test then serve both audits.",
+          "done_when": "Evidence index has SOC 2 and ISO 27001 references side by side.",
+          "evidence": "Mapped evidence index.",
+          "kind": "do",
+          "effort": "S",
+          "refs": [
+            "AICPA TSC to ISO/IEC 27001 mapping",
+            "SOC 2"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GDPR-01",
+      "milestone": "M4",
+      "title": "EU GDPR and AI Act for health data",
+      "summary": "If you have users or clients in Europe, the GDPR treats health data as a special category with the strictest rules, and the EU AI Act adds transparency duties for chatbots and synthetic avatars. This checklist covers what a non-EU health AI company must have in place before its first European patient.",
+      "frameworks": [
+        "GDPR",
+        "EU AI Act"
+      ],
+      "items": [
+        {
+          "code": "GDPR-01.01",
+          "title": "Decide your role per client: controller or processor",
+          "detail": "When a pharma company or hospital decides why and how patient data is used, you are usually their processor. When you use the data for your own purposes (product analytics, model training), you are a controller for that part. Write the role for each data flow.",
+          "done_when": "Data map shows controller or processor for every flow, reviewed by privacy counsel.",
+          "evidence": "Role table per data flow.",
+          "kind": "policy",
+          "effort": "S",
+          "refs": [
+            "GDPR Art. 4(7), 4(8), 28"
+          ]
+        },
+        {
+          "code": "GDPR-01.02",
+          "title": "Appoint an EU representative if you have no EU office",
+          "detail": "A company outside the EU that offers services to people in the EU or monitors them must name a representative in an EU member state where those people are, and publish its contact details.",
+          "done_when": "Representative contract signed and named in the privacy notice.",
+          "evidence": "Representative agreement and privacy notice.",
+          "kind": "do",
+          "effort": "S",
+          "refs": [
+            "GDPR Art. 27"
+          ]
+        },
+        {
+          "code": "GDPR-01.03",
+          "title": "Record a lawful basis and a health data condition",
+          "detail": "For your own processing, record an Art. 6 lawful basis and, for health data, an Art. 9(2) condition (usually explicit consent, or the client's healthcare purpose when you act for a provider). Explicit consent must be specific and as easy to withdraw as to give.",
+          "done_when": "Each processing purpose lists its Art. 6 basis and Art. 9 condition, and the consent text and withdrawal flow are tested.",
+          "evidence": "Lawful basis register and consent screenshots.",
+          "kind": "policy",
+          "effort": "S",
+          "refs": [
+            "GDPR Art. 6, 7, 9"
+          ]
+        },
+        {
+          "code": "GDPR-01.04",
+          "title": "Keep records of processing activities",
+          "detail": "As controller and as processor, keep a written record: purposes, categories of data and people, recipients, transfers outside the EU, retention, and security measures.",
+          "done_when": "Records of processing exist for both roles and match the data map.",
+          "evidence": "Records of processing.",
+          "kind": "do",
+          "effort": "S",
+          "refs": [
+            "GDPR Art. 30"
+          ]
+        },
+        {
+          "code": "GDPR-01.05",
+          "title": "Do a data protection impact assessment",
+          "detail": "Health data at scale handled with new technology (AI conversations, voice and video avatars) needs a DPIA before processing starts: the risks to people and the measures that reduce them. Reuse the Law 25 privacy impact assessment where it overlaps.",
+          "done_when": "DPIA completed, residual risks accepted by an accountable person, and reviewed when the system changes.",
+          "evidence": "DPIA report.",
+          "kind": "policy",
+          "effort": "M",
+          "refs": [
+            "GDPR Art. 35"
+          ]
+        },
+        {
+          "code": "GDPR-01.06",
+          "title": "Name a data protection officer if required",
+          "detail": "Processing health data at large scale as a core activity requires a DPO. Name one (an employee or a service), make sure they report to top management and have no conflicting role, and publish contact details.",
+          "done_when": "DPO decision recorded; if required, the DPO is appointed and notified to the lead authority.",
+          "evidence": "DPO decision memo or appointment letter.",
+          "kind": "policy",
+          "effort": "S",
+          "refs": [
+            "GDPR Art. 37 to 39"
+          ]
+        },
+        {
+          "code": "GDPR-01.07",
+          "title": "Sign processor terms with clients and subprocessors",
+          "detail": "Every controller to processor relationship needs a contract with the Art. 28 terms: instructions only, confidentiality, security, subprocessors with approval, help with rights and breaches, deletion or return at the end, audits.",
+          "done_when": "Every EU client and every subprocessor touching EU data has signed Art. 28 terms.",
+          "evidence": "Signed data processing agreements.",
+          "kind": "do",
+          "effort": "M",
+          "refs": [
+            "GDPR Art. 28"
+          ]
+        },
+        {
+          "code": "GDPR-01.08",
+          "title": "Make transfers out of the EU lawful",
+          "detail": "Canada has an EU adequacy decision for organisations under PIPEDA. Transfers to US vendors need the vendor to be certified under the EU-US Data Privacy Framework, or Standard Contractual Clauses with a transfer assessment. List every transfer and its mechanism.",
+          "done_when": "Transfer register shows a valid mechanism for every vendor outside the EU.",
+          "evidence": "Transfer register.",
+          "kind": "do",
+          "effort": "S",
+          "refs": [
+            "GDPR Art. 44 to 49"
+          ]
+        },
+        {
+          "code": "GDPR-01.09",
+          "title": "Handle rights requests and breaches on time",
+          "detail": "Answer access, correction, deletion, portability and objection requests within one month. Report personal data breaches to the lead authority within 72 hours of becoming aware, and to the people affected without undue delay when the risk is high. As processor, tell the client straight away.",
+          "done_when": "Request and breach procedures name owners and deadlines, and one test request has been completed on time.",
+          "evidence": "Procedures and test request record.",
+          "kind": "do",
+          "effort": "S",
+          "refs": [
+            "GDPR Art. 12, 15 to 22, 33, 34"
+          ]
+        },
+        {
+          "code": "GDPR-01.10",
+          "title": "Meet EU AI Act transparency duties",
+          "detail": "Tell users clearly that they are talking to an AI, not a person, and mark synthetic voice and avatar video as AI generated. These duties apply from 2 August 2026; check any later changes from the EU Digital Omnibus. If the product is a medical device, it is also high risk under the AI Act.",
+          "done_when": "AI disclosure shows at the start of every conversation and avatar media carries a machine-readable AI marker.",
+          "evidence": "Screenshots of disclosure and marker test.",
+          "kind": "do",
+          "effort": "S",
+          "refs": [
+            "EU AI Act Art. 50",
+            "EU AI Act Art. 6(1)"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PROMO-01",
+      "milestone": "M4",
+      "title": "Pharma content rules: advertising, patient support and medical information",
+      "summary": "When an AI agent speaks for a pharma brand, every answer is regulated content. Canada bans direct-to-consumer advertising of prescription drugs beyond name, price and quantity, so the line between patient support and promotion decides what the agent may say. This checklist keeps the agent on the right side of that line and gives the client's medical, legal and regulatory reviewers what they need.",
+      "frameworks": [
+        "Food and Drugs Act",
+        "Food and Drug Regulations C.01.044",
+        "PAAB Code",
+        "Innovative Medicines Canada Code",
+        "FDA 21 CFR 202.1"
+      ],
+      "items": [
+        {
+          "code": "PROMO-01.01",
+          "title": "Classify every content stream",
+          "detail": "Label each part of the agent as patient support (for people already prescribed the product), medical information (answers to unsolicited questions), disease awareness (no product named) or advertising. Use Health Canada's policy on the distinction between advertising and other activities. Each class has its own rules below.",
+          "done_when": "Content inventory lists every stream with its class, agreed in writing with the client.",
+          "evidence": "Content classification signed by the client.",
+          "kind": "policy",
+          "effort": "S",
+          "refs": [
+            "Health Canada, The Distinction Between Advertising and Other Activities"
+          ]
+        },
+        {
+          "code": "PROMO-01.02",
+          "title": "Never advertise a prescription drug to the public in Canada",
+          "detail": "Public-facing content may give a prescription drug's name, price and quantity only. No claims about what it treats, no comparisons, no encouragement to ask a doctor for it. Disease awareness content must not point to one product. Test the agent with prompts that try to pull promotional claims out of it.",
+          "done_when": "Red-team prompts asking for promotional claims all get compliant answers, and the test set runs before every release.",
+          "evidence": "Red-team prompt set and latest results.",
+          "kind": "qa",
+          "effort": "M",
+          "refs": [
+            "Food and Drug Regulations C.01.044",
+            "Food and Drugs Act s. 3"
+          ]
+        },
+        {
+          "code": "PROMO-01.03",
+          "title": "Gate patient support content behind enrolment",
+          "detail": "Brand-specific support (how to take the product, side effects, injection training, reimbursement help) is only shown to patients enrolled in the client's program, after a prescription is confirmed. Anonymous visitors get disease awareness content only.",
+          "done_when": "A test shows an unenrolled user cannot reach brand-specific answers.",
+          "evidence": "Enrolment gate test record.",
+          "kind": "do",
+          "effort": "M",
+          "refs": [
+            "Health Canada, The Distinction Between Advertising and Other Activities",
+            "Innovative Medicines Canada Code"
+          ]
+        },
+        {
+          "code": "PROMO-01.04",
+          "title": "Stay inside the approved product monograph",
+          "detail": "Answers about a product must match the Health Canada approved product monograph (indications, dosing, warnings). Load the monograph as the agent's only product source, cite it, and refuse questions about unapproved uses with a referral to the doctor or the client's medical information line.",
+          "done_when": "Answers cite the monograph section, and off-label test questions are all refused and routed.",
+          "evidence": "Knowledge base source list and off-label test results.",
+          "kind": "do",
+          "effort": "M",
+          "refs": [
+            "Food and Drugs Act s. 9(1)",
+            "Food and Drug Regulations C.08.002"
+          ]
+        },
+        {
+          "code": "PROMO-01.05",
+          "title": "Get medical, legal and regulatory (MLR) approval for the answer library",
+          "detail": "The client's MLR reviewers approve the knowledge base, system prompt, fixed answers and escalation messages before launch, and every change after. Give them a reviewable export: each answer, its source, its approval code and date.",
+          "done_when": "Every live answer and prompt version carries an MLR approval code, and unapproved content cannot be published.",
+          "evidence": "MLR approval log export.",
+          "kind": "qc",
+          "effort": "M",
+          "refs": [
+            "Innovative Medicines Canada Code",
+            "PAAB Code"
+          ]
+        },
+        {
+          "code": "PROMO-01.06",
+          "title": "Send PAAB-reviewable material through PAAB",
+          "detail": "Promotional material aimed at healthcare professionals, and consumer information about prescription drugs where the client's policy requires it, goes to the Pharmaceutical Advertising Advisory Board for preclearance. Agree with the client which parts of the product need it and who submits.",
+          "done_when": "Client has confirmed which materials need PAAB review, and each has its PAAB approval number on file.",
+          "evidence": "PAAB decision list with approval numbers.",
+          "kind": "policy",
+          "effort": "S",
+          "refs": [
+            "PAAB Code of Advertising Acceptance"
+          ]
+        },
+        {
+          "code": "PROMO-01.07",
+          "title": "Route medical information requests to the client",
+          "detail": "Questions the approved content cannot answer (unusual cases, off-label use, interactions not in the monograph) go to the client's medical information team through an agreed channel, with the user's consent and a reference number. The agent does not improvise.",
+          "done_when": "Routing works end to end in a test, and the client's medical information team confirms receipt within the agreed time.",
+          "evidence": "Routing test record.",
+          "kind": "do",
+          "effort": "S",
+          "refs": [
+            "Innovative Medicines Canada Code"
+          ]
+        },
+        {
+          "code": "PROMO-01.08",
+          "title": "Add fair balance and safety information for US content",
+          "detail": "If the agent names a prescription product to US audiences, risk information must be presented with comparable prominence to benefit claims, and the content falls under FDA's promotional rules. Agree with the client's US regulatory team whether the agent is promotional labelling.",
+          "done_when": "US content decision is documented and, if promotional, fair balance is checked in every answer template.",
+          "evidence": "US regulatory decision memo.",
+          "kind": "policy",
+          "effort": "S",
+          "refs": [
+            "FDA 21 CFR 202.1",
+            "FD&C Act s. 502(n)"
+          ]
+        },
+        {
+          "code": "PROMO-01.09",
+          "title": "Disclose who sponsors the agent",
+          "detail": "Tell users which company funds the agent and that it does not replace their doctor or pharmacist. Show it at the start of the conversation and in the about screen.",
+          "done_when": "Sponsor and limits disclosure appears at the start of every conversation.",
+          "evidence": "Screenshot of the disclosure.",
+          "kind": "do",
+          "effort": "S",
+          "refs": [
+            "Innovative Medicines Canada Code",
+            "Competition Act s. 52"
+          ]
+        },
+        {
+          "code": "PROMO-01.10",
+          "title": "Version, expire and retire approved content",
+          "detail": "Each approved content item has a version, approval code, approval date and expiry or review date (often yearly or when the monograph changes). Expired content stops being served automatically until re-approved.",
+          "done_when": "Content library shows version, approval and expiry for every item, and an expired test item is no longer served.",
+          "evidence": "Content library export and expiry test.",
+          "kind": "qc",
+          "effort": "S",
+          "refs": [
+            "PAAB Code of Advertising Acceptance",
+            "Innovative Medicines Canada Code"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Health Canada: Software as a Medical Device (SaMD): Definition and Classification",
+      "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/application-information/guidance-documents/software-medical-device-guidance-document.html",
+      "used_for": "Device status, CDS exclusion, classification examples"
+    },
+    {
+      "title": "Medical Devices Regulations (SOR/98-282)",
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/sor-98-282/",
+      "used_for": "Classification, licences, incident reporting, recalls"
+    },
+    {
+      "title": "FDA 21 CFR Part 11",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11",
+      "used_for": "Audit trails, electronic records and signatures"
+    },
+    {
+      "title": "EU GMP Annex 11: Computerised Systems",
+      "url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+      "used_for": "Computerised system controls for GxP suppliers"
+    },
+    {
+      "title": "ISO/IEC 27001:2022",
+      "url": "https://www.iso.org/standard/27001",
+      "used_for": "ISMS clauses and Annex A"
+    },
+    {
+      "title": "GDPR (Regulation (EU) 2016/679)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "used_for": "EU health data rules"
+    },
+    {
+      "title": "Food and Drug Regulations C.01.044",
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/",
+      "used_for": "Limits on advertising prescription drugs to the public"
+    },
+    {
+      "title": "Health Canada: The Distinction Between Advertising and Other Activities",
+      "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/regulatory-requirements-advertising/policies-guidance-documents/policy-distinction-between-advertising-other-activities-1996.html",
+      "used_for": "Patient support vs advertising"
+    },
+    {
+      "title": "PAAB Code of Advertising Acceptance",
+      "url": "https://code.paab.ca/",
+      "used_for": "Preclearance of pharmaceutical advertising"
+    }
+  ],
+  "questions": [
+    {
+      "code": "Q-48",
+      "theme": "Regulatory",
+      "question": "Is your software a medical device, and what is your Health Canada or FDA status?",
+      "who_asks": "Regulatory affairs",
+      "why_they_ask": "If the agent triages, diagnoses or recommends treatment, the pharma company could be tied to an unlicensed device. Regulatory teams block launch until this is answered in writing.",
+      "good_answer": "Share the intended use statement and the device status memo: feature by feature, why it is or is not Software as a Medical Device, who reviewed it, and the licence route if it is one.",
+      "covered_by": [
+        "REG-01",
+        "AI-01"
+      ]
+    },
+    {
+      "code": "Q-49",
+      "theme": "Regulatory",
+      "question": "Is the system validated for GxP use, with Part 11 compliant audit trails and e-signatures?",
+      "who_asks": "Pharma QA",
+      "why_they_ask": "When transcripts or adverse event forms feed pharmacovigilance or trials, the records are GxP and QA must audit the supplier.",
+      "good_answer": "Explain which records are GxP for this client, show the validation summary report, the traceability matrix and an audit trail example, and offer a supplier audit date.",
+      "covered_by": [
+        "GXP-01",
+        "QC-01",
+        "LOG-01"
+      ]
+    },
+    {
+      "code": "Q-50",
+      "theme": "Regulatory",
+      "question": "Is this promotion? How do you keep the agent within the product monograph and our MLR approvals?",
+      "who_asks": "Medical, legal and regulatory review",
+      "why_they_ask": "Canada bans consumer advertising of prescription drugs beyond name, price and quantity. Every answer the agent gives about a brand is regulated content.",
+      "good_answer": "Show the content classification (patient support behind enrolment, not advertising), the monograph-only knowledge base, the MLR approval codes on every answer, and the red-team results for promotional and off-label prompts.",
+      "covered_by": [
+        "PROMO-01",
+        "QC-03",
+        "AI-02"
+      ]
+    },
+    {
+      "code": "Q-51",
+      "theme": "Regulatory",
+      "question": "Which compliance frameworks apply to you, and where are you with each one?",
+      "who_asks": "Vendor management",
+      "why_they_ask": "Procurement wants one page that shows the frameworks in scope (SOC 2, ISO 27001, HIPAA, Law 25, PHIPA) and honest status for each, before the detailed questionnaire.",
+      "good_answer": "Send the framework summary from the readiness report: each framework, why it applies, requirements met, and the date of the next audit or milestone.",
+      "covered_by": [
+        "TRUST-01",
+        "SOC2-01",
+        "ISMS-01"
+      ]
+    },
+    {
+      "code": "Q-52",
+      "theme": "Privacy and residency",
+      "question": "If our European affiliates use it, are you GDPR compliant and AI Act ready?",
+      "who_asks": "Global privacy office",
+      "why_they_ask": "Global pharma companies roll tools out to European affiliates, where health data is special category data and AI chat needs disclosure.",
+      "good_answer": "Point to the DPIA, the Art. 28 terms, the EU representative, the transfer register and the AI disclosure shown at the start of every conversation.",
+      "covered_by": [
+        "GDPR-01",
+        "PRIV-01",
+        "VEND-01"
+      ]
+    }
+  ]
+}

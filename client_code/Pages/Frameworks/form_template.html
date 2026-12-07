@@ -1,0 +1,37 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap fw-page">
+      <div class="cs-head">
+        <div class="grow">
+          <anvil-component type="Label" name="title" prop:text="Frameworks" prop:role='["cs-title"]'></anvil-component>
+          <anvil-component type="Label" name="sub" prop:role='["cs-sub"]'></anvil-component>
+        </div>
+        <a class="ui-btn primary" href="#scope"><i class="ic ic-sliders"></i>Compliance profile</a>
+      </div>
+      <div class="sc-cta" anvil:name="cta">
+        <div>
+          <h2 class="cs-h3">Start with the compliance profile</h2>
+          <p>These suggestions only know your regions. Answer eight questions about your customers, product, data and AI to see what really applies.</p>
+        </div>
+        <a class="ui-btn primary" href="#scope">Answer the questions</a>
+      </div>
+      <anvil-component type="RepeatingPanel" name="flag_panel" prop:item_template="Clearstone.Items.FlagNote" prop:role='["sc-flags"]'></anvil-component>
+      <div class="cs-stats fw-stats">
+        <div class="cs-stat"><anvil-component type="Label" name="s_n" prop:role='["cs-big"]'></anvil-component><span>frameworks in scope</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_law" prop:role='["cs-big"]'></anvil-component><span>required by law</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_met" prop:role='["cs-big"]'></anvil-component><span>requirements met</span></div>
+        <div class="cs-stat"><anvil-component type="Label" name="s_ev" prop:role='["cs-big"]'></anvil-component><span>plan evidence behind them</span></div>
+      </div>
+      <section class="cs-panel cs-gap">
+        <div class="cs-panel-head"><h2 class="cs-h3">In your plan</h2><span class="fine">Open one to tick its requirements</span></div>
+        <anvil-component type="RepeatingPanel" name="in_panel" prop:item_template="Clearstone.Items.FrameworkCard" prop:role='["cs-rows"]'></anvil-component>
+        <div class="cs-empty" anvil:name="in_empty"><h3>No frameworks in your plan</h3><p>Answer the compliance profile, or add one from the list below.</p></div>
+      </section>
+      <section class="cs-panel cs-gap">
+        <div class="cs-panel-head"><h2 class="cs-h3">Not in your plan</h2><span class="fine">With the reason each one doesn't apply yet</span></div>
+        <anvil-component type="RepeatingPanel" name="out_panel" prop:item_template="Clearstone.Items.FrameworkCard" prop:role='["cs-rows"]'></anvil-component>
+      </section>
+      <p class="fw-disclaimer">Clearstone helps you prepare. It is not legal advice and does not certify anything: auditors, certification bodies and regulators do. Check the requirements that matter most with a qualified advisor.</p>
+    </div>
+  </anvil-block>
+</anvil-form>

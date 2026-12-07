@@ -1,0 +1,22 @@
+<div class="cs-item">
+<a class="fw-card" anvil:name="link" href="#frameworks">
+  <span class="fw-card-main">
+    <span class="fw-card-top">
+      <anvil-component type="Label" name="short" prop:role='["fw-card-short"]' bind:text="self.item['short']"></anvil-component>
+      <anvil-component type="Label" name="chip" prop:role='["cs-chip"]'></anvil-component>
+    </span>
+    <anvil-component type="Label" name="name" prop:role='["fine-print"]'></anvil-component>
+    <anvil-component type="Label" name="why" prop:role='["fw-card-why"]'></anvil-component>
+  </span>
+  <span class="fw-card-side">
+    <span class="fw-card-num">
+      <anvil-component type="Label" name="met" prop:role='["cs-num"]'></anvil-component>
+      <span class="fine">requirements met</span>
+    </span>
+    <span class="fw-card-meter">
+      <anvil-component type="Clearstone.Components.Meter" name="meter"></anvil-component>
+      <anvil-component type="Label" name="evidence" prop:role='["fine-print"]'></anvil-component>
+    </span>
+  </span>
+</a>
+</div>

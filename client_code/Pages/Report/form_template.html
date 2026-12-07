@@ -31,10 +31,10 @@
       <section class="cs-panel">
         <div class="cs-panel-head"><h2 class="cs-h2">Frameworks</h2></div>
         <div class="cs-panel-body">
-          <p class="cs-muted rp-intro">Progress on the checklists tagged with each framework. This shows preparation, not certification.</p>
-          <div class="rp-tr rp-fw rp-th" aria-hidden="true"><span>Framework</span><span>Checklists</span><span>Items</span><span>Done</span></div>
+          <p class="cs-muted rp-intro">The frameworks in this workspace's scope, chosen from its compliance profile. Requirements met are approved by someone with the approve right; plan evidence is the progress of the checklists behind them. This shows preparation, not certification.</p>
+          <div class="rp-tr rp-fw rp-th" aria-hidden="true"><span>Framework</span><span>Requirements</span><span>Plan evidence</span><span>Met</span></div>
           <anvil-component type="RepeatingPanel" name="fw_panel" prop:item_template="Clearstone.Items.ReportFramework" prop:role='["cs-rows", "rp-rows"]'></anvil-component>
-          <anvil-component type="Label" name="fw_empty" prop:role='["fine-print"]' prop:text="No framework has a checklist in scope yet."></anvil-component>
+          <anvil-component type="Label" name="fw_empty" prop:role='["fine-print"]' prop:text="No frameworks chosen yet. Answer the compliance profile to pick them."></anvil-component>
         </div>
       </section>
 
