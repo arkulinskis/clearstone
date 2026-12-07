@@ -31,7 +31,7 @@ my plan" saves the profile and the ticked frameworks and switches plan checklist
 
 **Frameworks (#frameworks, #framework/<key>):** 18 frameworks in `server_code/frameworks_data.py` (SOC 2, ISO 27001,
 HIPAA, PIPEDA, Law 25, PHIPA, medical device rules, ISO 13485, IEC 62304, GxP Part 11/Annex 11, pharmacovigilance,
-pharma content rules, AI management, OWASP LLM Top 10, GDPR, EU AI Act, WCAG 2.2, French language), 130 requirements
+pharma content rules, AI management, OWASP LLM Top 10, GDPR, EU AI Act, WCAG 2.2, French language), 126 requirements
 (SOC 2 CC1 to CC9, A1, C1, PI1, P; ISO 27001 clauses 4 to 10 and Annex A themes; HIPAA 164.308 to 164.316 ...). Each
 requirement shows the plan checklists that produce its evidence; an approver marks it met or not applicable (with a
 reason), independent of the checklists, like a sign-off. What it is, who asks, the proof a buyer gets, typical effort.
