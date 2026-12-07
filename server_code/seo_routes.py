@@ -16,8 +16,8 @@ except ImportError:  # seo.py imports this file outside Anvil to render previews
 SEO = {
  "name": "Clearstone",
  "title": "Clearstone: compliance and QA checklists for apps",
- "tagline": "Validate your app for enterprise buyers: SOC 2, HIPAA, Law 25, disaster recovery, QA and QC in one plan",
- "description": "A checklist plan from MVP to production: SOC 2, HIPAA, Quebec Law 25, disaster recovery, QA and QC, AI safety, with sign-offs and an audit log.",
+ "tagline": "Find out which compliance frameworks your health or AI app needs, then work the plan: SOC 2, ISO 27001, HIPAA, Law 25, medical device rules, QA and QC",
+ "description": "Answer eight questions to see which compliance frameworks your app needs (SOC 2, ISO 27001, HIPAA, Law 25, medical device rules), then work one plan.",
  "keywords": [
   "SOC 2 readiness checklist",
   "HIPAA compliance checklist for startups",
@@ -30,22 +30,28 @@ SEO = {
   "AI agent safety checklist",
   "MVP to production checklist",
   "maker checker approval software",
-  "audit log for compliance"
+  "audit log for compliance",
+  "which compliance frameworks apply to my app",
+  "medical device software (SaMD) checklist",
+  "21 CFR Part 11 checklist for SaaS vendors",
+  "ISO 27001 readiness checklist"
  ],
  "type": "Service",
  "category": "BusinessApplication",
  "audience": "Founders, CTOs and operations leads of software startups, especially health-AI and digital-health teams selling to pharma companies, hospitals and health charities",
  "about": [
-  "Clearstone is a compliance, QA and process workspace for software going from MVP to production. Its library holds six milestones (Foundations, Secure and recoverable, Quality system, Privacy and health data, AI agent safety, Audit and enterprise ready) and four per-client checklists (security questionnaire, contracts and legal, deployment and go-live, ongoing operations): 36 checklists and 406 concrete items, each with what to do, when it counts as done, the evidence to keep and references to SOC 2, HIPAA, Quebec Law 25, PIPEDA, PHIPA and other official sources.",
-  "Teams tick items, a second person with the approve right verifies them, and approvers sign off whole checklists. Every change goes into an audit log chained with SHA-256 hashes. A buyer question map links 47 questions pharma and hospital buyers ask, such as 'Is our data secure?' and 'What happens if you crash?', to the checklists that answer them, and a printable readiness report shows where the team stands. Clearstone is a structured plan, not legal advice or certification."
+  "Clearstone is a compliance, QA and process workspace for software going from MVP to production. A compliance profile of eight questions (who pays, who uses it, what it does, data, AI, regions, regulated pharma records, stage) suggests 18 frameworks by tier: required by law, your buyers will ask, recommended, or not needed now, each with the reasons. Frameworks include SOC 2, ISO/IEC 27001, HIPAA, PIPEDA, Quebec Law 25, Ontario PHIPA, medical device rules (Health Canada SaMD, FDA, EU MDR), ISO 13485, IEC 62304, 21 CFR Part 11 and EU Annex 11, pharmacovigilance, pharma advertising rules, NIST AI RMF and ISO/IEC 42001, the OWASP Top 10 for LLM applications, GDPR, the EU AI Act, WCAG 2.2 and the Charter of the French language.",
+  "The chosen frameworks scope one checklist plan: six milestones and four per-client checklists, 41 checklists and 459 concrete items, each with what to do, when it counts as done and the evidence to keep. Teams tick items, a second person verifies them, approvers sign off checklists and mark framework requirements met. Every change goes into an audit log chained with SHA-256 hashes. A buyer question map links 52 questions pharma and hospital buyers ask to the checklists that answer them. Clearstone is a structured plan, not legal advice or certification."
  ],
  "features": [
-  "36 checklists and 406 detailed items across security, disaster recovery, privacy, QA, QC, AI safety and audit readiness",
+  "Compliance profile: eight questions suggest the frameworks that apply, with the reasons, and flag medical device and drug advertising risks early",
+  "18 frameworks with requirements to tick, from SOC 2 and ISO 27001 to HIPAA, Law 25, Part 11 and medical device rules",
+  "41 checklists and 459 detailed items across security, disaster recovery, privacy, QA, QC, AI safety, pharma rules and audit readiness",
   "Maker-checker verification, checklist sign-offs and roles with a separate approve right",
   "Per-client checklists: security questionnaire, contracts, go-live plan and ongoing operations",
-  "Buyer question map: 47 real procurement questions linked to the work that answers them",
+  "Buyer question map: 52 procurement questions linked to the work that answers them",
   "Printable readiness report and a tamper-evident audit log with CSV export",
-  "Sample workspace to explore before starting your own"
+  "A worked example to explore: Medical Advisor, an AI patient-support avatar for pharma"
  ],
  "faq": [
   [
@@ -65,8 +71,8 @@ SEO = {
    "Small software teams with a working product and their first enterprise, pharma or hospital buyers asking hard questions about security, recovery and quality."
   ]
  ],
- "site": "",
- "updated": "2026-12-03",
+ "site": "https://clearstone.anvil.app",
+ "updated": "2026-12-07",
  "icon": "icon-512.png",
  "colors": {
   "bg": "#f4f3ef",
