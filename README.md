@@ -8,7 +8,7 @@ tamper-evident audit log. First audience: health-AI teams selling to pharma and 
 Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
 
 - **App repo:** github.com/arkulinskis/clearstone (branch `master`). Anvil pulls `master`.
-- **Live:** https://clearstone.anvil.app (Anvil editor: https://anvil.works/build/apps/UXWJASVPRTHHO2V2)
+- **Live:** https://appclearstone.com (Anvil editor: https://anvil.works/build/apps/UXWJASVPRTHHO2V2)
 
 ## What it does
 

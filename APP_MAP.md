@@ -6,7 +6,7 @@
 around them with an offset instead of whole files.
 
 **What it is:** Answer eight questions to see which compliance frameworks your app needs (SOC 2, ISO 27001, HIPAA, Law 25, medical device rules), then work one plan.
-**Live:** https://clearstone.anvil.app · **Repo:** github.com/arkulinskis/clearstone · **Layout:** native Anvil Forms · **Deploy:** master
+**Live:** https://appclearstone.com · **Repo:** github.com/arkulinskis/clearstone · **Layout:** native Anvil Forms · **Deploy:** master
 **Guide** (workflow, design rules, product knowledge): `.claude/skills/clearstone/SKILL.md`
 
 ## How to change it

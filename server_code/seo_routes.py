@@ -71,7 +71,7 @@ SEO = {
    "Small software teams with a working product and their first enterprise, pharma or hospital buyers asking hard questions about security, recovery and quality."
   ]
  ],
- "site": "https://clearstone.anvil.app",
+ "site": "https://appclearstone.com",
  "updated": "2026-12-07",
  "icon": "icon-512.png",
  "colors": {

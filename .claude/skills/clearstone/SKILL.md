@@ -13,7 +13,7 @@ Audit, Workspaces (Start), Landing (the startup website).
 
 **Where it lives:**
 - Folder `C:\Users\arkvi\Documents\CLAUDE\clearstone\` = the git clone of **github.com/arkulinskis/clearstone**, branch `master`.
-  "git" layout: the folder *is* the Anvil app. Anvil pulls master; pushing is the deploy. Live: https://clearstone.anvil.app
+  "git" layout: the folder *is* the Anvil app. Anvil pulls master; pushing is the deploy. Live: https://appclearstone.com
   (editor https://anvil.works/build/apps/UXWJASVPRTHHO2V2).
 - Made from `C:\Users\arkvi\Documents\CLAUDE\APP_MAKER\template-forms` (native Anvil Forms, Nov 2026). Anvil's own agent
   skills describe the same model: `client-forms`, `data-models`, `server-code`, `client-modules`, `anvil-yaml`
