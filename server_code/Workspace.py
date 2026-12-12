@@ -96,7 +96,8 @@ def audit_key():
     try:
         import anvil.secrets
         k = anvil.secrets.get_secret("audit_key")
-    except Exception:
+    except Exception as e:  # not set: plain SHA-256. Printed: a read error here downgrades signing / fails verify
+        print("audit_key not read: %r" % (e,))
         k = None
     return (k or "").encode("utf-8") or None
 
