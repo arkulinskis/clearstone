@@ -1,24 +1,24 @@
 /* cs.css: Clearstone's shared pieces (Operate screens). Page-specific CSS lives in cs-<area>.css.
-   Quarry Ledger: hairlines over boxes, mono for codes and numbers, a brass stamp for sign-offs. */
+   Functional Minimalism: white panels with 1 px hairlines, Inter throughout, blue pill chips, one blue action. */
 
-/* page heads in the app: serif title, quiet sub line */
+/* page heads in the app: bold sans title, quiet sub line */
 .cs-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-5); }
 .cs-head .grow { min-width: 0; flex: 1 1 320px; }
-.anvil-role-cs-title { font: 400 clamp(2rem, 4vw, 2.75rem)/1.05 var(--font-display); color: var(--c-ink); letter-spacing: -.01em; margin: 0; overflow-wrap: anywhere; }
+.anvil-role-cs-title { font: 600 clamp(2rem, 4vw, 2.75rem)/1.05 var(--font-display); color: var(--c-ink); letter-spacing: -.03em; margin: 0; overflow-wrap: anywhere; }
 .anvil-role-cs-sub, .cs-sub { color: var(--c-muted); margin: 6px 0 0; max-width: var(--measure); }
 .cs-crumb { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: .9rem; color: var(--c-muted); margin-bottom: var(--sp-2); }
 .cs-crumb a { color: var(--c-muted); text-decoration: none; display: inline-block; padding: 3px 0; }
 .cs-crumb a:hover { color: var(--c-ink); text-decoration: underline; }
-.ui h2.cs-h2, .anvil-role-cs-h2 { font: 400 1.6rem/1.15 var(--font-display); color: var(--c-ink); margin: 0 0 var(--sp-3); }
+.ui h2.cs-h2, .anvil-role-cs-h2 { font: 600 1.6rem/1.15 var(--font-display); color: var(--c-ink); margin: 0 0 var(--sp-3); }
 .ui h3.cs-h3, .anvil-role-cs-h3 { font: 600 1rem/1.3 var(--font-body); color: var(--c-ink); margin: 0; }
 
 /* codes, numbers */
-.cs-code, .anvil-role-cs-code { font: 500 .8rem/1.2 var(--font-mono); color: var(--c-muted); letter-spacing: .01em; white-space: nowrap; }
-.cs-num, .anvil-role-cs-num { font: 500 1rem/1.1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--c-ink); }
-.anvil-role-cs-big { font: 400 3rem/1 var(--font-display); color: var(--c-ink); font-variant-numeric: lining-nums tabular-nums; }
+.cs-code, .anvil-role-cs-code { font: 600 .78rem/1.2 var(--font-mono); color: var(--c-muted); letter-spacing: 0; white-space: nowrap; }
+.cs-num, .anvil-role-cs-num { font: 600 1rem/1.1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--c-ink); }
+.anvil-role-cs-big { font: 600 3rem/1 var(--font-display); color: var(--c-ink); font-variant-numeric: lining-nums tabular-nums; }
 
-/* panels: hairline ledger sections instead of floating cards */
-.cs-panel { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius); }
+/* panels: white list panels with a hairline border */
+.cs-panel { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius-lg); overflow: clip; }
 .cs-panel-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--c-line); flex-wrap: wrap; }
 .cs-panel-body { padding: var(--sp-4) var(--sp-5); }
 .cs-panel + .cs-panel, .cs-gap { margin-top: var(--sp-5); }
@@ -29,11 +29,11 @@
 .cs-meter { position: relative; height: 6px; border-radius: 3px; background: var(--c-surface-2); overflow: hidden; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-line) 70%, transparent); }
 .cs-meter-fill { position: absolute; inset: 0; background: var(--c-brand); border-radius: 3px; transform-origin: left center; transform: scaleX(0); transition: transform var(--dur-slow) var(--ease-out); }
 .cs-meter.t-good .cs-meter-fill { background: var(--c-good); }
-.cs-meter.t-warn .cs-meter-fill { background: var(--c-accent); }
+.cs-meter.t-warn .cs-meter-fill { background: var(--c-warn); }
 .cs-meter.t-stone .cs-meter-fill { background: var(--c-stone-2); }
 
 /* status chips (Labels with role cs-chip + one of cs-ok / cs-part / cs-open / cs-na) */
-.anvil-role-cs-chip, .cs-chip { display: inline-flex; align-items: center; gap: 6px; font: 600 .78rem/1.2 var(--font-body); padding: 4px 9px; border-radius: 3px;
+.anvil-role-cs-chip, .cs-chip { display: inline-flex; align-items: center; gap: 6px; font: 600 .78rem/1.2 var(--font-body); padding: 4px 10px; border-radius: 999px;
   border: 1px solid var(--c-line); color: var(--c-muted); background: var(--c-surface); white-space: nowrap; }
 .anvil-role-cs-chip.anvil-role-cs-ok, .cs-chip.ok { color: var(--c-good); border-color: color-mix(in srgb, var(--c-good) 35%, transparent); background: var(--c-good-soft); }
 .anvil-role-cs-chip.anvil-role-cs-part, .cs-chip.part { color: var(--c-warn); border-color: color-mix(in srgb, var(--c-warn) 30%, transparent); background: var(--c-warn-soft); }
@@ -41,13 +41,13 @@
 .anvil-role-cs-chip.anvil-role-cs-na, .cs-chip.na { color: var(--c-faint); border-style: dashed; }
 .anvil-role-cs-chip.anvil-role-cs-kind { font-family: var(--font-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; font-size: .72rem; }
 
-/* the sign-off stamp: brass, engraved, slightly rotated */
-.anvil-role-cs-stamp, .cs-stamp { display: inline-flex; align-items: center; gap: 8px; font: 600 .78rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .08em;
-  color: var(--c-accent-ink); border: 1.5px solid var(--c-accent); border-radius: 3px; padding: 5px 10px; transform: rotate(-1.5deg);
-  background: color-mix(in srgb, var(--c-accent) 10%, var(--c-surface)); }
+/* the sign-off badge: a blue pill with a check, no rotation */
+.anvil-role-cs-stamp, .cs-stamp { display: inline-flex; align-items: center; gap: 8px; font: 600 .78rem/1.2 var(--font-body); letter-spacing: 0;
+  color: var(--c-accent-ink); border: 0; border-radius: 999px; padding: 6px 12px;
+  background: var(--c-brand-soft); }
 
 /* stat line: number + label, ruled */
-.cs-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid var(--c-line); border-radius: var(--radius); background: var(--c-surface); }
+.cs-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid var(--c-line); border-radius: var(--radius-lg); background: var(--c-surface); }
 .cs-stat { padding: var(--sp-4) var(--sp-5); display: grid; gap: 4px; }
 .cs-stat + .cs-stat { border-left: 1px solid var(--c-line); }
 .cs-stat > span { color: var(--c-muted); font-size: .9rem; }
@@ -61,20 +61,20 @@
 
 /* filter row of toggle buttons (Buttons with role cs-filt, + cs-on when chosen) */
 .cs-filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: var(--sp-4); }
-.anvil-role-cs-filt > button { font: 500 .85rem/1 var(--font-body); margin: 0; padding: 9px 12px; min-height: 36px; border-radius: 3px; border: 1px solid var(--c-line);
+.anvil-role-cs-filt > button { font: 500 .85rem/1 var(--font-body); margin: 0; padding: 9px 14px; min-height: 36px; border-radius: 999px; border: 1px solid var(--c-line);
   background: var(--c-surface); color: var(--c-muted); cursor: pointer; box-shadow: none;
   transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease; }
-.anvil-role-cs-filt > button:hover { color: var(--c-ink); border-color: var(--c-stone-2); }
-.anvil-role-cs-filt.anvil-role-cs-on > button { background: var(--c-ink); color: var(--c-bg); border-color: var(--c-ink); }
+.anvil-role-cs-filt > button:hover { color: var(--c-accent-ink); border-color: var(--c-brand); }
+.anvil-role-cs-filt.anvil-role-cs-on > button { background: var(--c-brand-soft); color: var(--c-accent-ink); border-color: var(--c-brand); }
 
 /* header menu: the workspace line */
 .anvil-role-menu-ws { color: var(--c-brand); font-size: .85rem; font-weight: 600; margin-top: 4px; }
 
-/* buttons in this direction: square-ish, not pills */
+/* buttons: 8 px corners; nav and segments 6 px */
 :is(.ui-btn, .anvil-role-btn > button, a.anvil-role-btn) { border-radius: var(--radius); }
 .ui-nav a, .ui-seg, .ui-seg button { border-radius: var(--radius-sm); }
-.ui-brand { font: 400 1.45rem/1 var(--font-display) !important; letter-spacing: 0; }
-.ui-brand img { border-radius: 7px; }
+.ui-brand { font: 600 1.06rem/1 var(--font-display) !important; letter-spacing: -.01em; }
+.ui-brand img { border-radius: 6px; }
 .anvil-role-avatar > button { border-radius: var(--radius); }
 
 /* plain text links that sit in running copy */

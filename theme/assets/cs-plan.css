@@ -7,8 +7,9 @@
 .anvil-role-pl-mss > div { display: grid; gap: var(--sp-6); }
 .pl-ms { scroll-margin-top: calc(var(--header-h) + 16px); }
 .pl-ms-head { display: grid; grid-template-columns: 64px minmax(0, 1fr) 220px; gap: var(--sp-4); align-items: start;
-  padding-bottom: var(--sp-4); border-bottom: 2px solid var(--c-ink); margin-bottom: 0; }
-.anvil-role-pl-ms-key { font: 400 2.6rem/1 var(--font-display); color: var(--c-brand); }
+  padding-bottom: var(--sp-4); border-bottom: 1px solid var(--c-line); margin-bottom: 0; }
+.anvil-role-pl-ms-key { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 10px; background: var(--c-brand-soft);
+  font: 700 1.05rem/1 var(--font-display); color: var(--c-accent-ink); letter-spacing: -.01em; }
 .anvil-role-pl-ms-answers { font-size: .9rem; color: var(--c-muted); margin-top: 6px; font-style: italic; }
 .pl-ms-roll { display: grid; gap: 6px; justify-items: end; text-align: right; }
 .pl-ms-roll .cs-meter-wrap { width: 100%; }
@@ -29,9 +30,9 @@
 /* ---------- overview */
 .hm-page .cs-head { margin-bottom: var(--sp-4); }
 .anvil-role-hm-bigs > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); margin-bottom: var(--sp-3); }
-.hm-bq { background: var(--c-surface); border: 1px solid var(--c-line); border-top: 3px solid var(--c-brand); border-radius: var(--radius); padding: var(--sp-5); display: grid; gap: 10px; align-content: start; }
+.hm-bq { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius-lg); padding: var(--sp-5); display: grid; gap: 10px; align-content: start; }
 .hm-bq-head { display: flex; justify-content: space-between; gap: var(--sp-3); align-items: flex-start; }
-.anvil-role-hm-bq-q { font: 400 1.55rem/1.15 var(--font-display); color: var(--c-ink); }
+.anvil-role-hm-bq-q { font: 600 1.55rem/1.15 var(--font-display); color: var(--c-ink); }
 .anvil-role-hm-bq-lists > div { display: grid; }
 .hm-mini { display: grid; grid-template-columns: 74px minmax(0, 1fr) 48px; gap: 8px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--c-line);
   text-decoration: none; color: var(--c-ink) !important; font-size: .93rem; }
@@ -62,7 +63,7 @@
 .ck-mainhead { grid-column: 1; }
 .ck-side { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(var(--header-h) + 16px); }
 .ck-items { grid-column: 1; min-width: 0; }
-.anvil-role-ck-code { display: block; margin-bottom: 6px; font-size: .85rem; color: var(--c-brand); }
+.anvil-role-ck-code { display: inline-block; margin-bottom: 8px; font-size: .78rem; color: var(--c-accent-ink); background: var(--c-brand-soft); border-radius: 6px; padding: 5px 8px; }
 .anvil-role-ck-fw { margin-top: 8px; }
 .ck-side .cs-panel-body { display: grid; gap: var(--sp-4); }
 .ck-side h2.cs-h3 { margin-bottom: 4px; }
@@ -102,8 +103,8 @@
 .it-actions { gap: 8px; }
 .anvil-role-it-rule { font-style: italic; }
 
-/* the tick: a square ledger box, green when ticked, double-ruled when verified */
-.anvil-role-cs-tick > button { width: 34px; height: 34px; min-height: 34px; margin: 2px 0 0; padding: 0; border-radius: 4px; border: 1.5px solid var(--c-stone-2);
+/* the tick: a round check circle, blue when ticked, ringed when verified */
+.anvil-role-cs-tick > button { width: 34px; height: 34px; min-height: 34px; margin: 2px 0 0; padding: 0; border-radius: 50%; border: 1.5px solid var(--c-stone-2);
   background: var(--c-surface); cursor: pointer; position: relative; box-shadow: none;
   transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-press) var(--ease-out); }
 .anvil-role-cs-tick > button:hover:not(:disabled) { border-color: var(--c-brand); }
@@ -112,7 +113,7 @@
 .anvil-role-cs-tick.anvil-role-cs-tick-on > button { background: var(--c-brand); border-color: var(--c-brand); }
 .anvil-role-cs-tick.anvil-role-cs-tick-on > button::after { content: ""; position: absolute; left: 11px; top: 6px; width: 8px; height: 15px;
   border: solid var(--c-brand-ink); border-width: 0 3px 3px 0; transform: rotate(45deg); }
-.anvil-role-cs-tick.anvil-role-cs-tick-ver > button { box-shadow: 0 0 0 3px var(--c-surface), 0 0 0 4.5px var(--c-accent); }
+.anvil-role-cs-tick.anvil-role-cs-tick-ver > button { box-shadow: 0 0 0 3px var(--c-surface), 0 0 0 4.5px var(--c-brand); }
 .anvil-role-cs-tick.anvil-role-cs-tick-na > button { border-style: dashed; background: var(--c-surface-2); }
 .anvil-role-cs-tick.anvil-role-cs-tick-na > button::after { content: ""; position: absolute; left: 8px; right: 8px; top: 15px; height: 2px; background: var(--c-faint); }
 @media (pointer: coarse) { .anvil-role-cs-tick > button { width: 44px; height: 44px; } .anvil-role-cs-tick.anvil-role-cs-tick-on > button::after { left: 15px; top: 9px; width: 10px; height: 18px; } }
@@ -126,7 +127,7 @@
   .pl-ms-head { grid-template-columns: 48px minmax(0, 1fr); }
   .pl-ms-roll { grid-column: 1 / -1; justify-items: stretch; text-align: left; grid-template-columns: auto 1fr; align-items: center; gap: 4px 12px; }
   .pl-ms-roll .anvil-role-fine-print { grid-column: 1 / -1; }
-  .anvil-role-pl-ms-key { font-size: 2rem; }
+  .anvil-role-pl-ms-key { width: 44px; height: 44px; font-size: .95rem; }
   .pl-row { grid-template-columns: 1fr; gap: 8px; }
   .pl-row-side { justify-content: space-between; }
   .pl-row-meter { grid-template-columns: 100px 40px; }

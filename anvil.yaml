@@ -986,8 +986,8 @@ native_deps:
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link id="ui-favicon" rel="icon" type="image/svg+xml" href="_/theme/icon.svg?v=ad7484ada4">
-    <link rel="apple-touch-icon" href="_/theme/icon-180.png?v=685541cb80">
+    <link id="ui-favicon" rel="icon" type="image/svg+xml" href="_/theme/icon.svg?v=92fa88e4b6">
+    <link rel="apple-touch-icon" href="_/theme/icon-180.png?v=21bab085c5">
     <script>
     /* Keep our tab icon: Anvil adds its own <link rel="icon">, so drop any other icon link. */
     (function () {
@@ -1005,11 +1005,11 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="hn2avm9" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=086dd0d191">
-    <link rel="stylesheet" href="_/theme/app.css?v=6766c5aea4">
-    <link rel="stylesheet" href="_/theme/cs.css?v=8cd357f5cb">
-    <link rel="stylesheet" href="_/theme/cs-plan.css?v=5ba6dce240">
-    <link rel="stylesheet" href="_/theme/cs-landing.css?v=3a35fadc01">
-    <link rel="stylesheet" href="_/theme/cs-pages.css?v=642a9d129f">
+    <link rel="stylesheet" href="_/theme/app.css?v=a18804ad81">
+    <link rel="stylesheet" href="_/theme/cs.css?v=9d5e1a613e">
+    <link rel="stylesheet" href="_/theme/cs-plan.css?v=88a8dcc284">
+    <link rel="stylesheet" href="_/theme/cs-landing.css?v=d7e2727822">
+    <link rel="stylesheet" href="_/theme/cs-pages.css?v=53d992da48">
     <script src="_/theme/app-kit.js?v=78201cab5f"></script>
 package_name: Clearstone
 runtime_options:

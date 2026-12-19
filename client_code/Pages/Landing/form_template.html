@@ -1,10 +1,12 @@
 <anvil-form layout="Clearstone.Layouts.Shell">
   <anvil-block slot="content">
-    <div class="page-landing ln-page">
+    <div class="page-landing ln-page lpc-root">
       <!-- Tests and hero shots look for .lp-hero and the #auth/signup link inside it. -->
       <section class="lp-hero ln-hero">
         <div class="ui-wrap">
           <div class="ln-hero-copy">
+            <!-- design-ok: kicker-eyebrow: the approved Functional Minimalism design labels each section -->
+            <p class="lpc-eyebrow"><i class="ic ic-shield"></i>Compliance checklists for health-AI teams</p>
             <h1>From MVP to <em>signed off</em></h1>
             <p class="lp-lead">Clearstone is the plan that takes a health-AI app from working demo to something a hospital or
               pharma buyer will sign for: compliance, security and recovery, QA and QC, and process, as checklists with
@@ -24,17 +26,31 @@
             </div>
           </div>
 
-          <figure class="ln-quarry" aria-label="Six milestones stacked like stone slabs, the top one stamped signed off">
+          <figure class="ln-quarry" aria-label="Example readiness plan: six milestones as a checklist, the first one signed off">
+            <div class="lpc-panel-top">
+              <div><b>Readiness plan</b><small>Example workspace</small></div>
+              <span class="lpc-tag">Sample progress</span>
+            </div>
+            <div class="lpc-ring-row">
+              <div class="lpc-ring" aria-hidden="true">
+                <svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="44" fill="none" stroke="#DDE6F3" stroke-width="10"/>
+                  <circle class="lpc-arc" cx="56" cy="56" r="44" fill="none" stroke="#2563EB" stroke-width="10" stroke-linecap="round"
+                    stroke-dasharray="276.5" stroke-dashoffset="118.5"/></svg>
+                <div class="lpc-ring-n"><strong>4/7</strong><span>signed off</span></div>
+              </div>
+              <div class="lpc-ring-txt"><b>M2 Secure and recoverable</b>
+                <p>Each checklist is ticked, verified by a second person, then signed off.</p></div>
+            </div>
             <ol class="ln-slabs">
-              <li class="ln-slab ln-s6"><b>M6</b><span>Audit and enterprise ready</span><small>4 checklists</small>
+              <li class="ln-slab ln-s1 lpc-done"><b>M1</b><span>Foundations</span><small>5 checklists</small>
                 <span class="ln-stamp" aria-hidden="true"><i class="ic ic-stamp"></i>Signed off</span></li>
-              <li class="ln-slab ln-s5"><b>M5</b><span>AI agent safety</span><small>4 checklists</small></li>
-              <li class="ln-slab ln-s4"><b>M4</b><span>Privacy and health data</span><small>5 checklists</small></li>
+              <li class="ln-slab ln-s2 lpc-half"><b>M2</b><span>Secure and recoverable</span><small>7 checklists</small></li>
               <li class="ln-slab ln-s3"><b>M3</b><span>Quality system</span><small>7 checklists</small></li>
-              <li class="ln-slab ln-s2"><b>M2</b><span>Secure and recoverable</span><small>7 checklists</small></li>
-              <li class="ln-slab ln-s1"><b>M1</b><span>Foundations</span><small>5 checklists</small></li>
+              <li class="ln-slab ln-s4"><b>M4</b><span>Privacy, health and pharma rules</span><small>8 checklists</small></li>
+              <li class="ln-slab ln-s5"><b>M5</b><span>AI agent safety</span><small>4 checklists</small></li>
+              <li class="ln-slab ln-s6"><b>M6</b><span>Audit and enterprise ready</span><small>4 checklists</small></li>
             </ol>
-            <figcaption class="ln-ground">Each milestone rests on the one below it.</figcaption>
+            <figcaption class="ln-ground"><span>Each milestone rests on the one below it.</span><i class="ic ic-chevron" aria-hidden="true"></i></figcaption>
           </figure>
         </div>
       </section>
@@ -42,6 +58,8 @@
       <section class="lp-section ln-asks" id="asks">
         <div class="ui-wrap">
           <div class="ln-head">
+            <!-- design-ok: kicker-eyebrow: the approved Functional Minimalism design labels each section -->
+            <span class="lpc-kicker">Buyer review</span>
             <h2>The two questions every buyer asks</h2>
             <p>A hospital's privacy office or a pharma brand's vendor review always gets to these. Here is what your team
               has to have done before you can answer them with dates and evidence instead of promises.</p>
@@ -83,11 +101,16 @@
       <section class="lp-section ln-inside" id="inside">
         <div class="ui-wrap">
           <div class="ln-head">
-            <h2>What's inside</h2>
-            <div class="ln-head-p"><anvil-component type="Label" name="cl_count" prop:text="41" prop:role='["ln-n"]'></anvil-component> checklists,
-              <anvil-component type="Label" name="it_count" prop:text="459" prop:role='["ln-n"]'></anvil-component> items and
-              <anvil-component type="Label" name="src_count" prop:text="66" prop:role='["ln-n"]'></anvil-component>
-              sources, in six milestones you work through in order, plus a pack you copy for every client.</div>
+            <!-- design-ok: kicker-eyebrow: the approved Functional Minimalism design labels each section -->
+            <span class="lpc-kicker">The plan</span>
+            <h2>What's inside the plan</h2>
+            <p>Six milestones you work through in order, plus a pack you copy for every client.</p>
+          </div>
+          <div class="ln-head-p lpc-card lpc-stats">
+            <div class="lpc-stat"><anvil-component type="Label" name="cl_count" prop:text="41" prop:role='["ln-n"]'></anvil-component><span>checklists</span></div>
+            <div class="lpc-stat"><anvil-component type="Label" name="it_count" prop:text="459" prop:role='["ln-n"]'></anvil-component><span>items</span></div>
+            <div class="lpc-stat"><anvil-component type="Label" name="src_count" prop:text="66" prop:role='["ln-n"]'></anvil-component><span>sources</span></div>
+            <div class="lpc-stat"><span class="anvil-role-ln-n">6</span><span>milestones, plus a per-client pack</span></div>
           </div>
           <ol class="ln-ledger">
             <li class="ln-row">
@@ -158,6 +181,8 @@
       <section class="lp-section ln-qaqc">
         <div class="ui-wrap ln-split">
           <div>
+            <!-- design-ok: kicker-eyebrow: the approved Functional Minimalism design labels each section -->
+            <span class="lpc-kicker">Quality</span>
             <h2>QA and QC are two different jobs</h2>
             <p>Most early teams test as they build and call it done. Buyers in health care ask who checked the work, and
               that has to be someone other than the person who did it.</p>
@@ -174,6 +199,8 @@
       <section class="lp-section ln-trust">
         <div class="ui-wrap ln-split">
           <div>
+            <!-- design-ok: kicker-eyebrow: the approved Functional Minimalism design labels each section -->
+            <span class="lpc-kicker">Access and audit</span>
             <h2>Who can do what, and a record that shows any edit</h2>
             <p>Four roles: owners, admins, contributors and viewers. The right to approve is granted separately, so you choose
               who can verify items and sign off. Taking it away never rewrites past sign-offs.</p>
@@ -183,6 +210,7 @@
               Export it as CSV for your auditor.</p>
           </div>
           <div class="ln-log" role="img" aria-label="Example audit log: three entries, each hash linked to the previous one">
+            <div class="lpc-log-head" aria-hidden="true"><span>Entry</span><span>Action</span><span>Fingerprint</span></div>
             <div class="ln-log-row"><span class="ln-seq">#212</span><span class="ln-act">Ticked BCK-01.4 Restore test done</span><span class="ln-hash">prev 9f2c41e0 &#8594; a71d03b8</span></div>
             <div class="ln-log-row"><span class="ln-seq">#213</span><span class="ln-act">Verified BCK-01.4</span><span class="ln-hash">prev a71d03b8 &#8594; 4be8c95f</span></div>
             <div class="ln-log-row"><span class="ln-seq">#214</span><span class="ln-act">Signed off BCK-01</span><span class="ln-hash">prev 4be8c95f &#8594; e06a2d17</span></div>
@@ -192,7 +220,7 @@
       </section>
 
       <section class="lp-section" id="faq">
-        <div class="ui-wrap">
+        <div class="ui-wrap lpc-faq-grid">
           <div class="ln-head"><h2>Questions</h2></div>
           <div class="lp-faq">
             <details><summary>Is it free?</summary><p>Yes, Clearstone is free during early access. If that changes, you'll hear

@@ -27,7 +27,7 @@
 .cl-card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .cl-name { flex: 1 1 180px; min-width: 0; color: var(--c-ink); text-decoration: none; padding: 4px 0; }
 .cl-name:hover { text-decoration: underline; text-underline-offset: 4px; }
-.anvil-role-cl-name-text { font: 400 1.5rem/1.3 var(--font-display); overflow-wrap: anywhere; }
+.anvil-role-cl-name-text { font: 600 1.5rem/1.3 var(--font-display); overflow-wrap: anywhere; }
 .cl-golive, .cl-countdown { display: flex; align-items: center; gap: 8px; color: var(--c-muted); margin-top: 6px; font-size: .95rem; }
 .cl-countdown { color: var(--c-ink); margin-top: var(--sp-3); }
 .cl-ready { margin-top: var(--sp-4); display: grid; gap: 6px; }
@@ -42,7 +42,7 @@
 .anvil-role-cl-contact { color: var(--c-muted); overflow-wrap: anywhere; }
 .cl-panel-intro { margin: 0 0 var(--sp-2); max-width: var(--measure); }
 .anvil-role-cl-notes { white-space: pre-wrap; overflow-wrap: anywhere; max-width: var(--measure); }
-.cl-missing-h { font: 400 1.6rem/1.2 var(--font-display); color: var(--c-ink); margin: 0 0 8px; }
+.cl-missing-h { font: 600 1.6rem/1.2 var(--font-display); color: var(--c-ink); margin: 0 0 8px; }
 .cl-dialog .anvil-role-cs-h2 { margin-bottom: 4px; }
 .cl-dialog-fields { margin-top: var(--sp-4); }
 .cl-dialog-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
@@ -58,7 +58,7 @@
 .anvil-role-qu-list > div { display: grid; gap: var(--sp-3); }
 .qu-row { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius); padding: var(--sp-4) var(--sp-5); }
 .qu-row.qu-big { border-color: color-mix(in srgb, var(--c-brand) 45%, var(--c-line)); box-shadow: inset 4px 0 0 var(--c-brand); }
-.qu-row.qu-big .anvil-role-qu-q { font: 400 1.65rem/1.25 var(--font-display); }
+.qu-row.qu-big .anvil-role-qu-q { font: 600 1.65rem/1.25 var(--font-display); }
 .qu-top { display: flex; gap: var(--sp-4); align-items: flex-start; justify-content: space-between; cursor: pointer; margin-bottom: var(--sp-3); }
 .qu-top-main { min-width: 0; flex: 1; }
 .qu-top-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; }
@@ -214,7 +214,7 @@
 .anvil-role-sc-flag-title { font-weight: 600; color: var(--c-ink); }
 .anvil-role-sc-flag-text { color: var(--c-ink); font-size: .93rem; }
 .anvil-role-sc-sugs > div { display: grid; }
-.anvil-role-sc-tier { font: 400 1.25rem/1.2 var(--font-display); color: var(--c-ink); padding: var(--sp-4) 0 6px; border-bottom: 2px solid var(--c-ink); }
+.anvil-role-sc-tier { font: 600 1.25rem/1.2 var(--font-display); color: var(--c-ink); padding: var(--sp-4) 0 6px; border-bottom: 1px solid var(--c-line); }
 .anvil-role-sc-tier.anvil-role-sc-tier-later { color: var(--c-muted); border-bottom-color: var(--c-line); }
 .sc-sug { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--c-line); }
 .sc-sug:not(.on) .anvil-role-sc-sug-name { color: var(--c-muted); }
@@ -227,7 +227,7 @@
 .anvil-role-sc-plan-line { font-weight: 600; color: var(--c-ink); }
 .sc-apply-row { margin-top: var(--sp-3); gap: var(--sp-3); align-items: center; }
 .sc-cta { display: flex; gap: var(--sp-4); align-items: center; justify-content: space-between; flex-wrap: wrap; padding: var(--sp-4) var(--sp-5);
-  background: var(--c-surface); border: 1px solid var(--c-line); border-top: 3px solid var(--c-brand); border-radius: var(--radius); }
+  background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius-lg); }
 .sc-cta p { margin: 4px 0 0; color: var(--c-muted); max-width: 70ch; }
 .fw-stats { margin: var(--sp-4) 0; }
 .fw-card { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-4); align-items: center; padding: 14px var(--sp-5);
@@ -236,13 +236,13 @@
 .fw-card.out .anvil-role-fw-card-short { color: var(--c-muted); }
 .fw-card-main { min-width: 0; display: grid; gap: 2px; }
 .fw-card-top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.anvil-role-fw-card-short { font: 400 1.35rem/1.15 var(--font-display); color: var(--c-ink); }
+.anvil-role-fw-card-short { font: 600 1.35rem/1.15 var(--font-display); color: var(--c-ink); }
 .anvil-role-fw-card-why { color: var(--c-muted); font-size: .92rem; text-wrap: pretty; }
 .fw-card-side { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: var(--sp-3); align-items: center; }
 .fw-card-num { display: grid; gap: 0; }
 .fw-card-num .fine { font-size: .75rem; line-height: 1.2; }
 .fw-card-meter { display: grid; gap: 4px; }
-.fw-why { padding: var(--sp-4) var(--sp-5); border: 1px solid var(--c-line); border-top: 3px solid var(--c-accent); border-radius: var(--radius); background: var(--c-surface); margin-bottom: var(--sp-4); }
+.fw-why { padding: var(--sp-4) var(--sp-5); border: 1px solid var(--c-line); border-radius: var(--radius-lg); background: var(--c-surface); margin-bottom: var(--sp-4); }
 .anvil-role-fw-why-text { margin-top: 4px; max-width: var(--measure); color: var(--c-ink); }
 .fw-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-5); }
 .fw-facts .cs-h3 { margin-bottom: 4px; }
@@ -253,7 +253,7 @@
 .anvil-role-fw-req-note { margin-top: var(--sp-3); white-space: pre-wrap; }
 .fw-req-actions { margin-top: var(--sp-4); gap: var(--sp-2); flex-wrap: wrap; }
 .fw-disclaimer { color: var(--c-muted); font-size: .88rem; max-width: 70ch; margin-top: var(--sp-5); }
-.st-example { margin-bottom: var(--sp-5); border-top: 3px solid var(--c-brand); }
+.st-example { margin-bottom: var(--sp-5); }
 .st-example-body { display: flex; gap: var(--sp-5); align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .st-example-body > div { flex: 1 1 380px; }
 .st-example-body p { margin: 0; max-width: 72ch; }
