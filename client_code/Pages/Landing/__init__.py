@@ -6,6 +6,11 @@ from anvil.js import window
 
 from ... import state
 
+# The app's pitch video on the Addanapp YouTube channel (APP_MAKER/youtube/manifest.json), first frame in the Watch section.
+YT_VIDEO = "HS6BSYwsdCc"
+# The step-by-step how-to video (APP_MAKER/youtube/watch_both.py), the second frame in the Watch section.
+YT_HOWTO = "Fc_n-YZmIMA"
+
 
 class Landing(LandingTemplate):
     """#landing, the front page for visitors (mode Persuade). Static copy lives in the template; here only the
@@ -19,7 +24,23 @@ class Landing(LandingTemplate):
         if me:
             state.set_attr(self.band_link, "href", "#home")
             anvil.js.get_dom_node(self.band_link).textContent = "Open your plan"
+        self.dom_nodes["yt_cover"].addEventListener("click", self._play)
+        self.dom_nodes["yt_cover_howto"].addEventListener("click", self._play_howto)
         self._load_counts()
+
+    def _play(self, event):
+        """Swap the video's cover for YouTube's player (privacy-enhanced); nothing loads from YouTube before this click."""
+        self.dom_nodes["yt_frame"].innerHTML = (
+            '<iframe src="https://www.youtube-nocookie.com/embed/' + YT_VIDEO + '?autoplay=1&rel=0&playsinline=1" '
+            'title="Clearstone video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen '
+            'referrerpolicy="strict-origin-when-cross-origin"></iframe>')
+
+    def _play_howto(self, event):
+        """Swap the how-to video's cover for YouTube's player (privacy-enhanced); nothing loads from YouTube before this click."""
+        self.dom_nodes["yt_frame_howto"].innerHTML = (
+            '<iframe src="https://www.youtube-nocookie.com/embed/' + YT_HOWTO + '?autoplay=1&rel=0&playsinline=1" '
+            'title="Clearstone how-to video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen '
+            'referrerpolicy="strict-origin-when-cross-origin"></iframe>')
 
     def _load_counts(self):
         d = state.call_quiet("library_stats")
