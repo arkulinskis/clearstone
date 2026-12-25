@@ -407,7 +407,7 @@ as_user(None)
 pub = ok(call("open_room", tok))
 assert [x["answer"] for x in pub["rows"]] == ["TLS and AES-256 everywhere."] and [e["title"] for e in pub["evidence"]] == ["Backup policy"], pub
 assert "Rae" not in json.dumps(pub) and "example.com/a" in json.dumps(pub)
-bad(call("open_room", "nope")); bad(call("open_room", tok[:-1] + "_"))
+bad(call("open_room", "nope")); bad(call("open_room", tok[:-1] + ("a" if tok[-1] != "a" else "b")))
 assert len(ok(call("ask_in_room", tok, "", "Who answers the phone on weekends?"))["waiting"]) == 2
 assert call("get_ws") if False else denied("get_room", rid)
 as_user(sol)
