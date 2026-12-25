@@ -5,7 +5,8 @@ from ... import router, state
 
 
 class Home(HomeTemplate):
-    """#home, the workspace overview: readiness, the compliance profile (frameworks in scope, warnings), the two big buyer questions, milestones, next checklists, clients,
+    """#home, the workspace overview: readiness, the compliance profile (frameworks in scope, warnings), the two big buyer questions, milestones, what helps most, what went stale, clients,
+    the readiness arch (Components/Arch),
     my items, recent activity. Everything in one server call."""
 
     def __init__(self, args=(), **properties):
@@ -33,10 +34,13 @@ class Home(HomeTemplate):
         self.fw_empty.visible = not d.get("frameworks")
         self.big_panel.items = d["big"]
         self.ms_panel.items = d["milestones"]
-        self.next_panel.items = d["next"]
-        self.next_empty.visible = not d["next"]
+        self.focus_panel.items = d["focus"]
+        self.next_empty.visible = not d["focus"]
         self.cl_panel.items = d["clients"]
         self.cl_empty.visible = not d["clients"]
         self.work_panel.items = d["mine"]
         self.work_empty.visible = not d["mine"]
         self.act_panel.items = d["recent"]
+        self.at_panel.items = d["attention"]
+        self.at_box.visible, self.at_none.visible = bool(d["attention"]), not d["attention"]
+        self.arch.show_stones([dict(s, href=router.href("list", s["code"])) for s in d["stones"]])

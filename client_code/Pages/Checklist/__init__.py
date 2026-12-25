@@ -84,6 +84,7 @@ class Checklist(ChecklistTemplate):
                 row = dict(it)
                 row["open"] = it["code"] in self._open
                 row["client_id"] = self._client
+                row["shelf"] = self._d.get("shelf") or []
                 rows.append(row)
         counts = {"Open": len([i for i in self._d["items"] if not i["done"] and not i["na"]])}
         self.filter_panel.items = [{"name": n if n not in counts else "%s (%d)" % (n, counts[n]), "key": n,

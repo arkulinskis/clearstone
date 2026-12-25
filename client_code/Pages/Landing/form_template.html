@@ -5,8 +5,6 @@
       <section class="lp-hero ln-hero">
         <div class="ui-wrap">
           <div class="ln-hero-copy">
-            <!-- design-ok: kicker-eyebrow: the approved Functional Minimalism design labels each section -->
-            <p class="lpc-eyebrow"><i class="ic ic-shield"></i>Compliance checklists for health-AI teams</p>
             <h1>From MVP to <em>signed off</em></h1>
             <p class="lp-lead">Clearstone is the plan that takes a health-AI app from working demo to something a hospital or
               pharma buyer will sign for: compliance, security and recovery, QA and QC, and process, as checklists with
@@ -26,40 +24,19 @@
             </div>
           </div>
 
-          <figure class="ln-quarry" aria-label="Example readiness plan: six milestones as a checklist, the first one signed off">
-            <div class="lpc-panel-top">
-              <div><b>Readiness plan</b><small>Example workspace</small></div>
-              <span class="lpc-tag">Sample progress</span>
+          <div class="ln-arch">
+            <anvil-component type="Clearstone.Components.Arch" name="arch"></anvil-component>
+            <div class="ln-try">
+              <anvil-component type="Button" name="next_button" prop:text="Sign off the next checklist" prop:role='["btn", "ic-stamp"]'></anvil-component>
+              <anvil-component type="Label" name="try_line" prop:text="Example plan. Each stone is a checklist, set when someone signs it off." prop:role='["fine-print"]'></anvil-component>
             </div>
-            <div class="lpc-ring-row">
-              <div class="lpc-ring" aria-hidden="true">
-                <svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="44" fill="none" stroke="#DDE6F3" stroke-width="10"/>
-                  <circle class="lpc-arc" cx="56" cy="56" r="44" fill="none" stroke="#2563EB" stroke-width="10" stroke-linecap="round"
-                    stroke-dasharray="276.5" stroke-dashoffset="118.5"/></svg>
-                <div class="lpc-ring-n"><strong>4/7</strong><span>signed off</span></div>
-              </div>
-              <div class="lpc-ring-txt"><b>M2 Secure and recoverable</b>
-                <p>Each checklist is ticked, verified by a second person, then signed off.</p></div>
-            </div>
-            <ol class="ln-slabs">
-              <li class="ln-slab ln-s1 lpc-done"><b>M1</b><span>Foundations</span><small>5 checklists</small>
-                <span class="ln-stamp" aria-hidden="true"><i class="ic ic-stamp"></i>Signed off</span></li>
-              <li class="ln-slab ln-s2 lpc-half"><b>M2</b><span>Secure and recoverable</span><small>7 checklists</small></li>
-              <li class="ln-slab ln-s3"><b>M3</b><span>Quality system</span><small>7 checklists</small></li>
-              <li class="ln-slab ln-s4"><b>M4</b><span>Privacy, health and pharma rules</span><small>8 checklists</small></li>
-              <li class="ln-slab ln-s5"><b>M5</b><span>AI agent safety</span><small>4 checklists</small></li>
-              <li class="ln-slab ln-s6"><b>M6</b><span>Audit and enterprise ready</span><small>4 checklists</small></li>
-            </ol>
-            <figcaption class="ln-ground"><span>Each milestone rests on the one below it.</span><i class="ic ic-chevron" aria-hidden="true"></i></figcaption>
-          </figure>
+          </div>
         </div>
       </section>
 
       <section class="lp-section ln-asks" id="asks">
         <div class="ui-wrap">
           <div class="ln-head">
-            <!-- design-ok: kicker-eyebrow: the approved Functional Minimalism design labels each section -->
-            <span class="lpc-kicker">Buyer review</span>
             <h2>The two questions every buyer asks</h2>
             <p>A hospital's privacy office or a pharma brand's vendor review always gets to these. Here is what your team
               has to have done before you can answer them with dates and evidence instead of promises.</p>
@@ -98,11 +75,43 @@
         </div>
       </section>
 
+      <section class="lp-section ln-room" id="rooms">
+        <div class="ui-wrap">
+          <div class="ln-head">
+            <h2>Their questionnaire, your approved answers</h2>
+            <p>Every client sends the same questions in different words. Load their list, and Clearstone finds the answers you
+              already approved. A person reads each match before the client can see it.</p>
+          </div>
+          <div class="ln-flow" role="img" aria-label="Example: a client's question is matched to an approved answer, approved again for this client, and shown in the client's answer room">
+            <div class="ln-f ln-f1"><b>The client asks</b>
+              <p>"Do you enforce multi-factor authentication for all staff?"</p><p>"In which country is patient data stored?"</p><p>"Do you hold cyber insurance?"</p></div>
+            <div class="ln-f ln-f2"><b>You check the match</b>
+              <p><span class="ln-dot ok"></span>Close match, approved in October</p><p><span class="ln-dot ok"></span>Close match, approved in October</p><p><span class="ln-dot"></span>No match. Write it once, reuse it next time</p></div>
+            <div class="ln-f ln-f3"><b>They read one private link</b>
+              <p>Yes. MFA is required for every administrator and all of our own staff.</p><p>In Canada. Our subprocessor register lists every company involved.</p><p class="wait">Answer in progress</p></div>
+          </div>
+          <p class="ln-more">Change an approved answer and the client keeps reading the old one until the change is approved too. The link can end on a date, ask for a code, or be closed at any moment.</p>
+        </div>
+      </section>
+
+      <section class="lp-section ln-proof">
+        <div class="ui-wrap ln-split">
+          <div>
+            <h2>File a proof once, use it everywhere</h2>
+            <p>One backup restore record answers four items and three clients. Put it on the evidence shelf with an expiry date, and
+              renew it in one place. Clearstone tells you before it goes stale, and hides expired proof from clients.</p>
+          </div>
+          <div class="ln-tree" role="img" aria-label="Example: one signed restore test used on two plan items and for two clients">
+            <div class="ln-doc"><i class="ic ic-file" aria-hidden="true"></i><b>Backup restore test, signed</b><span>Good until 14 March</span></div>
+            <ul><li><code class="cs-code">BCK-01</code>Backups and restore testing</li><li><code class="cs-code">DR-01</code>Disaster recovery</li>
+              <li><code class="cs-code">CQ-01</code>Questionnaire, client one</li><li><code class="cs-code">CQ-01</code>Questionnaire, client two</li></ul>
+          </div>
+        </div>
+      </section>
+
       <section class="lp-section ln-inside" id="inside">
         <div class="ui-wrap">
           <div class="ln-head">
-            <!-- design-ok: kicker-eyebrow: the approved Functional Minimalism design labels each section -->
-            <span class="lpc-kicker">The plan</span>
             <h2>What's inside the plan</h2>
             <p>Six milestones you work through in order, plus a pack you copy for every client.</p>
           </div>
@@ -172,7 +181,7 @@
               scopes the plan to them. It flags the big ones early: is this a medical device? Is this drug advertising?</p></li>
             <li><h3>Work the checklists</h3><p>Tick items, add evidence links and notes. A second person verifies each item
               (maker-checker), and someone with the approve right signs off the checklist.</p></li>
-            <li><h3>Hand buyers the proof</h3><p>Share a readiness report and an answer pack for their questionnaire, showing who
+            <li><h3>Answer the client</h3><p>Open an answer room for their questionnaire, or hand over a readiness report that shows who
               signed what and when.</p></li>
           </ol>
         </div>
@@ -181,8 +190,6 @@
       <section class="lp-section ln-qaqc">
         <div class="ui-wrap ln-split">
           <div>
-            <!-- design-ok: kicker-eyebrow: the approved Functional Minimalism design labels each section -->
-            <span class="lpc-kicker">Quality</span>
             <h2>QA and QC are two different jobs</h2>
             <p>Most early teams test as they build and call it done. Buyers in health care ask who checked the work, and
               that has to be someone other than the person who did it.</p>
@@ -199,8 +206,6 @@
       <section class="lp-section ln-trust">
         <div class="ui-wrap ln-split">
           <div>
-            <!-- design-ok: kicker-eyebrow: the approved Functional Minimalism design labels each section -->
-            <span class="lpc-kicker">Access and audit</span>
             <h2>Who can do what, and a record that shows any edit</h2>
             <p>Four roles: owners, admins, contributors and viewers. The right to approve is granted separately, so you choose
               who can verify items and sign off. Taking it away never rewrites past sign-offs.</p>
@@ -223,12 +228,12 @@
         <div class="ui-wrap lpc-faq-grid">
           <div class="ln-head"><h2>Questions</h2></div>
           <div class="lp-faq">
-            <details><summary>Is it free?</summary><p>Yes, Clearstone is free during early access. If that changes, you'll hear
-              about it well before, and your plan and audit log stay yours.</p></details>
+            <details><summary>Is it free?</summary><p>Yes. The plan, the frameworks, sign-offs, reports, the audit log, the evidence shelf and one open
+              answer room are free, and what is free today stays free. <anvil-component type="Label" name="price_line" prop:text="An optional pack for teams with several clients will be sold once, without a subscription."></anvil-component></p></details>
             <details><summary>Is this legal advice?</summary><p>No. It is a structured plan built from the laws themselves, regulators'
               guidance and published frameworks, plus some expert commentary. Every item names the framework sections it is
               based on, and the full source list is in the app. For your own situation, talk to a lawyer or an auditor.</p></details>
-            <details><summary>Does it store patient data?</summary><p>No. Clearstone stores your checklist state, notes and links to
+            <details><summary>Does it store patient data?</summary><p>No. Clearstone stores your checklist state, answers, notes and links to
               evidence that stays in your own systems. Never upload or paste personal health information into it.</p></details>
             <details><summary>Does it make us SOC 2 or HIPAA compliant?</summary><p>It gets you ready. A SOC 2 report comes from an
               independent auditor, and HIPAA compliance is something you keep doing. Clearstone tracks the work and the proof

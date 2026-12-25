@@ -1,0 +1,32 @@
+<div class="cs-item">
+<article class="ev" anvil:name="box">
+  <button type="button" class="ev-top" anvil:name="toggle" anvil:on-dom:click="self.toggle_click" aria-expanded="false">
+    <span class="ev-dot" aria-hidden="true"></span>
+    <span class="ev-main">
+      <anvil-component type="Label" name="title" prop:role='["ev-title"]' bind:text="self.item['title']"></anvil-component>
+      <anvil-component type="Label" name="meta" prop:role='["fine-print"]'></anvil-component>
+    </span>
+    <anvil-component type="Label" name="count" prop:role='["ev-count"]'></anvil-component>
+    <anvil-component type="Label" name="fresh" prop:role='["ev-fresh"]'></anvil-component>
+    <i class="ic ic-chevron" aria-hidden="true"></i>
+  </button>
+  <div class="ev-body" anvil:name="body">
+    <anvil-component type="Label" name="note" prop:role='["cs-wrap", "ev-note"]' bind:text="self.item['note']"></anvil-component>
+    <div anvil:name="uses_box">
+      <h3 class="cs-h3">What it proves</h3>
+      <anvil-component type="RepeatingPanel" name="uses_panel" prop:item_template="Clearstone.Items.EvidenceUse" prop:role='["nd-list"]'></anvil-component>
+    </div>
+    <div anvil:name="fits_box">
+      <h3 class="cs-h3">It may also prove</h3>
+      <p class="fine ev-hint">Suggested from the wording. Read the item before you add it.</p>
+      <anvil-component type="RepeatingPanel" name="fits_panel" prop:item_template="Clearstone.Items.EvidenceFit" prop:role='["nd-list"]'></anvil-component>
+    </div>
+    <div class="ui-row ev-actions">
+      <anvil-component type="Link" name="link" prop:text="Open the file" prop:role='["cs-link", "ic-external"]'></anvil-component>
+      <anvil-component type="Button" name="edit_button" prop:text="Change or renew" prop:role='["btn", "btn-sm", "ic-edit"]'></anvil-component>
+      <anvil-component type="Button" name="archive_button" prop:text="Archive" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+      <anvil-component type="Button" name="delete_button" prop:text="Delete" prop:role='["btn", "btn-sm", "btn-danger"]'></anvil-component>
+    </div>
+  </div>
+</article>
+</div>

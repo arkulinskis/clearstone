@@ -43,6 +43,8 @@ def lib_item(it):
 def library_stats():
     """Public numbers for the landing page."""
     return {"checklists": len(CHECKLISTS), "items": len(ITEMS), "questions": len(QUESTIONS),
+            "lists": [[c["code"], c["title"], c["milestone"]] for m in MILESTONES if m["key"] != "PC" for c in CHECKLISTS
+                      if c["milestone"] == m["key"]],
             "sources": len(SOURCES), "milestones": [{"key": m["key"], "title": m["title"],
                                                       "n": len([c for c in CHECKLISTS if c["milestone"] == m["key"]])}
                                                      for m in MILESTONES]}

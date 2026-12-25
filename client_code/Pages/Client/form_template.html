@@ -32,25 +32,32 @@
         </div>
         <p class="fine-print cl-rule"><i class="ic ic-info"></i> Readiness is half this client's own four checklists and half your global plan. A signed-off checklist counts as fully done.</p>
 
-        <section class="cs-panel cs-gap">
-          <div class="cs-panel-head"><h2 class="cs-h2">This client's checklists</h2></div>
-          <div class="cs-panel-body">
+        <section class="nd-sec cl-rooms">
+          <div class="nd-head"><h2 class="cs-h2">Answers for this client</h2>
+            <anvil-component type="Button" name="room_button" prop:text="Start an answer room" prop:role='["btn", "btn-primary", "ic-plus"]'></anvil-component></div>
+          <p class="cs-muted" anvil:name="rooms_none">When their security questionnaire arrives, load it in an answer room and reply with one private link.</p>
+          <anvil-component type="RepeatingPanel" name="rooms_panel" prop:item_template="Clearstone.Items.RoomItem" prop:role='["nd-list", "rm-list"]'></anvil-component>
+        </section>
+
+        <section class="nd-sec">
+          <div class="nd-head"><h2 class="cs-h2">This client's checklists</h2></div>
+          <div>
             <p class="cs-muted cl-panel-intro">Copied for this client only. Ticks here never change your global plan.</p>
-            <anvil-component type="RepeatingPanel" name="lists_panel" prop:item_template="Clearstone.Items.ListLink" prop:role='["cl-lists", "cs-rows"]'></anvil-component>
+            <anvil-component type="RepeatingPanel" name="lists_panel" prop:item_template="Clearstone.Items.ListLink" prop:role='["cl-lists", "nd-list"]'></anvil-component>
           </div>
         </section>
 
-        <section class="cs-panel">
-          <div class="cs-panel-head"><h2 class="cs-h2">What this client relies on</h2></div>
-          <div class="cs-panel-body">
+        <section class="nd-sec">
+          <div class="nd-head"><h2 class="cs-h2">What this client relies on</h2></div>
+          <div>
             <p class="cs-muted cl-panel-intro">These global checklists answer the questions this client's security, privacy and IT reviewers will ask. They are shared by every client.</p>
-            <anvil-component type="RepeatingPanel" name="foundation_panel" prop:item_template="Clearstone.Items.ListLink" prop:role='["cl-lists", "cs-rows"]'></anvil-component>
+            <anvil-component type="RepeatingPanel" name="foundation_panel" prop:item_template="Clearstone.Items.ListLink" prop:role='["cl-lists", "nd-list"]'></anvil-component>
           </div>
         </section>
 
-        <section class="cs-panel">
-          <div class="cs-panel-head"><h2 class="cs-h2">Notes</h2></div>
-          <div class="cs-panel-body">
+        <section class="nd-sec">
+          <div class="nd-head"><h2 class="cs-h2">Notes</h2></div>
+          <div>
             <anvil-component type="Label" name="notes" prop:role='["cl-notes"]'></anvil-component>
           </div>
         </section>

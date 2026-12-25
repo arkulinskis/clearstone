@@ -8,6 +8,11 @@ STATUS = {"covered": ("Covered", "cs-ok"), "partly": ("Partly covered", "cs-part
 BIG = ("Q-01", "Q-02")
 
 
+ANSWER = {"approved": ("Answer approved", "cs-ok"), "changed": ("Change needs approval", "cs-part"), "draft": ("Answer needs approval", "cs-part"),
+          "late": ("Answer past its review date", "cs-part")}
+MONTHS = [("in 3 months", 3), ("in 6 months", 6), ("in 12 months", 12)]
+
+
 def saved_line(by, at):
     if not by:
         return ""
@@ -39,9 +44,47 @@ class QuestionRow(QuestionRowTemplate):
         self.saved_by.text = saved_line(q.get("answer_by"), q.get("answer_at"))
         self.answer_text.text = q.get("answer") or "No answer saved yet."
         self.answer_text.visible = not can_edit
+        self.review_box.items = MONTHS
+        self.review_box.selected_value = 12
+        self._approval()
         self.answer_meta.text = saved_line(q.get("answer_by"), q.get("answer_at"))
         self.answer_meta.visible = not can_edit and bool(q.get("answer_by"))
         self._show(bool(q.get("open")))
+
+    def _approval(self):
+        """The chip in the closed row and the approval line under the answer (Questions.answer_dict)."""
+        q: dict = self.item
+        st = q.get("answer_state") or "none"
+        text, role = ANSWER.get(st, ("", "cs-open"))
+        self.answer_chip.text, self.answer_chip.role, self.answer_chip.visible = text, ["cs-chip", role], bool(text)
+        when = "Approved by %s, %s. Review by %s %s." % (q.get("approved_by") or "someone", state.short_date(q.get("approved_at")),
+                                                         state.short_date(q.get("review_by")), (q.get("review_by") or "")[:4])
+        line = {"approved": when, "late": when + " That date has passed: read it again and approve it.",
+                "changed": "Clients still read the version approved on %s." % state.short_date(q.get("approved_at")),
+                "draft": "Clients can't see it until someone approves it."}.get(st, "")
+        self.approval.text, self.approval.visible = line, bool(line)
+        approve = bool(q.get("can_approve"))
+        self.approve_part.visible = approve and st in ("draft", "changed", "late")
+        self.withdraw_button.visible = approve and st in ("approved", "changed", "late")
+
+    def _took(self, r):
+        self.item.update({k: v for k, v in r.items() if k != "ok"})
+        self.saved_by.text = saved_line(r["answer_by"], r["answer_at"])
+        self._approval()
+
+    @handle("approve_button", "click")
+    def approve_button_click(self, **event_args):
+        r = state.call("approve_answer", self.item["code"], self.answer_box.text or "", self.review_box.selected_value)
+        if r:
+            self._took(r)
+            state.toast("Approved. It is ready to use in answer rooms.", "ok")
+
+    @handle("withdraw_button", "click")
+    def withdraw_button_click(self, **event_args):
+        r = state.call("withdraw_answer", self.item["code"])
+        if r:
+            self._took(r)
+            state.toast("Withdrawn. Rooms that already use it keep their own approved copy.", "ok")
 
     def _show(self, is_open):
         self.item["open"] = is_open
@@ -62,6 +105,5 @@ class QuestionRow(QuestionRowTemplate):
         finally:
             self.save_button.enabled = True
         if r:
-            self.item["answer"], self.item["answer_by"], self.item["answer_at"] = text, r["answer_by"], r["answer_at"]
-            self.saved_by.text = saved_line(r["answer_by"], r["answer_at"])
+            self._took(r)
             state.toast("Answer saved", "ok")

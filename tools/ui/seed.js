@@ -30,6 +30,12 @@
     $$('button').find((b) => /Create workspace/.test(b.textContent)).click();
     await until(() => window.UI_READY && $('.hm-page a[href^="#client/"]'), 'sample overview', 60000);
     window.SEED = { home: '#home', client: $('.hm-page a[href^="#client/"]').getAttribute('href') };
+    window.UI_READY = false; location.hash = '#rooms';
+    await until(() => window.UI_READY && $('.rm-item[href^="#desk/"]'), 'sample answer room', 30000);
+    window.SEED.desk = $('.rm-item').getAttribute('href');
+    window.UI_READY = false; location.hash = window.SEED.desk;
+    await until(() => window.UI_READY && $$('.dk').length > 5 && $('.dk-link a[href^="#room/"]'), 'answer desk', 30000);
+    window.SEED.room = $('.dk-link a[href^="#room/"]').getAttribute('href');
     return window.SEED;
   } catch (e) {
     return { error: String(e && e.message || e) };

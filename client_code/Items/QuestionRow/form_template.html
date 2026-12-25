@@ -10,6 +10,7 @@
       <anvil-component type="Label" name="who" prop:role='["qu-who"]'></anvil-component>
     </div>
     <div class="qu-top-side">
+      <anvil-component type="Label" name="answer_chip" prop:role='["cs-chip"]'></anvil-component>
       <anvil-component type="Label" name="chip" prop:role='["cs-chip", "cs-open"]'></anvil-component>
       <anvil-component type="Label" name="pct" prop:role='["cs-num", "qu-pct"]'></anvil-component>
       <button type="button" class="qu-toggle" anvil:name="toggle" aria-expanded="false"><i class="ic ic-chevron"></i></button>
@@ -41,7 +42,13 @@
           <anvil-component type="Button" name="save_button" prop:text="Save answer" prop:role='["btn", "btn-primary", "btn-sm"]'></anvil-component>
           <anvil-component type="Label" name="saved_by" prop:role='["fine-print"]'></anvil-component>
         </div>
+        <div class="ui-row qu-approve" anvil:name="approve_part">
+          <anvil-component type="Button" name="approve_button" prop:text="Approve for clients" prop:role='["btn", "btn-sm", "ic-stamp"]'></anvil-component>
+          <label class="qu-review"><span class="fine">Review again</span><anvil-component type="DropDown" name="review_box"></anvil-component></label>
+        </div>
       </div>
+      <div class="ui-row qu-approval"><anvil-component type="Label" name="approval" prop:role='["fine-print"]'></anvil-component>
+        <anvil-component type="Button" name="withdraw_button" prop:text="Withdraw" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component></div>
       <anvil-component type="Label" name="answer_text" prop:role='["qu-text", "qu-answer-text"]'></anvil-component>
       <anvil-component type="Label" name="answer_meta" prop:role='["fine-print"]'></anvil-component>
     </div>

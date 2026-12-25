@@ -17,9 +17,9 @@ class LifetimeOffer(LifetimeOfferTemplate):
         cur = "$" if s.get("currency", "USD") == "USD" else str(s.get("currency", "")) + " "
         price = float(s.get("price", 34))
         self.price_label.text = "%s%s once" % (cur, int(price) if price.is_integer() else "%.2f" % price)
-        self.title_label.text = "%s: lifetime access" % s.get("name", "")
+        self.title_label.text = s.get("name", "") or "Lifetime access"
         if feature:
-            self.feature_label.text, self.feature_label.visible = "%s is part of lifetime access." % feature, True
+            self.feature_label.text, self.feature_label.visible = "%s is in this pack. An owner of the workspace buys it once, for the whole team." % feature, True
         self.paid_list.text = "\n".join("+ " + p for p in s.get("paid") or [])
         self.free_list.text = "\n".join("- " + p for p in s.get("free") or [])
         self.free_head.visible = self.free_list.visible = bool(s.get("free"))

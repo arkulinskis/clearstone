@@ -1,0 +1,60 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap dk-page">
+      <nav class="cs-crumb" aria-label="Breadcrumb"><a href="#rooms">Answer rooms</a><span aria-hidden="true">/</span><a href="#rooms" anvil:name="crumb_link"><anvil-component type="Label" name="crumb"></anvil-component></a></nav>
+      <div class="cs-head">
+        <div class="grow">
+          <anvil-component type="Label" name="title" prop:role='["cs-title"]'></anvil-component>
+          <div class="ui-row dk-state">
+            <anvil-component type="Label" name="chip" prop:role='["cs-chip"]'></anvil-component>
+            <anvil-component type="Label" name="facts" prop:role='["fine-print"]'></anvil-component>
+          </div>
+        </div>
+        <div class="ui-row">
+          <anvil-component type="Button" name="settings_button" prop:text="Settings" prop:role='["btn", "ic-sliders"]'></anvil-component>
+          <anvil-component type="Button" name="live_button" prop:role='["btn", "btn-primary"]'></anvil-component>
+        </div>
+      </div>
+      <div class="dk-link" anvil:name="link_box">
+        <i class="ic ic-link" aria-hidden="true"></i>
+        <anvil-component type="Label" name="address" prop:role='["dk-address"]'></anvil-component>
+        <anvil-component type="Button" name="copy_button" prop:text="Copy link" prop:role='["btn", "btn-sm", "btn-primary", "ic-copy"]'></anvil-component>
+        <a class="cs-link" anvil:name="preview" href="#rooms" target="_blank" rel="noopener">See what the client sees <i class="ic ic-external"></i></a>
+      </div>
+
+      <div anvil:name="work">
+        <div class="dk-progress">
+          <anvil-component type="Label" name="progress" prop:role='["dk-count"]'></anvil-component>
+          <anvil-component type="Clearstone.Components.Meter" name="meter" prop:label="Questions answered"></anvil-component>
+          <div class="ui-row dk-files">
+            <anvil-component type="Button" name="xlsx_button" prop:text="Excel" prop:role='["btn", "btn-sm", "ic-download"]'></anvil-component>
+            <anvil-component type="Button" name="print_button" prop:text="Print page" prop:role='["btn", "btn-sm", "ic-print"]'></anvil-component>
+            <anvil-component type="Button" name="csv_button" prop:text="CSV" prop:role='["btn", "btn-sm", "ic-file"]'></anvil-component>
+          </div>
+        </div>
+        <p class="fine" anvil:name="pack_note">The CSV is free. Excel and the print page are in the Buyer Room pack.</p>
+        <div class="dk-tools">
+          <div class="cs-filters" role="group" aria-label="Show questions">
+            <anvil-component type="RepeatingPanel" name="filter_panel" prop:item_template="Clearstone.Items.FilterChip" prop:role='["contents"]'></anvil-component>
+          </div>
+          <div class="ui-row">
+            <anvil-component type="Button" name="close_button" prop:role='["btn", "btn-sm", "btn-primary", "ic-wand"]'></anvil-component>
+            <anvil-component type="Button" name="library_button" prop:text="Add our approved answers" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+            <anvil-component type="Button" name="add_button" prop:text="Add questions" prop:role='["btn", "btn-sm", "ic-plus"]'></anvil-component>
+          </div>
+        </div>
+        <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="Clearstone.Items.DeskRow" prop:role='["dk-rows"]'></anvil-component>
+        <p class="cs-muted nd-none" anvil:name="none">Nothing left here. Pick another filter.</p>
+      </div>
+      <div class="ui-empty" anvil:name="empty">
+        <i class="ic ic-inbox"></i>
+        <h2>What does the client want to know?</h2>
+        <p>Load the questionnaire they sent. If they haven't sent one, start with the answers you already approved.</p>
+        <div class="ui-row dk-first">
+          <anvil-component type="Button" name="first_add" prop:text="Load their questions" prop:role='["btn", "btn-primary", "ic-plus"]'></anvil-component>
+          <anvil-component type="Button" name="first_library" prop:text="Start with our approved answers" prop:role='["btn"]'></anvil-component>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

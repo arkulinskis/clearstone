@@ -12,12 +12,22 @@
         </div>
       </div>
 
-      <div class="cs-stats">
-        <div class="cs-stat"><anvil-component type="Label" name="s_pct" prop:role='["cs-big"]'></anvil-component><span>ready, counting sign-offs</span></div>
-        <div class="cs-stat"><anvil-component type="Label" name="s_lists" prop:role='["cs-big"]'></anvil-component><span>checklists complete</span></div>
-        <div class="cs-stat"><anvil-component type="Label" name="s_q" prop:role='["cs-big"]'></anvil-component><span>buyer questions covered</span></div>
-        <div class="cs-stat"><anvil-component type="Label" name="s_ver" prop:role='["cs-big"]'></anvil-component><span>items verified by a second person</span></div>
-      </div>
+      <section class="hm-hero" aria-label="Where you stand">
+        <div class="hm-now">
+          <div class="hm-pct"><anvil-component type="Label" name="s_pct" prop:role='["hm-pct-n"]'></anvil-component><span>ready, counting sign-offs</span></div>
+          <dl class="hm-facts">
+            <div><dt>checklists complete</dt><dd><anvil-component type="Label" name="s_lists"></anvil-component></dd></div>
+            <div><dt>buyer questions covered</dt><dd><anvil-component type="Label" name="s_q"></anvil-component></dd></div>
+            <div><dt>items verified by a second person</dt><dd><anvil-component type="Label" name="s_ver"></anvil-component></dd></div>
+          </dl>
+          <div class="hm-at" anvil:name="at_box">
+            <h2 class="cs-h3">Needs attention</h2>
+            <anvil-component type="RepeatingPanel" name="at_panel" prop:item_template="Clearstone.Items.AttentionRow" prop:role='["nd-list"]'></anvil-component>
+          </div>
+          <p class="hm-calm" anvil:name="at_none"><i class="ic ic-check" aria-hidden="true"></i>Nothing has expired and no client is waiting for an answer.</p>
+        </div>
+        <anvil-component type="Clearstone.Components.Arch" name="arch"></anvil-component>
+      </section>
 
       <div class="sc-cta cs-gap" anvil:name="cta">
         <div>
@@ -28,43 +38,46 @@
       </div>
       <anvil-component type="RepeatingPanel" name="flag_panel" prop:item_template="Clearstone.Items.FlagNote" prop:role='["sc-flags", "cs-gap"]'></anvil-component>
 
-      <section class="cs-panel cs-gap" aria-labelledby="hm-fw-h">
-        <div class="cs-panel-head"><h2 class="cs-h3" id="hm-fw-h">Frameworks in scope</h2><a class="cs-link" href="#frameworks">All frameworks</a></div>
-        <anvil-component type="RepeatingPanel" name="fw_panel" prop:item_template="Clearstone.Items.FrameworkCard" prop:role='["cs-rows", "hm-fws"]'></anvil-component>
-        <div class="cs-empty" anvil:name="fw_empty"><h3>No frameworks chosen</h3><p>The compliance profile suggests them.</p></div>
-      </section>
-
-      <section class="hm-big cs-gap" aria-labelledby="hm-big-h">
+      <div class="hm-two">
+        <section class="nd-sec" aria-labelledby="hm-fo-h">
+          <h2 class="cs-h2" id="hm-fo-h">Five items that help most</h2>
+          <p class="cs-muted hm-lead">Open items behind the most uncovered buyer questions, smallest jobs first.</p>
+          <anvil-component type="RepeatingPanel" name="focus_panel" prop:item_template="Clearstone.Items.FocusRow" prop:role='["nd-list"]'></anvil-component>
+          <div class="cs-empty" anvil:name="next_empty"><h3>Every checklist is complete</h3><p>Keep the evidence fresh: the ongoing checklists repeat every year.</p></div>
+        </section>
+        <section class="nd-sec" aria-labelledby="hm-wk-h">
+          <h2 class="cs-h2" id="hm-wk-h">Assigned to you</h2>
+          <anvil-component type="RepeatingPanel" name="work_panel" prop:item_template="Clearstone.Items.WorkRow" prop:role='["nd-list"]'></anvil-component>
+          <p class="cs-muted" anvil:name="work_empty">Nothing yet. Open an item's details to pick an owner and a due date.</p>
+        </section>
+      </div>
+      <section class="hm-big nd-sec" aria-labelledby="hm-big-h">
         <h2 class="cs-h2" id="hm-big-h">The two questions every buyer asks</h2>
         <anvil-component type="RepeatingPanel" name="big_panel" prop:item_template="Clearstone.Items.BigQuestion" prop:role='["hm-bigs"]'></anvil-component>
         <a class="cs-link" href="#questions">See all buyer questions <i class="ic ic-arrow"></i></a>
       </section>
 
-      <div class="hm-grid cs-gap">
-        <section class="cs-panel">
-          <div class="cs-panel-head"><h2 class="cs-h3">Milestones, MVP to production</h2><a class="cs-link" href="#plan">Plan</a></div>
-          <anvil-component type="RepeatingPanel" name="ms_panel" prop:item_template="Clearstone.Items.HomeMilestone" prop:role='["cs-rows"]'></anvil-component>
+      <div class="hm-two">
+        <section class="nd-sec" aria-labelledby="hm-ms-h">
+          <div class="nd-head"><h2 class="cs-h2" id="hm-ms-h">Milestones, MVP to production</h2><a class="cs-link" href="#plan">Plan <i class="ic ic-arrow"></i></a></div>
+          <anvil-component type="RepeatingPanel" name="ms_panel" prop:item_template="Clearstone.Items.HomeMilestone" prop:role='["nd-list"]'></anvil-component>
         </section>
-        <section class="cs-panel">
-          <div class="cs-panel-head"><h2 class="cs-h3">Next up</h2><span class="fine">First unfinished checklists, in milestone order</span></div>
-          <anvil-component type="RepeatingPanel" name="next_panel" prop:item_template="Clearstone.Items.ChecklistRow" prop:role='["cs-rows"]'></anvil-component>
-          <div class="cs-empty" anvil:name="next_empty"><h3>Every checklist is complete</h3><p>Keep the evidence fresh: the ongoing checklists repeat every year.</p></div>
-        </section>
-        <section class="cs-panel">
-          <div class="cs-panel-head"><h2 class="cs-h3">Clients</h2><a class="cs-link" href="#clients">All clients</a></div>
-          <anvil-component type="RepeatingPanel" name="cl_panel" prop:item_template="Clearstone.Items.HomeClient" prop:role='["cs-rows"]'></anvil-component>
-          <div class="cs-empty" anvil:name="cl_empty"><h3>No clients yet</h3><p>Add a client to get its questionnaire, contracts, go-live and ongoing-ops checklists.</p></div>
-        </section>
-        <section class="cs-panel">
-          <div class="cs-panel-head"><h2 class="cs-h3">Assigned to you</h2></div>
-          <anvil-component type="RepeatingPanel" name="work_panel" prop:item_template="Clearstone.Items.WorkRow" prop:role='["cs-rows"]'></anvil-component>
-          <div class="cs-empty" anvil:name="work_empty"><h3>Nothing assigned to you</h3><p>Open an item's details to pick an owner and a due date.</p></div>
-        </section>
-        <section class="cs-panel hm-wide">
-          <div class="cs-panel-head"><h2 class="cs-h3">Recent activity</h2><a class="cs-link" href="#audit">Audit log</a></div>
-          <anvil-component type="RepeatingPanel" name="act_panel" prop:item_template="Clearstone.Items.ActivityRow" prop:role='["cs-rows"]'></anvil-component>
+        <section class="nd-sec" aria-labelledby="hm-cl-h">
+          <div class="nd-head"><h2 class="cs-h2" id="hm-cl-h">Clients</h2><a class="cs-link" href="#rooms">Answer rooms <i class="ic ic-arrow"></i></a></div>
+          <anvil-component type="RepeatingPanel" name="cl_panel" prop:item_template="Clearstone.Items.HomeClient" prop:role='["nd-list"]'></anvil-component>
+          <p class="cs-muted" anvil:name="cl_empty">No clients yet. <a class="cs-link" href="#clients">Add one</a> to get its questionnaire, contracts, go-live and ongoing checklists.</p>
         </section>
       </div>
+      <section class="nd-sec" aria-labelledby="hm-fw-h">
+        <div class="nd-head"><h2 class="cs-h2" id="hm-fw-h">Frameworks in scope</h2><a class="cs-link" href="#frameworks">All frameworks</a></div>
+        <anvil-component type="RepeatingPanel" name="fw_panel" prop:item_template="Clearstone.Items.FrameworkCard" prop:role='["nd-list", "hm-fws"]'></anvil-component>
+        <div class="cs-empty" anvil:name="fw_empty"><h3>No frameworks chosen</h3><p>The compliance profile suggests them.</p></div>
+      </section>
+
+      <section class="nd-sec" aria-labelledby="hm-ac-h">
+        <div class="nd-head"><h2 class="cs-h2" id="hm-ac-h">Recent activity</h2><a class="cs-link" href="#audit">Audit log <i class="ic ic-arrow"></i></a></div>
+        <anvil-component type="RepeatingPanel" name="act_panel" prop:item_template="Clearstone.Items.ActivityRow" prop:role='["nd-list"]'></anvil-component>
+      </section>
     </div>
   </anvil-block>
 </anvil-form>

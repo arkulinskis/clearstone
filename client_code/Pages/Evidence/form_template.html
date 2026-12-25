@@ -1,0 +1,39 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ev-page">
+      <div class="cs-head">
+        <div class="grow">
+          <anvil-component type="Label" name="title" prop:text="Evidence shelf" prop:role='["cs-title"]'></anvil-component>
+          <p class="cs-sub">File each proof once, then use it on as many items and clients as it covers. When you renew it here, it is renewed everywhere. The files stay in your own drive: Clearstone keeps the title, the dates and a link.</p>
+        </div>
+        <div class="ui-row">
+          <anvil-component type="Button" name="calendar_button" prop:text="Dates to my calendar" prop:role='["btn", "ic-calendar"]'></anvil-component>
+          <anvil-component type="Button" name="add_button" prop:text="Add evidence" prop:role='["btn", "btn-primary", "ic-plus"]'></anvil-component>
+        </div>
+      </div>
+      <div anvil:name="full">
+        <div class="ev-line">
+          <anvil-component type="Label" name="line" prop:role='["ev-line-text"]'></anvil-component>
+          <anvil-component type="Label" name="warn" prop:role='["ev-line-warn"]'></anvil-component>
+        </div>
+        <div class="ev-tools">
+          <div class="cs-filters" role="group" aria-label="Show evidence">
+            <anvil-component type="RepeatingPanel" name="filter_panel" prop:item_template="Clearstone.Items.FilterChip" prop:role='["contents"]'></anvil-component>
+          </div>
+          <label class="ui-field ev-search"><span class="ui-sr">Search evidence</span>
+            <anvil-component type="TextBox" name="search_box" prop:placeholder="Search by title, owner or item code"></anvil-component>
+          </label>
+        </div>
+        <anvil-component type="Label" name="shown" prop:role='["fine-print"]'></anvil-component>
+        <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="Clearstone.Items.EvidenceRow" prop:role='["ev-rows"]'></anvil-component>
+        <p class="cs-muted nd-none" anvil:name="none">Nothing here for this filter.</p>
+      </div>
+      <div class="ui-empty" anvil:name="empty">
+        <i class="ic ic-file"></i>
+        <h2>Start with the three proofs you already have</h2>
+        <p>A policy, the last access review, a backup restore record. Add them once with an expiry date, and Clearstone shows which items they prove.</p>
+        <anvil-component type="Button" name="empty_add" prop:text="Add the first one" prop:role='["btn", "btn-primary", "ic-plus"]'></anvil-component>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -38,6 +38,17 @@ class ItemRow(ItemRowTemplate):
         if it["due"]:
             self.due_box.date = datetime.date.fromisoformat(it["due"][:10])
         edit = it["can_edit"]
+        used = it.get("shelf_used") or []
+        self.shelf_panel.items = [dict(u, can_edit=edit) for u in used]
+        self.shelf_panel.add_event_handler("x-off", self._shelf_off)
+        have = {u["evidence_id"] for u in used}
+        free = [e for e in it.get("shelf") or [] if e["id"] not in have and e["fresh"] != "expired"]
+        self.shelf_pick.items = [(e["title"], e["id"]) for e in free]
+        self.shelf_pick.include_placeholder, self.shelf_pick.placeholder = True, "Use evidence from the shelf"
+        state.set_control_attr(self.shelf_pick, "aria-label", "Use evidence from the shelf on " + it["code"])
+        self.shelf_add.visible = edit and bool(free)
+        self.shelf_none.visible = edit and not it.get("shelf")
+        self.shelf_box.visible = edit or bool(used)
         self.form_box.visible = edit
         self.save_button.visible = edit
         self.na_button.visible = edit and not it["na"]
@@ -67,10 +78,23 @@ class ItemRow(ItemRowTemplate):
                 bits.append("Owner: " + it["owner_name"])
             if not it["done"] and it["due"]:
                 bits.append("due " + state.short_date(it["due"]))
-            if it["evidence"]:
+            used = it.get("shelf_used") or []
+            if it["evidence"] or used:
                 bits.append("evidence attached")
+            if any(u["fresh"] == "expired" for u in used):
+                bits.append("some of it has expired")
         self.status.text = " · ".join(bits)
         self.status.visible = bool(bits)
+
+    @handle("shelf_pick", "change")
+    def shelf_pick_change(self, **event_args):
+        if self.shelf_pick.selected_value and state.call("use_evidence", self.shelf_pick.selected_value, self.item["code"], self.item.get("client_id")):
+            state.toast("Evidence added. Tick the item yourself when it is done.", "ok")
+            self.parent.raise_event("x-changed", key="m-" + self.item["code"])
+
+    def _shelf_off(self, use_id, **event_args):
+        if state.call("unuse_evidence", use_id):
+            self.parent.raise_event("x-changed", key="m-" + self.item["code"])
 
     def _show(self):
         self.body.visible = self._open

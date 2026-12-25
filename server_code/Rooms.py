@@ -20,6 +20,7 @@ import hmac
 import io
 import re
 import secrets as pysecrets
+import typing
 
 import anvil
 import anvil.server
@@ -469,7 +470,7 @@ def _public(room):
                      "approved": C.iso(r["approved_at"]), "evidence": [e["title"] for e in ev]})
     return {"ok": True, "title": _label(room), "intro": room["intro"] or "", "company": org["name"], "product": org["product"] or "",
             "example": bool(org["is_sample"]), "expires": C.iso(room["expires"]), "rows": rows, "waiting": waiting,
-            "updated": max([r["approved"] for r in rows] or [None]) if rows else None,
+            "updated": max([r["approved"] or "" for r in rows] or [""]),
             "evidence": [{"title": e["title"], "kind": EV.KINDS.get(e["kind"] or "other", "Other"), "link": e["link"] or "",
                           "issued": C.iso(e["issued"]), "expires": C.iso(e["expires"])}
                          for e in sorted(proof.values(), key=lambda e: e["title"].lower())]}
@@ -484,7 +485,7 @@ def open_room(token, code=""):
     if room.get_id() not in seen:   # one count per visit, and none for the team itself
         if W.member_row(room["org"], anvil.users.get_user()) is None:
             room.update(opens=int(room["opens"] or 0) + 1, last_open=C.now())
-        anvil.server.session["rooms_seen"] = seen + [room.get_id()]
+        typing.cast(dict, anvil.server.session)["rooms_seen"] = seen + [room.get_id()]
     return _public(room)
 
 

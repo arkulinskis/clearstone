@@ -41,6 +41,11 @@ class Questions(QuestionsTemplate):
         self.c_open.text = str(c.get("open", 0))
         self.c_total.text = str(c.get("total", 0))
         self.c_total_label.text = "questions in total, %d not applicable" % c.get("na", 0)
+        n: dict = d.get("answers") or {}
+        good, wait = n.get("approved", 0), n.get("draft", 0) + n.get("changed", 0)
+        self.answers_line.text = "%s for clients%s%s." % (
+            state.plural(good, "approved answer"), ", %d waiting for approval" % wait if wait else "",
+            ", %d past the review date" % n["late"] if n.get("late") else "")
         self._draw()
 
     def _draw(self):

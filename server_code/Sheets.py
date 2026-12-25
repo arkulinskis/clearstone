@@ -102,7 +102,7 @@ def _xml(z, name):
 
 def _column(ref):
     n = 0
-    for ch in re.match(r"[A-Z]*", ref or "").group(0):
+    for ch in re.sub(r"[^A-Z]", "", ref or ""):
         n = n * 26 + ord(ch) - 64
     return n - 1
 
@@ -118,7 +118,7 @@ def read_xlsx(data):
         if "xl/sharedStrings.xml" in names:
             shared = ["".join(t.text or "" for t in si.iter(NS + "t")) for si in _xml(z, "xl/sharedStrings.xml").iter(NS + "si")]
         rows, cells = [], 0
-        sheets = sorted((n for n in names if re.fullmatch(r"xl/worksheets/sheet\d+\.xml", n)), key=lambda n: int(re.search(r"(\d+)\.xml$", n).group(1)))
+        sheets = sorted((n for n in names if re.fullmatch(r"xl/worksheets/sheet\d+\.xml", n)), key=lambda n: int(re.sub(r"\D", "", n)))
         for name in sheets:
             for row in _xml(z, name).iter(NS + "row"):
                 out: list = []

@@ -1281,6 +1281,7 @@ native_deps:
   head_html: |
     <link rel="stylesheet" href="_/theme/nd.css?v=5bbedab50d">
     <script defer src="_/theme/nd-stage.js?v=001b9dac4b"></script>
+    <script defer src="_/theme/cs-nd.js?v=8198be4be6"></script>
     <script src="_/theme/legal-kit.js?v=9af83be19c"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/clearstone.json and run seo.py, not here) -->
     <link rel="canonical" href="https://appclearstone.com/">
@@ -1343,6 +1344,7 @@ native_deps:
     <link rel="stylesheet" href="_/theme/cs-plan.css?v=88a8dcc284">
     <link rel="stylesheet" href="_/theme/cs-landing.css?v=708bef2670">
     <link rel="stylesheet" href="_/theme/cs-pages.css?v=53d992da48">
+    <link rel="stylesheet" href="_/theme/cs-nd.css?v=e268a189b1">
     <script src="_/theme/app-kit.js?v=78201cab5f"></script>
 package_name: Clearstone
 runtime_options:

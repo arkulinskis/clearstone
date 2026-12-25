@@ -1,0 +1,8 @@
+<div class="nd-line">
+  <anvil-component type="Label" name="code" prop:role='["cs-code"]' bind:text="self.item['code']"></anvil-component>
+  <a class="nd-line-main" anvil:name="link" href="#plan">
+    <anvil-component type="Label" name="title" prop:role='["cs-wrap"]' bind:text="self.item['title']"></anvil-component>
+    <anvil-component type="Label" name="hint" prop:role='["fine-print"]' bind:text="'Wants: ' + self.item['hint']"></anvil-component>
+  </a>
+  <anvil-component type="Button" name="use_button" prop:text="Use it here" prop:role='["btn", "btn-sm", "ic-plus"]'></anvil-component>
+</div>

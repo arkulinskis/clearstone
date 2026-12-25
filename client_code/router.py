@@ -25,6 +25,10 @@ PAGES = {
     "scope": ("user", "Compliance profile"),
     "frameworks": ("user", "Frameworks"),
     "framework": ("user", "Framework"),
+    "evidence": ("user", "Evidence shelf"),
+    "rooms": ("user", "Answer rooms"),
+    "desk": ("user", "Answer room"),
+    "room": (None, "Answer room"),
     "report": ("user", "Readiness report"),
     "team": ("user", "Team and access"),
     "audit": ("user", "Audit log"),
@@ -33,7 +37,8 @@ PAGES = {
 }
 NAV = [("home", "Overview", "home"), ("frameworks", "Frameworks", "shield"), ("plan", "Plan", "list"),
        ("questions", "Questions", "chat")]
-WS_PAGES = {"home", "plan", "list", "clients", "client", "questions", "report", "team", "audit", "scope", "frameworks",
+NAV_WIDE = NAV + [("rooms", "Answer rooms", "link"), ("evidence", "Evidence", "file")]  # the header has room for more
+WS_PAGES = {"evidence", "rooms", "desk", "home", "plan", "list", "clients", "client", "questions", "report", "team", "audit", "scope", "frameworks",
             "framework"}  # need a workspace
 APP_NAME = "Clearstone"
 _r: dict = {"after": "", "listening": False}
@@ -80,6 +85,18 @@ def _form(name):
     if name == "framework":
         from .Pages.Framework import Framework
         return Framework
+    if name == "evidence":
+        from .Pages.Evidence import Evidence
+        return Evidence
+    if name == "rooms":
+        from .Pages.Rooms import Rooms
+        return Rooms
+    if name == "desk":
+        from .Pages.Desk import Desk
+        return Desk
+    if name == "room":
+        from .Pages.Room import Room
+        return Room
     if name == "report":
         from .Pages.Report import Report
         return Report

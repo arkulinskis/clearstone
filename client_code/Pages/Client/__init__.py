@@ -2,7 +2,7 @@ import anvil.server
 from anvil import *
 
 from ._anvil_designer import ClientTemplate
-from ... import state
+from ... import router, state
 from ...Items.ClientCard import golive_text
 
 PermissionDenied = getattr(anvil.server, "PermissionDenied")  # raised for a client outside this workspace
@@ -53,8 +53,18 @@ class Client(ClientTemplate):
             lists.append(row)
         self.lists_panel.items = lists
         self.foundation_panel.items = c.get("foundation") or []
+        rooms = state.call_quiet("get_rooms", self.client_id) or {}
+        self.rooms_panel.items = rooms.get("rooms") or []
+        self.rooms_none.visible = not rooms.get("rooms")
+        self.room_button.visible = state.can("edit")
         self.notes.text = c.get("notes") or "No notes yet."
         self.notes.role = ["cl-notes"] if c.get("notes") else ["cl-notes", "fine-print"]
+
+    @handle("room_button", "click")
+    def room_button_click(self, **event_args):
+        r = state.call("create_room", self.client_id, "")
+        if r:
+            router.go("desk", r["id"])
 
     @handle("edit_button", "click")
     def edit_button_click(self, **event_args):

@@ -1,7 +1,7 @@
 from anvil import *
 
 from ._anvil_designer import ProfileTemplate
-from ... import auth, router, state
+from ... import auth, lifetime, router, state
 
 
 class Profile(ProfileTemplate):
@@ -9,6 +9,7 @@ class Profile(ProfileTemplate):
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
+        self.life_link.visible = lifetime.gate_on()
         self._show_me()
         self._show_theme()
 
@@ -50,6 +51,9 @@ class Profile(ProfileTemplate):
     def reset_button_click(self, **event_args):
         r = auth.reset(state.me()["email"])
         state.toast(r["message"], "ok")
+
+    def life_click(self, event):
+        lifetime.offer()
 
     def feedback_click(self, event):
         state.feedback()

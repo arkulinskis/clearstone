@@ -1,0 +1,44 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ro-page">
+      <div class="ro-gate" anvil:name="gate">
+        <h1 class="cs-h2">This page needs an access code</h1>
+        <p class="cs-muted">The person who sent you the link has it.</p>
+        <label class="ui-field"><span>Access code</span><anvil-component type="TextBox" name="code_box" prop:hide_text="true"></anvil-component></label>
+        <anvil-component type="Label" name="gate_error" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
+        <anvil-component type="Button" name="code_button" prop:text="Open" prop:role='["btn", "btn-primary"]'></anvil-component>
+      </div>
+      <div class="ui-empty" anvil:name="closed"><i class="ic ic-lock"></i><h1 class="cl-missing-h">This answer room isn't open</h1><p>It may have ended, or the link has changed. Ask the person who sent it to you.</p></div>
+      <div anvil:name="room">
+        <header class="ro-head">
+          <anvil-component type="Label" name="example" prop:text="Example with invented companies" prop:role='["cs-chip", "cs-part"]'></anvil-component>
+          <anvil-component type="Label" name="title" prop:role='["cs-title"]'></anvil-component>
+          <anvil-component type="Label" name="company" prop:role='["cs-sub"]'></anvil-component>
+          <anvil-component type="Label" name="intro" prop:role='["ro-intro"]'></anvil-component>
+          <div class="ro-bar cs-noprint">
+            <anvil-component type="Label" name="facts" prop:role='["fine-print"]'></anvil-component>
+            <label class="ui-field ro-search"><span class="ui-sr">Search the answers</span><anvil-component type="TextBox" name="search_box" prop:placeholder="Search the answers"></anvil-component></label>
+            <anvil-component type="Button" name="print_button" prop:text="Print" prop:role='["btn", "btn-sm", "ic-print"]'></anvil-component>
+          </div>
+        </header>
+        <div class="ro-split">
+          <div class="ro-main">
+            <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="Clearstone.Items.RoomAnswer" prop:role='["ro-rows"]'></anvil-component>
+            <p class="cs-muted nd-none" anvil:name="none">No approved answer matches.</p>
+          </div>
+          <aside class="ro-side">
+            <section anvil:name="ev_box"><h2 class="cs-h3">Evidence behind these answers</h2>
+              <anvil-component type="RepeatingPanel" name="ev_panel" prop:item_template="Clearstone.Items.RoomEvidence" prop:role='["nd-list"]'></anvil-component></section>
+            <section anvil:name="wait_box"><h2 class="cs-h3">Answers in progress</h2>
+              <anvil-component type="RepeatingPanel" name="wait_panel" prop:item_template="Clearstone.Items.RoomWaiting" prop:role='["nd-list"]'></anvil-component></section>
+            <section class="cs-noprint"><h2 class="cs-h3">Ask a follow-up</h2>
+              <label class="ui-field"><span class="ui-sr">Your question</span><anvil-component type="TextArea" name="ask_box" prop:height="90" prop:placeholder="One question at a time. No patient data, please."></anvil-component></label>
+              <anvil-component type="Button" name="ask_button" prop:text="Send the question" prop:role='["btn", "btn-sm", "btn-primary"]'></anvil-component>
+              <p class="fine">Everyone with this link sees the question.</p></section>
+          </aside>
+        </div>
+        <anvil-component type="Label" name="disclaimer" prop:role='["fine-print", "ro-note"]'></anvil-component>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

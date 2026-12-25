@@ -26,7 +26,40 @@ class Landing(LandingTemplate):
             anvil.js.get_dom_node(self.band_link).textContent = "Open your plan"
         self.dom_nodes["yt_cover"].addEventListener("click", self._play)
         self.dom_nodes["yt_cover_howto"].addEventListener("click", self._play_howto)
+        self._left = 0
         self._load_counts()
+        self._price()
+
+    def _price(self):
+        from ... import lifetime
+        s = lifetime.status()
+        if s.get("gate"):
+            self.price_line.text = ("The Buyer Room pack costs $%d once per owner, without a subscription: as many open rooms as you have clients, "
+                                    "and their questionnaire back as an Excel file." % s.get("price", 149))
+
+    # ---- the example arch: 13 stones set, some started; the button sets the next one
+    def _example(self):
+        started = {13: 60, 14: 30, 16: 100, 17: 75, 19: 45, 21: 20, 24: 10}
+        return [{"code": c, "title": t, "milestone": m, "signed": i < 13 or i == 15, "pct": 100 if i < 13 or i == 15 else started.get(i, 0),
+                 "by": "", "href": ""} for i, (c, t, m) in enumerate(self._lists)]
+
+    @handle("next_button", "click")
+    def next_button_click(self, **event_args):
+        if not self._left:
+            self.arch.restart(self._example())
+            self._left = len([s for s in self._example() if not s["signed"]])
+            self.next_button.text = "Sign off the next checklist"
+            self.try_line.text = "Example plan. Each stone is a checklist, set when someone signs it off."
+            return
+        # one stone at first, then bigger steps, so the keystone is six clicks away
+        step = 1 if self._left > 20 else min(self._left, 5)
+        hit = self.arch.sign_next(step)
+        self._left -= step
+        if self._left:
+            self.try_line.text = "%s %s is signed off. %d to go." % (hit["code"], hit["title"], self._left) if hit else "%d to go." % self._left
+        else:
+            self.try_line.text = "The keystone is in, so the timber frame comes out. The arch stands on its own."
+            self.next_button.text = "Start over"
 
     def _play(self, event):
         """Swap the video's cover for YouTube's player (privacy-enhanced); nothing loads from YouTube before this click."""
@@ -44,6 +77,10 @@ class Landing(LandingTemplate):
 
     def _load_counts(self):
         d = state.call_quiet("library_stats")
+        self._lists = (d or {}).get("lists") or [["M%d" % (1 + i // 6), "Checklist %d" % (i + 1), ""] for i in range(35)]
+        stones = self._example()
+        self._left = len([s for s in stones if not s["signed"]])
+        self.arch.show_stones(stones, open_links=False)
         if not isinstance(d, dict):
             return  # offline or the call failed: the counts written in the HTML stay
         self.cl_count.text = str(d.get("checklists") or self.cl_count.text)

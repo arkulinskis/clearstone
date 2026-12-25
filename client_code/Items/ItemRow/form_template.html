@@ -21,6 +21,12 @@
       <div class="it-cell"><h4>Evidence to keep</h4><anvil-component type="Label" name="hint" prop:role='["cs-wrap"]' bind:text="self.item['evidence_hint'] or 'Whatever proves it was done.'"></anvil-component></div>
       <div class="it-cell" anvil:name="refs_box"><h4>References</h4><anvil-component type="Label" name="refs" prop:role='["cs-code", "it-refs"]'></anvil-component></div>
     </div>
+    <div class="it-shelf" anvil:name="shelf_box">
+      <h4>Evidence from the shelf</h4>
+      <anvil-component type="RepeatingPanel" name="shelf_panel" prop:item_template="Clearstone.Items.ShelfChip" prop:role='["dk-ev"]'></anvil-component>
+      <div anvil:name="shelf_add"><anvil-component type="DropDown" name="shelf_pick"></anvil-component></div>
+      <p class="fine" anvil:name="shelf_none">Nothing on the shelf yet. <a class="cs-link" href="#evidence">Add a proof once</a> and use it on every item it covers.</p>
+    </div>
     <div class="it-form" anvil:name="form_box">
       <label class="ui-field"><span>Evidence, link or note</span>
         <anvil-component type="TextArea" name="evidence_box" prop:height="70" prop:placeholder="Link to the report, ticket or screenshot (no patient data)"></anvil-component>
