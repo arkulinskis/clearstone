@@ -26,6 +26,7 @@ FOLD = [(r"multi[- ]?factor( authentication)?|two[- ]?factor( authentication)?|\
         (r"uptime|availability|service level\w*|\bsla\b", " uptime "),
         (r"vulnerabilit\w+ scan\w*|vulnerabilit\w+|patch\w*", " vuln "),
         (r"at rest", " atrest "), (r"in transit|in motion|\btls\b|\bssl\b", " transit "),
+        (r"administrators?|admins\b|privileged (users?|accounts?)", " admin "),
         (r"employees?|personnel|workforce|team members?", " staff "),
         (r"leavers?|offboard\w*|joiners?|terminated (staff|employees?)", " leaver staff "),
         (r"adverse events?|pharmacovigilance", " adverse "),
@@ -33,8 +34,9 @@ FOLD = [(r"multi[- ]?factor( authentication)?|two[- ]?factor( authentication)?|\
 STOP = set("""a an and any are as at be been by can could did do does for from had has have how i if in into is it its may me more
 most must no not of on or our please provide describe list explain detail details so such than that the their them then there
 these they this those to was we were what when where which who whom why will with would you your yours company organization
-organisation vendor's including include used use using ensure place currently yes state following each other all enforce share support""".split())
-LIGHT = {"data": 0.3, "staff": 0.35, "customer": 0.3, "client": 0.3, "user": 0.4, "system": 0.4, "access": 0.7, "product": 0.4,
+organisation vendor's including include used use using ensure place currently yes state following each other all enforce share support
+enforced require required requires every perform performed conduct""".split())
+LIGHT = {"data": 0.3, "staff": 0.35, "customer": 0.3, "client": 0.3, "user": 0.4, "admin": 0.5, "system": 0.4, "access": 0.7, "product": 0.4,
          "document": 0.4, "privdata": 0.6}   # words nearly every question has
 _fold = [(re.compile(p), r) for p, r in FOLD]
 

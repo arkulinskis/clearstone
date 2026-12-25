@@ -13,15 +13,41 @@
 .hm-page .nd-sec :is(.hm-ms, .hm-cl, .hm-work, .hm-act, .fw-card) { padding-left: 0; padding-right: 0; }
 .ui :is(.hm-page, .ck-page) .nd-sec .cs-empty { padding-inline: 0; text-align: left; }
 
-:is(.rp-page, .ck-page) .cs-panel { background: none; border: 0; border-radius: 0; overflow: visible; }
-:is(.rp-page, .ck-page) .cs-panel-head { padding: 0 0 var(--sp-2); }
-:is(.rp-page, .ck-page) .cs-panel-body { padding: var(--sp-3) 0 0; }
-.rp-page .cs-panel + .cs-panel { margin-top: var(--sp-7); }
+:is(.rp-page, .ck-page, .tm-page, .lg-page, .fw-page, .st-page) .cs-panel { background: none; border: 0; border-radius: 0; overflow: visible; }
+:is(.rp-page, .ck-page, .tm-page, .lg-page, .fw-page, .st-page) .cs-panel-head { padding: 0 0 var(--sp-2); }
+:is(.rp-page, .ck-page, .tm-page, .lg-page, .fw-page, .st-page) .cs-panel-body { padding: var(--sp-3) 0 0; }
+:is(.rp-page, .tm-main, .tm-side) .cs-panel + .cs-panel { margin-top: var(--sp-7); }
 .ck-page .ck-side { border-left: 1px solid var(--c-line); padding-left: var(--sp-5); }
 .ck-page .ck-side .cs-panel-body { padding-top: 0; }
 .ck-page .it { padding-inline: 0; }
 .ck-page .it.open { margin-inline: -14px; padding-inline: 14px; border-radius: 12px; }
 .it-cell h4 { text-transform: none; letter-spacing: 0; font-size: .88rem; }
+
+.tm-page .tm-row, .lg-page .lg-tr, .fw-page .fw-card { padding-inline: 0; }
+.tm-page .tm-grid { gap: var(--sp-6) clamp(32px, 5vw, 72px); }
+.fw-page .cs-panel { margin-top: var(--sp-7); }
+.tm-main .cs-panel, .tm-side .cs-panel { margin: 0 0 var(--sp-7) !important; }
+.tm-page .cs-empty { padding: var(--sp-3) 0; text-align: left; }
+.lg-page .lg-th { background: none; }
+.st-page .cs-panel { margin: 0 0 var(--sp-7) !important; }
+.st-page .st-grid { gap: 0 clamp(32px, 6vw, 88px); margin-top: 0; }
+.st-page .cs-rows > div > * > *, .st-page .anvil-role-cs-rows .ws-row { padding-inline: 0; }
+.st-page .cs-head { margin-bottom: var(--sp-6); }
+
+/* questions, framework requirements and clients: open rows and columns instead of cards */
+.anvil-role-qu-list > div { gap: 0; }
+.qu-row, .qu-row.qu-big { background: none; border: 0; border-top: 1px solid var(--c-line); border-radius: 0; box-shadow: none; padding: 20px 0; }
+.qu-body { border-top: 0; padding-top: 0; }
+.qu-toggle { border: 0; background: none; }
+.qu-toggle:hover { background: var(--c-surface-2); }
+.anvil-role-cl-grid > div { gap: var(--sp-7) clamp(32px, 5vw, 72px); margin-top: var(--sp-5); }
+.cl-card { background: none; border: 0; border-top: 2px solid var(--c-ink); border-radius: 0; padding: var(--sp-4) 0 0; }
+.anvil-role-cl-mini .anvil-role-cl-list-title { flex: 1 1 100px; }
+.fw-why { border: 0; background: none; padding: 0; border-radius: 0; margin-bottom: var(--sp-6); }
+
+/* a FileLoader looks like the other buttons: Anvil draws a second dashed box and its own icon inside it */
+.anvil-file-loader.anvil-role-btn > label { border: 0; padding: 0; margin: 0; background: none; }
+.anvil-file-loader.anvil-role-btn > label > .anvil-component-icon.fa { display: none !important; }
 
 /* ---------- the arch */
 .ar { margin: 0; min-width: 0; display: grid; gap: var(--sp-3); }
@@ -72,6 +98,9 @@
 .ss { display: grid; gap: var(--sp-2); }
 .ss .ar-stage.nd-stage { height: min(46vh, 400px); }
 .rp-top { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-bottom: var(--sp-4); }
+.rp-top .rp-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rp-top .cs-stat:nth-child(n) { border: 0; }
+.rp-page .rp-rule { margin-bottom: var(--sp-6); }
 .rp-arch { margin: 0; } .rp-arch svg { width: 100%; height: auto; display: block; }
 .rp-arch figcaption { color: var(--c-muted); font-size: .85rem; margin-top: 8px; }
 
@@ -239,7 +268,7 @@
   .ar-stage.nd-stage, .ln-arch .ar-stage.nd-stage { height: 420px; }
   .ro-side { position: static; }
   .hm-arch, .hm-wait { grid-column: 1; grid-row: auto; } .hm-hero { grid-template-rows: none; gap: var(--sp-5); }
-  .rp-top { grid-template-columns: minmax(0, 1fr); } .rp-arch { max-width: 300px; }
+  .rp-top { grid-template-columns: minmax(0, 1fr); } .rp-top .rp-stats { grid-template-columns: 1fr 1fr; } .rp-arch { max-width: 300px; }
   .ck-page .ck-side { border-left: 0; padding-left: 0; }
   .anvil-role-hm-bigs > div { grid-template-columns: minmax(0, 1fr); }
   .lpc-root .ln-steps { gap: 28px; }
