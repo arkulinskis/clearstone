@@ -34,6 +34,32 @@ db_schema:
         width: 200
       name: is_demo
       type: bool
+    - admin_ui:
+        order: 6
+        width: 200
+      name: approved_text
+      type: string
+    - admin_ui:
+        order: 7
+        width: 200
+      name: approved_by
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 8
+        width: 200
+      name: approved_by_name
+      type: string
+    - admin_ui:
+        order: 9
+        width: 200
+      name: approved_at
+      type: datetime
+    - admin_ui:
+        order: 10
+        width: 200
+      name: review_by
+      type: date
     indexes: []
     server: full
     title: Question answers
@@ -215,6 +241,133 @@ db_schema:
     indexes: []
     server: full
     title: Error log
+  evidence:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: org
+      target: orgs
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: title
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: kind
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: link
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: note
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: owner
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 6
+        width: 200
+      name: issued
+      type: date
+    - admin_ui:
+        order: 7
+        width: 200
+      name: expires
+      type: date
+    - admin_ui:
+        order: 8
+        width: 200
+      name: share
+      type: bool
+    - admin_ui:
+        order: 9
+        width: 200
+      name: archived
+      type: bool
+    - admin_ui:
+        order: 10
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 11
+        width: 200
+      name: created_by_name
+      type: string
+    - admin_ui:
+        order: 12
+        width: 200
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 13
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Evidence shelf
+  evidence_use:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: org
+      target: orgs
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: evidence
+      target: evidence
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: client
+      target: clients
+      type: link_single
+    - admin_ui:
+        order: 3
+        width: 200
+      name: code
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: list_code
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: added
+      type: datetime
+    - admin_ui:
+        order: 6
+        width: 200
+      name: added_by_name
+      type: string
+    - admin_ui:
+        order: 7
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Where evidence is used
   feedback:
     client: none
     columns:
@@ -772,6 +925,183 @@ db_schema:
     indexes: []
     server: full
     title: Framework requirements
+  room_rows:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: org
+      target: orgs
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: room
+      target: rooms
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: seq
+      type: number
+    - admin_ui:
+        order: 3
+        width: 200
+      name: section
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: question
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: source
+      type: string
+    - admin_ui:
+        order: 6
+        width: 200
+      name: answer
+      type: string
+    - admin_ui:
+        order: 7
+        width: 200
+      name: status
+      type: string
+    - admin_ui:
+        order: 8
+        width: 200
+      name: approved_text
+      type: string
+    - admin_ui:
+        order: 9
+        width: 200
+      name: approved_by
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 10
+        width: 200
+      name: approved_by_name
+      type: string
+    - admin_ui:
+        order: 11
+        width: 200
+      name: approved_at
+      type: datetime
+    - admin_ui:
+        order: 12
+        width: 200
+      name: evidence
+      type: simpleObject
+    - admin_ui:
+        order: 13
+        width: 200
+      name: from_buyer
+      type: bool
+    - admin_ui:
+        order: 14
+        width: 200
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 15
+        width: 200
+      name: updated_by_name
+      type: string
+    - admin_ui:
+        order: 16
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Answer room questions
+  rooms:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: org
+      target: orgs
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: client
+      target: clients
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: token
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: title
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: intro
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: live
+      type: bool
+    - admin_ui:
+        order: 6
+        width: 200
+      name: expires
+      type: date
+    - admin_ui:
+        order: 7
+        width: 200
+      name: code_hash
+      type: string
+    - admin_ui:
+        order: 8
+        width: 200
+      name: code_fails
+      type: number
+    - admin_ui:
+        order: 9
+        width: 200
+      name: code_fail_at
+      type: datetime
+    - admin_ui:
+        order: 10
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 11
+        width: 200
+      name: created_by_name
+      type: string
+    - admin_ui:
+        order: 12
+        width: 200
+      name: opens
+      type: number
+    - admin_ui:
+        order: 13
+        width: 200
+      name: last_open
+      type: datetime
+    - admin_ui:
+        order: 14
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Client answer rooms
   subscriptions:
     client: none
     columns:
@@ -942,12 +1272,15 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: "Answer eight questions to see which compliance frameworks your app needs (SOC 2, ISO 27001, HIPAA, Law 25, medical device rules), then work one plan."
-  logo_img: "asset:icon-512.png"
-  title: "Clearstone: compliance and QA checklists for apps"
+  description: Answer eight questions to see which compliance frameworks your app needs (SOC 2, ISO 27001, HIPAA, Law 25,
+    medical device rules), then work one plan.
+  logo_img: asset:icon-512.png
+  title: 'Clearstone: compliance and QA checklists for apps'
 name: Clearstone
 native_deps:
   head_html: |
+    <link rel="stylesheet" href="_/theme/nd.css?v=5bbedab50d">
+    <script defer src="_/theme/nd-stage.js?v=001b9dac4b"></script>
     <script src="_/theme/legal-kit.js?v=9af83be19c"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/clearstone.json and run seo.py, not here) -->
     <link rel="canonical" href="https://appclearstone.com/">
@@ -1008,7 +1341,7 @@ native_deps:
     <link rel="stylesheet" href="_/theme/app.css?v=a18804ad81">
     <link rel="stylesheet" href="_/theme/cs.css?v=9d5e1a613e">
     <link rel="stylesheet" href="_/theme/cs-plan.css?v=88a8dcc284">
-    <link rel="stylesheet" href="_/theme/cs-landing.css?v=d7e2727822">
+    <link rel="stylesheet" href="_/theme/cs-landing.css?v=708bef2670">
     <link rel="stylesheet" href="_/theme/cs-pages.css?v=53d992da48">
     <script src="_/theme/app-kit.js?v=78201cab5f"></script>
 package_name: Clearstone

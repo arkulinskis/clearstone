@@ -2,13 +2,18 @@
 
     APP_NAME   shown on the offer and on the Stripe receipt
     FREE       what everyone gets (shown on the offer, so people see what they keep)
-    PAID       what $34 unlocks (shown on the offer); keep each line short
+    PAID       what the one payment unlocks (shown on the offer); keep each line short
     CAPS       fair-use limits for lifetime buyers per month, e.g. {"scans": 20} (check with Lifetime.within_cap)
     FREE_CAPS  the same limits for free users, e.g. {"scans": 3}
 Written by tools/lifetime_rollout.py from APP_MAKER/money/lifetime/plan.json; edit freely afterwards.
 """
-APP_NAME = "Clearstone"
-FREE = ["Everything you use today"]
-PAID = ["Every paid feature, for good"]
+APP_NAME = "Clearstone Buyer Room pack"
+PRICE = 149
+FREE = ["The whole plan, frameworks, sign-offs, reports and the audit log",
+        "The evidence shelf, approved answers, the answer pack and every CSV file",
+        "One answer room open at a time, with as many questions as your client sends"]
+PAID = ["As many answer rooms open at once as you have clients",
+        "Each client's questionnaire back as an Excel file, in their order, or as a page to print",
+        "Covers every workspace you own, for everyone in it"]
 CAPS = {}
 FREE_CAPS = {}

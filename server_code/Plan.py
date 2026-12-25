@@ -161,6 +161,11 @@ def get_list(code, client_id=None):
                "done_when": cu.get("done_when", ""), "evidence_hint": cu.get("evidence", ""),
                "kind": cu.get("kind", "do"), "effort": cu.get("effort", "M"), "refs": [], "custom": True}
         rows.append(_item_dict(lib, r, me, p, people))
+    from . import Evidence as EV
+    used = EV.for_list(org, cl, code)
+    for r in rows:
+        r["shelf_used"] = used.get(r["code"], [])
+    shelf = [{"id": e["id"], "title": e["title"], "fresh": e["fresh"]} for e in EV.shelf(org) if not e["archived"]]
     ls = lists.get(code)
     mi = LB.M_BY_KEY[c["milestone"]]
     qs = [{"code": q["code"], "question": q["question"]} for q in LB.QUESTIONS if code in q.get("covered_by", [])]
@@ -169,7 +174,7 @@ def get_list(code, client_id=None):
             "client": {"id": cl.get_id(), "name": cl["name"]} if cl is not None else None,
             "sign_note": (ls["sign_note"] or "") if ls is not None else "",
             "owner_id": ls["owner"].get_id() if ls is not None and ls["owner"] is not None else "",
-            "questions": qs, "people": people}
+            "questions": qs, "people": people, "shelf": shelf}
 
 
 # ------------------------------------------------------------------ changes
@@ -357,8 +362,33 @@ def delete_custom_item(code, client_id):
     if r is None or not r["custom"]:
         return C.fail("Only items your team added can be deleted.")
     W.log(org, me, "Deleted an item", _scope_label(code, cl), (r["custom"] or {}).get("title", ""))
+    for u in list(app_tables.evidence_use.search(org=org, client=cl, code=code)):
+        u.delete()
     r.delete()
     return C.ok()
+
+
+EFFORT = {"S": (1.0, "small"), "M": (2.0, "medium"), "L": (4.0, "large")}
+
+
+def best_next(items, sums_by_code, limit=5):
+    """The open items that move the most client questions for the least work, at most one per checklist.
+    Score = client questions still uncovered that lean on the checklist, over the item's effort (S 1, M 2, L 4)."""
+    weight: dict = {}
+    for q in LB.QUESTIONS:
+        lists = [sums_by_code[c] for c in q.get("covered_by", []) if c in sums_by_code and sums_by_code[c]["in_scope"]]
+        if lists and not all(s["complete"] for s in lists):
+            for s in lists:
+                if not s["complete"]:
+                    weight[s["code"]] = weight.get(s["code"], 0) + 1
+    best = []
+    for code, n in weight.items():
+        todo = [it for it in LB.BY_CODE[code]["items"] if ((items[it["code"]]["status"] if it["code"] in items else "open") or "open") == "open"]
+        if todo:
+            it = min(todo, key=lambda i: EFFORT.get(i["effort"], EFFORT["M"])[0])
+            size, word = EFFORT.get(it["effort"], EFFORT["M"])
+            best.append((-n / size, code, {"code": it["code"], "title": it["title"], "list_code": code, "questions": n, "effort": word}))
+    return [d for _, _, d in sorted(best, key=lambda b: (b[0], b[1]))[:limit]]
 
 
 @anvil.server.callable(require_user=True)

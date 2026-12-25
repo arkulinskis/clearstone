@@ -5,6 +5,7 @@ from anvil.tables import app_tables
 
 from . import common as C
 from . import Clients
+from . import Evidence
 from . import Frameworks as F
 from . import Library as LB
 from . import Plan
@@ -40,6 +41,8 @@ def get_home():
         mine = [s for s in sums if s["milestone"] == mi["key"]]
         ms.append({"key": mi["key"], "title": mi["title"], "goal": mi["goal"], "roll": Plan.roll(mine)})
     nxt = [s for s in sums if s["in_scope"] and not s["complete"]][:5]
+    stones = [{"code": s["code"], "title": s["title"], "milestone": s["milestone"], "pct": s["tick_pct"], "signed": s["signed_off"],
+               "by": s["signed_by"], "done": s["done"], "applicable": s["applicable"]} for s in sums if s["in_scope"]]
     g = Plan.roll(sums)
     clients = [Clients.client_dict(cl, scopes, g) for cl in
                app_tables.clients.search(tables.order_by("go_live"), org=org, archived=False)][:6]
@@ -52,7 +55,8 @@ def get_home():
             big.append({"code": code, "question": q["question"], "status": st, "pct": pct,
                         "lists": [{"code": s["code"], "title": s["title"], "pct": s["pct"]} for s in lst]})
     prof = F.profile_of(org)
-    return {"ws": ws, "overall": g, "milestones": ms, "next": nxt, "clients": clients, "recent": recent,
+    return {"ws": ws, "overall": g, "milestones": ms, "next": nxt, "stones": stones, "focus": Plan.best_next(items, by_code),
+            "attention": Evidence.attention(org), "clients": clients, "recent": recent,
             "questions": Questions.counts(org, by_code), "big": big, "mine": Plan.my_work(),
             "frameworks": F.summary_for(org, me), "answered": bool(prof.get("answered")), "flags": F.flags(prof)}
 

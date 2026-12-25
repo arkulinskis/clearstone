@@ -1,5 +1,11 @@
 """The buyer question map: real questions pharma and health clients ask, each linked to the checklists that answer
-it. Coverage comes from the workspace's checklist progress (a signed-off checklist counts as complete)."""
+it. Coverage comes from the workspace's checklist progress (a signed-off checklist counts as complete).
+
+An answer has a working text and an approved text. Approving copies the first into the second with the approver's name, the time and a
+review date. Editing afterwards changes only the working text: clients (answer rooms) keep reading the approved one until someone with
+the approve right approves the change. Revoking that right keeps past approvals."""
+import datetime as dt
+
 import anvil.server
 from anvil.tables import app_tables
 
@@ -27,6 +33,24 @@ def coverage(sums_by_code, q):
     return status, pct, lists
 
 
+REVIEW_MONTHS = (3, 6, 12)
+
+
+def answer_dict(a):
+    """The answer part of a question, for pages. state: none | draft | approved | changed (approved, then edited) | late."""
+    if a is None:
+        return {"answer": "", "answer_by": "", "answer_at": None, "approved_text": "", "approved_by": "", "approved_at": None,
+                "review_by": None, "answer_state": "none"}
+    text, ok_text = (a["text"] or "").strip(), (a["approved_text"] or "").strip()
+    if ok_text:
+        st = "changed" if text != ok_text else "late" if a["review_by"] and a["review_by"] < dt.date.today() else "approved"
+    else:
+        st = "draft" if text else "none"
+    return {"answer": a["text"] or "", "answer_by": a["updated_by_name"] or "", "answer_at": C.iso(a["updated"]),
+            "approved_text": a["approved_text"] or "", "approved_by": a["approved_by_name"] or "",
+            "approved_at": C.iso(a["approved_at"]), "review_by": C.iso(a["review_by"]), "answer_state": st}
+
+
 def global_sums(org):
     items, lists = Plan.states(org)
     return {c["code"]: Plan.summarize(c, items, lists) for c in LB.GLOBAL}
@@ -48,16 +72,15 @@ def get_questions():
     out = []
     for q in LB.QUESTIONS:
         status, pct, lists = coverage(sums, q)
-        a = answers.get(q["code"])
         out.append({"code": q["code"], "theme": q.get("theme", ""), "question": q["question"],
                     "who_asks": q.get("who_asks", ""), "why": q.get("why_they_ask", ""),
                     "good_answer": q.get("good_answer", ""), "status": status, "pct": pct,
                     "lists": [{"code": s["code"], "title": s["title"], "pct": s["pct"], "complete": s["complete"],
                                "in_scope": s["in_scope"], "milestone": s["milestone"]} for s in lists],
-                    "answer": (a["text"] or "") if a else "",
-                    "answer_by": (a["updated_by_name"] or "") if a else "",
-                    "answer_at": C.iso(a["updated"]) if a else None, "can_edit": p["can_edit"]})
-    return {"ws": W.ws_dict(me), "questions": out, "themes": THEMES, "counts": counts(org, sums)}
+                    "can_edit": p["can_edit"], "can_approve": p["can_approve"]})
+        out[-1].update(answer_dict(answers.get(q["code"])))
+    return {"ws": W.ws_dict(me), "questions": out, "themes": THEMES, "counts": counts(org, sums),
+            "answers": {k: len([q for q in out if q["answer_state"] == k]) for k in ("none", "draft", "approved", "changed", "late")}}
 
 
 @anvil.server.callable(require_user=True)
@@ -71,11 +94,46 @@ def save_answer(code, text):
         r = app_tables.answers.add_row(org=org, code=code, is_demo=False)
     r.update(text=text, updated=C.now(), updated_by_name=C.name_of(me))
     W.log(org, me, "Saved an answer", code, text[:200])
-    return C.ok(answer_by=C.name_of(me), answer_at=C.iso(r["updated"]))
+    return C.ok(**answer_dict(r))
+
+
+@anvil.server.callable(require_user=True)
+def approve_answer(code, text, months=12):
+    """Approve the text on the screen (it must be the saved one, so nobody approves words they didn't see)."""
+    me, org, m, p = W.ctx("approve")
+    r = app_tables.answers.get(org=org, code=code)
+    if r is None or not (r["text"] or "").strip():
+        return C.fail("Save an answer first.")
+    if C.text(text, 3000, multiline=True) != r["text"]:
+        return C.fail("The answer changed since you opened it. Save it, read it again, then approve.")
+    months = months if months in REVIEW_MONTHS else 12
+    r.update(approved_text=r["text"], approved_by=me, approved_by_name=C.name_of(me), approved_at=C.now(),
+             review_by=dt.date.today() + dt.timedelta(days=int(round(months * 30.4))))
+    W.log(org, me, "Approved an answer", code, "Written by %s. Review by %s." % (r["updated_by_name"] or "someone", r["review_by"]))
+    return C.ok(**answer_dict(r))
+
+
+@anvil.server.callable(require_user=True)
+def withdraw_answer(code):
+    me, org, m, p = W.ctx("approve")
+    r = app_tables.answers.get(org=org, code=code)
+    if r is None or not r["approved_text"]:
+        return C.ok(**answer_dict(r))
+    W.log(org, me, "Withdrew an approved answer", code, "Was approved by %s." % (r["approved_by_name"] or "someone"))
+    r.update(approved_text="", approved_by=None, approved_by_name="", approved_at=None, review_by=None)
+    return C.ok(**answer_dict(r))
 
 
 # ------------------------------------------------------------------ answer pack (download)
 STATUS_LABEL = {"covered": "Covered", "partly": "Partly covered", "open": "Not covered yet", "na": "Out of scope"}
+
+
+def approval_line(d):
+    if d["answer_state"] in ("approved", "late"):
+        return "Approved by %s, %s" % (d["approved_by"] or "someone", (d["approved_at"] or "")[:10])
+    if d["answer_state"] == "changed":
+        return "Edited since it was approved on %s" % (d["approved_at"] or "")[:10]
+    return "Not approved yet" if d["answer_state"] == "draft" else ""
 
 
 def _pack_rows(org):
@@ -83,13 +141,14 @@ def _pack_rows(org):
     items, lists = Plan.states(org)
     sums = {c["code"]: Plan.summarize(c, items, lists) for c in LB.GLOBAL}
     answers = {r["code"]: r for r in app_tables.answers.search(org=org)}
+    on_shelf = {u["code"] for u in app_tables.evidence_use.search(org=org, client=None) if u["evidence"] is not None}
     rows = []
     for q in LB.QUESTIONS:
         status, pct, lst = coverage(sums, q)
         a = answers.get(q["code"])
         support = []
         for s in lst:
-            ev = len([1 for k, r in items.items() if r["list_code"] == s["code"] and (r["evidence"] or "").strip()
+            ev = len([1 for k, r in items.items() if r["list_code"] == s["code"] and ((r["evidence"] or "").strip() or k in on_shelf)
                       and (r["status"] or "") in ("done", "verified")])
             support.append({"code": s["code"], "title": s["title"], "pct": s["pct"], "in_scope": s["in_scope"],
                             "signed_by": s["signed_by"], "signed_at": s["signed_at"], "verified": s["verified"],
@@ -97,7 +156,7 @@ def _pack_rows(org):
         rows.append({"code": q["code"], "theme": q.get("theme", ""), "who": q.get("who_asks", ""),
                      "question": q["question"], "good": q.get("good_answer", ""), "status": status, "pct": pct,
                      "answer": (a["text"] or "").strip() if a else "", "by": (a["updated_by_name"] or "") if a else "",
-                     "at": C.iso(a["updated"]) if a else None, "support": support})
+                     "at": C.iso(a["updated"]) if a else None, "support": support, "approval": approval_line(answer_dict(a))})
     return rows
 
 
@@ -106,11 +165,11 @@ def _csv(org, rows):
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(["code", "theme", "who_asks", "question", "status", "coverage_pct", "our_answer", "answered_by",
-                "answered_at_utc", "supporting_checklists"])
+                "answered_at_utc", "supporting_checklists", "approval"])
     for r in rows:
         w.writerow([W.safe_cell(x) for x in (
             r["code"], r["theme"], r["who"], r["question"], STATUS_LABEL[r["status"]], r["pct"], r["answer"], r["by"],
-            r["at"] or "", "; ".join("%s %s (%d%%)" % (s["code"], s["title"], s["pct"]) for s in r["support"]))])
+            r["at"] or "", "; ".join("%s %s (%d%%)" % (s["code"], s["title"], s["pct"]) for s in r["support"]), r["approval"])])
     return buf.getvalue()
 
 
@@ -148,8 +207,8 @@ def _html(org, rows, me):
                 e(r["code"]), e(r["question"]), r["status"], STATUS_LABEL[r["status"]], r["pct"]))
             out.append("<div class='fine'>Usually asked by: %s</div>" % e(r["who"]))
             if r["answer"]:
-                out.append("<div class='ans'>%s</div><div class='fine'>Answer saved by %s, %s</div>" % (
-                    e(r["answer"]), e(r["by"] or "the team"), e((r["at"] or "")[:10])))
+                out.append("<div class='ans'>%s</div><div class='fine'>Answer saved by %s, %s. %s.</div>" % (
+                    e(r["answer"]), e(r["by"] or "the team"), e((r["at"] or "")[:10]), e(r["approval"])))
             else:
                 out.append("<div class='todo'>Not answered yet. A strong answer includes: %s</div>" % e(r["good"]))
             if r["support"]:

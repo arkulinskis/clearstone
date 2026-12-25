@@ -86,6 +86,8 @@ def fill(org, owner):
                     app_tables.item_state.add_row(org=org, client=cl, code=it["code"], list_code=c["code"],
                                                   status="done", done_by=doer, done_by_name=C.name_of(doer),
                                                   done_at=now - dt.timedelta(days=rnd.randint(1, 15)), is_demo=False)
+    from . import SampleRoom
+    SampleRoom.fill(org, owner, pharma, team)
     W.log(org, owner, "Loaded sample progress", org["name"],
           "Fictional team mates, two fictional clients and %d ticked items, for exploring." % n)
 

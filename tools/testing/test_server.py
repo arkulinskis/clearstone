@@ -351,6 +351,107 @@ assert not T.users.search(is_demo=True) and M["DemoData"].state() == "removed"
 ok(call("demo_load"))
 assert len(T.users.search(is_demo=True)) == len(M["DemoData"].DEMO_USERS)
 
+# ---------------------------------------------------------------------------------- New Dawn: evidence, approvals, answer rooms
+rae, sol, eve = person("rae@example.com", "Rae"), person("sol@example.com", "Sol"), person("eve@example.com", "Eve")
+as_user(rae)
+ok(call("create_org", "Room Co", "An app", "cloud", ["Canada"], False))
+rorg = rae["current_org"]
+T.members.add_row(org=rorg, user=sol, role="contributor", can_approve=False, added=now, added_by_name="Rae", is_demo=False)
+sol["current_org"] = rorg
+ncl = ok(call("add_client", "Pinecrest Clinic", "hospital", "", None, ""))["id"]
+ncl2 = ok(call("add_client", "Harbour Clinic", "hospital", "", None, ""))["id"]
+soon, gone = (dt.date.today() + dt.timedelta(days=9)).isoformat(), (dt.date.today() - dt.timedelta(days=2)).isoformat()
+bad(call("save_evidence", "", {"title": "x"}))
+bad(call("save_evidence", "", {"title": "Bad link", "link": "javascript:alert(1)"}))
+e1 = ok(call("save_evidence", "", {"title": "Backup policy", "kind": "policy", "link": "https://example.com/a", "expires": soon, "share": True}))["id"]
+e2 = ok(call("save_evidence", "", {"title": "Old pentest", "kind": "report", "expires": gone, "share": True}))["id"]
+e3 = ok(call("save_evidence", "", {"title": "Private memo", "share": False}))["id"]
+ok(call("use_evidence", e1, "BCK-01.01")); ok(call("use_evidence", e1, "CQ-01.03", ncl)); ok(call("use_evidence", e1, "CQ-01.03", ncl2))
+ok(call("use_evidence", e1, "BCK-01.01"))
+g = call("get_evidence")
+assert g["counts"] == {"total": 3, "uses": 3, "expired": 1, "soon": 1, "saved": 2}, g["counts"]
+li = call("get_list", "BCK-01")
+it0 = next(i for i in li["items"] if i["code"] == "BCK-01.01")
+assert it0["shelf_used"][0]["title"] == "Backup policy" and it0["status"] == "open", "evidence never ticks an item"
+assert call("evidence_fits", e1)["fits"], "suggests more items"
+bad(call("delete_evidence", e1)); ok(call("delete_evidence", ok(call("save_evidence", "", {"title": "Unused"}))["id"]))
+assert b"BEGIN:VEVENT" in anvil.server.call("evidence_calendar").get_bytes()
+assert any(a["tone"] == "bad" for a in call("get_home")["attention"]) and len(call("get_home")["focus"]) == 5
+# approvals: contributor writes, only an approver approves, and what the approver read is what gets approved
+as_user(sol)
+ok(call("save_answer", "Q-03", "TLS and AES-256 everywhere."))
+assert denied("approve_answer", "Q-03", "TLS and AES-256 everywhere.")
+as_user(rae)
+bad(call("approve_answer", "Q-03", "Something else"))
+assert ok(call("approve_answer", "Q-03", "TLS and AES-256 everywhere.", 6))["answer_state"] == "approved"
+as_user(sol)
+assert ok(call("save_answer", "Q-03", "New words"))["answer_state"] == "changed"
+as_user(rae)
+rid = ok(call("create_room", ncl))["id"]
+r = ok(call("add_room_questions", rid, "HOSTING\n1. Is customer data encrypted at rest and in transit?\n2) What is your parking policy?\n1. Is customer data encrypted at rest and in transit?"))
+assert (r["added"], r["skipped"]) == (2, 1), r
+d = call("get_room", rid)
+assert d["rows"][0]["section"] == "Hosting" and d["rows"][0]["suggest"][0]["key"] == "Q-03", d["rows"][0]
+assert d["rows"][0]["suggest"][0]["text"] == "TLS and AES-256 everywhere.", "only the approved text is offered"
+assert not d["rows"][1]["suggest"], "no match is better than a wrong one"
+bad(call("set_room_live", rid, True), "nothing approved yet")
+a, b = d["rows"][0]["id"], d["rows"][1]["id"]
+as_user(sol)
+assert ok(call("set_room_row", a, "use", "Q-03"))["row_status"] == "draft", "without the right it waits"
+assert denied("set_room_row", a, "approve") and denied("set_room_live", rid, True) and denied("update_room", rid, "Abc", "", "", None)
+as_user(rae)
+ok(call("set_room_row", a, "approve")); ok(call("set_room_row", a, "evidence", [e1, e2, e3])); ok(call("set_room_live", rid, True))
+tok = call("get_room", rid)["room"]["token"]
+as_user(None)
+pub = ok(call("open_room", tok))
+assert [x["answer"] for x in pub["rows"]] == ["TLS and AES-256 everywhere."] and [e["title"] for e in pub["evidence"]] == ["Backup policy"], pub
+assert "Rae" not in json.dumps(pub) and "example.com/a" in json.dumps(pub)
+bad(call("open_room", "nope")); bad(call("open_room", tok[:-1] + "_"))
+assert len(ok(call("ask_in_room", tok, "", "Who answers the phone on weekends?"))["waiting"]) == 2
+assert call("get_ws") if False else denied("get_room", rid)
+as_user(sol)
+ok(call("set_room_row", a, "answer", "Edited later"))
+as_user(None)
+assert call("open_room", tok)["rows"][0]["answer"] == "TLS and AES-256 everywhere.", "clients keep the approved text"
+as_user(rae)
+assert any("1 new question" in x["text"] for x in call("get_home")["attention"])
+ok(call("set_member", next(x["id"] for x in call("get_team")["members"] if x["name"] == "Sol"), "contributor", True))
+ok(call("update_room", rid, "Room", "Hi", "", "secret-7"))
+as_user(None)
+assert call("open_room", tok).get("need_code") and not call("open_room", tok, "wrong-1")["ok"] and call("open_room", tok, "secret-7")["ok"]
+for i in range(13):
+    call("open_room", tok, "wrong-1")
+bad(call("open_room", tok, "secret-7"), "locked after many wrong codes")
+as_user(eve)
+ok(call("create_org", "Other Co", "", "cloud", [], False))
+for f, args in (("get_room", (rid,)), ("set_room_row", (a, "delete")), ("export_room", (rid,)), ("use_evidence", (e1, "BCK-01.01")), ("save_evidence", (e1, {"title": "Mine now"}))):
+    assert denied(f, *args), f + " must stay inside the workspace"
+as_user(rae)
+xl = anvil.server.call("export_room", rid, "xlsx").get_bytes()
+back = M["Sheets"].read_xlsx(xl)
+assert back[0][1] == "Question" and back[1][2] == "TLS and AES-256 everywhere."
+import anvil as _anvil  # noqa: E402
+rid2 = ok(call("create_room", ncl2))["id"]
+assert ok(call("add_room_file", rid2, _anvil.BlobMedia("x", xl, "their.xlsx")))["added"] == 3
+bad(call("add_room_file", rid2, _anvil.BlobMedia("x", b"nope", "their.xlsx")))
+assert ok(call("use_close_matches", rid2))["drafted"] >= 1
+# the pack: one open room is free, the second needs it; an owner's purchase covers the whole workspace
+first = call("get_room", rid2)["rows"][0]["id"]
+ok(call("set_room_row", first, "approve"))
+anvil.secrets.SECRETS["stripe_secret_key"] = "sk_test_abc123"
+assert call("set_room_live", rid2, True).get("locked") and call("export_room", rid2, "xlsx").get("locked")
+assert anvil.server.call("export_room", rid2, "csv").get_bytes()
+T.lifetime_purchases.add_row(user=rae, email="rae@example.com", status="paid", created=now)
+ok(call("set_room_live", rid2, True))
+as_user(sol)
+assert anvil.server.call("export_room", rid2, "xlsx").get_bytes()[:2] == b"PK", "the owner's pack covers the team"
+as_user(rae)
+del anvil.secrets.SECRETS["stripe_secret_key"]
+assert call("verify_audit")["intact"]
+ok(call("delete_room", rid2)); ok(call("set_room_live", rid, False))
+as_user(None)
+bad(call("open_room", tok, "secret-7"))
+
 # ---------------------------------------------------------------------------------- Privacy & Terms
 if "legal_server" in M:
     as_user(ana)
@@ -366,7 +467,8 @@ assert "email" in r["tables"]["users"] and "name" in r["tables"]["orgs"] and r["
 
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
-PUBLIC = {"log_client_error", "get_me", "session_ping", "submit_feedback", "library_stats", "library_sources", "legal_state", "legal_accept", "lifetime_status", "lifetime_confirm", "subscription_status", "subscription_confirm", "items_status", "items_checkout", "items_confirm"}
+PUBLIC = {"log_client_error", "get_me", "session_ping", "submit_feedback", "library_stats", "library_sources", "legal_state", "legal_accept", "lifetime_status", "lifetime_confirm", "subscription_status", "subscription_confirm", "items_status", "items_checkout", "items_confirm",
+          "open_room", "ask_in_room"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue
