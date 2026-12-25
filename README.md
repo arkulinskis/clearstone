@@ -56,7 +56,7 @@ whole checklist not applicable (managers). The buyer questions it helps answer.
 
 **Overview (#home):** readiness beside the 3D readiness arch (one stone per checklist in scope: outline = not started, grey = in progress,
 limestone with a seal = signed off), what needs attention (expired evidence, answers past review, client questions waiting), the five open items
-that help most buyer questions, frameworks in scope and profile warnings, the two big buyer questions, stages, clients with go-live countdowns, items assigned to me, recent activity.
+that help most buyer questions, frameworks in scope and profile warnings, the two big buyer questions, milestones, clients with go-live countdowns, items assigned to me, recent activity.
 
 **Clients (#clients, #client/<id>):** each client gets its own four checklists; readiness = half its own checklists,
 half the global plan; go-live date, notes, archive.

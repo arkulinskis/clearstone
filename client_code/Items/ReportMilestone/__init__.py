@@ -18,4 +18,4 @@ class ReportMilestone(ReportMilestoneTemplate):
         self.pct.text = state.pct(r.get("pct"))
         self.meter.value = r.get("pct") or 0
         self.meter.tone = "good" if r.get("lists") and r.get("complete") == r.get("lists") else "brand"
-        self.meter.label = m.get("title") or "Stage"
+        self.meter.label = m.get("title") or "Milestone"

@@ -13,9 +13,9 @@
 .hm-page .nd-sec :is(.hm-ms, .hm-cl, .hm-work, .hm-act, .fw-card) { padding-left: 0; padding-right: 0; }
 .ui :is(.hm-page, .ck-page) .nd-sec .cs-empty { padding-inline: 0; text-align: left; }
 
-:is(.rp-page, .ck-page, .tm-page, .lg-page, .fw-page, .st-page) .cs-panel { background: none; border: 0; border-radius: 0; overflow: visible; }
-:is(.rp-page, .ck-page, .tm-page, .lg-page, .fw-page, .st-page) .cs-panel-head { padding: 0 0 var(--sp-2); }
-:is(.rp-page, .ck-page, .tm-page, .lg-page, .fw-page, .st-page) .cs-panel-body { padding: var(--sp-3) 0 0; }
+:is(.rp-page, .ck-page, .tm-page, .lg-page, .fw-page, .st-page, .sc-page) .cs-panel { background: none; border: 0; border-radius: 0; overflow: visible; }
+:is(.rp-page, .ck-page, .tm-page, .lg-page, .fw-page, .st-page, .sc-page) .cs-panel-head { padding: 0 0 var(--sp-2); }
+:is(.rp-page, .ck-page, .tm-page, .lg-page, .fw-page, .st-page, .sc-page) .cs-panel-body { padding: var(--sp-3) 0 0; }
 :is(.rp-page, .tm-main, .tm-side) .cs-panel + .cs-panel { margin-top: var(--sp-7); }
 .ck-page .ck-side { border-left: 1px solid var(--c-line); padding-left: var(--sp-5); }
 .ck-page .ck-side .cs-panel-body { padding-top: 0; }
@@ -295,3 +295,14 @@
   .qu-top-side { flex-wrap: wrap; justify-content: flex-end; }
 }
 @media print { .ro-split { display: block; } .ro-side { position: static; margin-top: 24px; } .ro-a { break-inside: avoid; } }
+
+/* compliance profile and Your profile: open sections, lines instead of boxes */
+.sc-page .sc-grid { gap: var(--sp-7) clamp(32px, 6vw, 88px); }
+.sc-page .sc-apply { border-top: 1px solid var(--c-line); }
+.sc-page .sc-flag, .sc-page .sc-flag.note { background: none; border: 0; padding: 6px 0; }
+.sc-cta { background: none; border: 0; border-block: 1px solid var(--c-line); border-radius: 0; padding-inline: 0; }
+.pf-page .ui-card { background: none; border: 0; border-top: 1px solid var(--c-line); border-radius: 0; box-shadow: none; padding: 20px 0 0; }
+.pf-page .pf-grid { gap: 36px clamp(32px, 6vw, 72px); }
+.pf-page .pf-more { margin-top: 36px; padding-top: 8px; }
+.pf-page .pf-links button, .pf-page .pf-links a { padding-inline: 0; }
+.pf-page .pf-links button:hover, .pf-page .pf-links a:hover { background: none; color: var(--c-brand); }

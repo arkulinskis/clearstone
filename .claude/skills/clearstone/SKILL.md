@@ -153,7 +153,7 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
 - **Pack:** gate only through `Pack.unlocked(org, me)`; what was free on 2026-12-25 stays free.
 - **Readiness arch:** `Components/Arch` + `theme/assets/cs-nd.js` (`CSArch.mount / layout / still`); one stone per checklist in scope.
   `Dialogs/StoneSet` lays the stone after a real sign-off.
-- **Words people see:** Checklist and Item; the groups M1 to M6 are called "stages".
+- **Words people see:** Milestone > Checklist > Item (M1 to M6 are milestones), never epic or story.
 - **CSS files:** cs-nd.css (New Dawn: open sections, ar- ev- rm- dk- ro-), cs.css (shared), cs-plan.css (home/plan/checklist/items, prefixes hm- pl- ck- it-), cs-landing.css
   (ln- st-), cs-pages.css (cl- qu- rp- tm- lg-).
 
