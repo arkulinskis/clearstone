@@ -19,6 +19,9 @@
 .ui-wrap .cs-panel + .cs-panel { margin-top: var(--sp-7); }
 .ck-page .ck-side { border-left: 1px solid var(--c-line); padding-left: var(--sp-5); }
 .ck-page .ck-side .cs-panel-body { padding-top: 0; }
+.ck-page .it { padding-inline: 0; }
+.ck-page .it.open { margin-inline: -14px; padding-inline: 14px; border-radius: 12px; }
+.it-cell h4 { text-transform: none; letter-spacing: 0; font-size: .88rem; }
 
 /* ---------- the arch */
 .ar { margin: 0; min-width: 0; display: grid; gap: var(--sp-3); }

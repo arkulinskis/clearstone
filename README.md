@@ -54,14 +54,24 @@ open/close all. Sign-off panel: an approver signs off the checklist as a whole w
 items, and reports count it as fully done while its items stay open (the user's rule). Reopen with a reason; mark a
 whole checklist not applicable (managers). The buyer questions it helps answer.
 
-**Overview (#home):** readiness, frameworks in scope and profile warnings, the two big buyer questions with the checklists behind them, milestones, next
-unfinished checklists, clients with go-live countdowns, items assigned to me, recent activity.
+**Overview (#home):** readiness beside the 3D readiness arch (one stone per checklist in scope: outline = not started, grey = in progress,
+limestone with a seal = signed off), what needs attention (expired evidence, answers past review, client questions waiting), the five open items
+that help most buyer questions, frameworks in scope and profile warnings, the two big buyer questions, stages, clients with go-live countdowns, items assigned to me, recent activity.
 
 **Clients (#clients, #client/<id>):** each client gets its own four checklists; readiness = half its own checklists,
 half the global plan; go-live date, notes, archive.
 
-**Buyer questions (#questions):** the 47 questions by theme with coverage (covered / partly / not yet), why buyers ask,
+**Buyer questions (#questions):** the 52 questions by theme with coverage (covered / partly / not yet), why buyers ask,
 what a good answer looks like, linked checklists, and your team's saved answer.
+An approver approves an answer with a review date; editing it afterwards makes a draft and the approved text stays in use until the change is approved.
+
+**Evidence shelf (#evidence):** one proof (title, link, dates, owner) used by any number of items and clients. Expired proof stops counting,
+shows on the overview and is hidden from clients. Expiry dates download as a calendar file.
+
+**Answer rooms (#rooms, #desk/<id>, public #room/<token>):** load a client's own questionnaire (paste, .xlsx, .csv). Word matching
+(`server_code/Match.py`, no AI) suggests answers you already approved; a person picks, writes and approves each one. The client opens one
+private link (end date, access code, can be closed), reads approved answers only and can ask a follow-up. Export: CSV; Excel, a print page, or
+the answers written into the client's own .xlsx (`Sheets.fill_xlsx` touches only empty answer cells).
 
 **Readiness report (#report):** printable: milestones, frameworks in scope (requirements met, plan evidence), clients, sign-off register, out-of-scope list with
 reasons, question coverage, stack gaps.
@@ -80,9 +90,9 @@ settings; every change is logged with a SHA-256 chain (prev hash + seq + time + 
    HMAC-signed, so a database edit can't be hidden by recomputing the chain. Don't change or delete it later:
    entries signed with it can only be verified with it.
 5. Admin status report (users, rows, errors): `/_/api/admin/status` while signed in as an admin.
-6. Lifetime access ($34, optional): everything stays free until you add the App Secret `stripe_secret_key`.
-   Gate a paid feature with `lifetime.gate("Name")` (client) and `Lifetime.unlocked(user)` (server); review buyers
-   in Admin → Lifetime sales. Steps: `APP_MAKER/money/lifetime/STRIPE_SETUP.md`.
+6. Buyer Room pack ($149 once, optional): everything is unlocked until you add the App Secret `stripe_secret_key`. After that,
+   more than one open answer room, the Excel and print exports and filling in the client's own file need the pack; everything that existed before
+   stays free. An owner's purchase covers every workspace they own (`server_code/Pack.py`). Buyers: Admin → Lifetime sales. Steps: `APP_MAKER/money/lifetime/STRIPE_SETUP.md`.
 
 <!-- libraries:start -->
 ## Libraries and outside services
@@ -118,8 +128,8 @@ git push origin master                   # deploy
 ```
 client_code/    startup.py, router.py, state.py, auth.py, legal.py; Layouts/Shell, Pages/*, Components/*, Items/*, Dialogs/*
 server_code/    Workspace.py (orgs, roles, invites, audit chain), Plan.py (state, ticks, sign-offs), Clients.py, Questions.py,
-                Reports.py, Sample.py, Library.py + library_data.py (generated), common.py, Accounts.py, Admin.py, DemoData.py ...
+                Evidence.py (shelf), Rooms.py (answer rooms), Match.py, Sheets.py (.xlsx/.csv), Pack.py, Reports.py, Sample.py, Library.py + library_data.py (generated), common.py, Accounts.py, Admin.py, DemoData.py ...
 content/        SPEC.md + part_a..d.json (the researched library), PAGE_BRIEF.md
-theme/assets/   app.css, icons.css (generated), app-kit.js, theme.css (spinner), icon.svg + PNG icons
+theme/assets/   app.css, icons.css (generated), app-kit.js, cs-nd.js (the arch, on ND.stage), cs-nd.css, theme.css (spinner), icon.svg + PNG icons
 tools/          check.py, assets.py, build_icons.py, make_icons.py, ui_test.py + ui/, live/drive.mjs, testing/
 ```

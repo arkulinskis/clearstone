@@ -145,7 +145,16 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
 - **Lens (the user, 2026-12-07):** a client (health AI avatar company selling to pharma) needs to know what compliance
   its medical app needs. The flagship example is "Medical Advisor" (Sample.create_example); keep every company invented.
 - **Reports rule:** `Plan.summarize` -> report_done = applicable if signed_off else done. Don't change it without the user.
-- **CSS files:** cs.css (shared), cs-plan.css (home/plan/checklist/items, prefixes hm- pl- ck- it-), cs-landing.css
+- **Approved answers and answer rooms (new-dawn, 2026-12-25):** `answers.approved_text` / `room_rows.approved_text` is the only text a client
+  ever sees; editing makes a draft beside it. `Rooms.open_room` / `ask_in_room` are the two public functions (token, optional code with a
+  lockout): never return drafts, member names or evidence that isn't shared. `Match.py` is plain word matching: tune FOLD / STOP / LIGHT and the
+  CLOSE / POSSIBLE limits, and keep "no match" better than a wrong one. `Sheets.fill_xlsx` edits the client's workbook as text, only empty cells.
+- **Evidence shelf:** `Evidence.py`; one evidence row, many evidence_use rows; expired proof stops counting.
+- **Pack:** gate only through `Pack.unlocked(org, me)`; what was free on 2026-12-25 stays free.
+- **Readiness arch:** `Components/Arch` + `theme/assets/cs-nd.js` (`CSArch.mount / layout / still`); one stone per checklist in scope.
+  `Dialogs/StoneSet` lays the stone after a real sign-off.
+- **Words people see:** Checklist and Item; the groups M1 to M6 are called "stages".
+- **CSS files:** cs-nd.css (New Dawn: open sections, ar- ev- rm- dk- ro-), cs.css (shared), cs-plan.css (home/plan/checklist/items, prefixes hm- pl- ck- it-), cs-landing.css
   (ln- st-), cs-pages.css (cl- qu- rp- tm- lg-).
 
 ## Recipes
