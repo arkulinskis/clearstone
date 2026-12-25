@@ -376,6 +376,8 @@ it0 = next(i for i in li["items"] if i["code"] == "BCK-01.01")
 assert it0["shelf_used"][0]["title"] == "Backup policy" and it0["status"] == "open", "evidence never ticks an item"
 assert call("evidence_fits", e1)["fits"], "suggests more items"
 bad(call("delete_evidence", e1)); ok(call("delete_evidence", ok(call("save_evidence", "", {"title": "Unused"}))["id"]))
+_ix = anvil.server.call("evidence_index").get_bytes().decode("utf-8")
+assert "Backup policy" in _ix and "BCK-01." in _ix and "Expired" in _ix, _ix[:400]
 assert b"BEGIN:VEVENT" in anvil.server.call("evidence_calendar").get_bytes()
 assert any(a["tone"] == "bad" for a in call("get_home")["attention"]) and len(call("get_home")["focus"]) == 5
 # approvals: contributor writes, only an approver approves, and what the approver read is what gets approved

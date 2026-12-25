@@ -66,7 +66,7 @@ what a good answer looks like, linked checklists, and your team's saved answer.
 An approver approves an answer with a review date; editing it afterwards makes a draft and the approved text stays in use until the change is approved.
 
 **Evidence shelf (#evidence):** one proof (title, link, dates, owner) used by any number of items and clients. Expired proof stops counting,
-shows on the overview and is hidden from clients. Expiry dates download as a calendar file.
+shows on the overview and is hidden from clients. Expiry dates download as a calendar file, and the whole shelf as a CSV for an auditor.
 
 **Answer rooms (#rooms, #desk/<id>, public #room/<token>):** load a client's own questionnaire (paste, .xlsx, .docx, .csv). Word matching
 (`server_code/Match.py`, no AI) suggests answers you already approved; a person picks, writes and approves each one. The client opens one

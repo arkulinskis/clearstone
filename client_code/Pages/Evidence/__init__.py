@@ -35,6 +35,7 @@ class Evidence(EvidenceTemplate):
         self.add_button.visible = self.empty_add.visible = edit
         any_yet = bool(d["evidence"])
         self.empty.visible, self.full.visible = not any_yet, any_yet
+        self.list_button.visible = any_yet
         self.calendar_button.visible = any(e["expires"] for e in d["evidence"])
         line = "%s, used %s." % (state.plural(c["total"], "piece") + " of evidence", state.plural(c["uses"], "time"))
         if c["saved"]:
@@ -90,6 +91,14 @@ class Evidence(EvidenceTemplate):
     @handle("empty_add", "click")
     def empty_add_click(self, **event_args):
         self._edit()
+
+    @handle("list_button", "click")
+    def list_button_click(self, **event_args):
+        r = anvil.server.call("evidence_index")
+        if isinstance(r, dict):
+            state.toast(r["error"], "error")
+            return
+        anvil.media.download(r)
 
     @handle("calendar_button", "click")
     def calendar_button_click(self, **event_args):

@@ -6,8 +6,11 @@ Rules
 - Archiving keeps the record of where it was used. Deleting is only possible while nothing uses it.
 - `share` decides whether clients in an answer room may see the title, the dates and the link. Off by default.
 """
+import csv
 import datetime as dt
+import io
 
+import anvil
 import anvil.server
 import anvil.tables as tables
 from anvil.tables import app_tables
@@ -274,13 +277,33 @@ def _ics(text):
 
 
 @anvil.server.callable(require_user=True)
+def evidence_index():
+    """The whole shelf as a CSV: one line for each item a piece proves, the list an auditor asks for. Always free."""
+    me, org, m, p = W.ctx()
+    rows = shelf(org)
+    if not rows:
+        return C.fail("The shelf is empty. Add a piece of evidence first.")
+    say = {"ok": "Current", "none": "No expiry date", "soon": "Expires within %d days" % SOON_DAYS, "expired": "Expired"}
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["Evidence", "Kind", "Status", "Made on", "Good until", "Kept by", "Link", "Checklist", "Item", "What it proves", "Client", "Note"])
+    for e in rows:
+        for u in e["uses"] or [{"list_code": "", "code": "", "title": "", "client": ""}]:
+            w.writerow([W.safe_cell(c) for c in (
+                e["title"], e["kind_label"], "Archived" if e["archived"] else say[e["fresh"]], e["issued"], e["expires"], e["owner_name"],
+                e["link"], u["list_code"], u["code"], u["title"], u["client"], e["note"])])
+    W.log(org, me, "Downloaded the evidence list", "", "%d pieces." % len(rows))
+    return anvil.BlobMedia("text/csv", ("\ufeff" + buf.getvalue()).encode("utf-8"), name="evidence-list.csv")
+
+
+@anvil.server.callable(require_user=True)
 def evidence_calendar():
     """Every expiry and review date as a calendar file (all-day events with an alert two weeks ahead)."""
     me, org, m, p = W.ctx()
     stamp = C.now().strftime("%Y%m%dT%H%M%SZ")
     dates = [(e["expires"], "Evidence expires: " + (e["title"] or ""), "ev-" + e.get_id())
              for e in app_tables.evidence.search(org=org, archived=False) if e["expires"]]
-    dates += [(a["review_by"], "Review our answer to " + a["code"], "an-" + a["code"])
+    dates += [(a["review_by"], "Review our answer to " + a["code"], "an-" + org.get_id() + a["code"])
               for a in app_tables.answers.search(org=org) if a["review_by"] and a["approved_text"]]
     if not dates:
         return C.fail("Nothing has a date yet. Give a piece of evidence an expiry date first.")
@@ -292,6 +315,5 @@ def evidence_calendar():
                 "SUMMARY:" + _ics("%s (%s)" % (title, org["name"]))[:200], "BEGIN:VALARM", "ACTION:DISPLAY",
                 "DESCRIPTION:" + _ics(title)[:200], "TRIGGER:-P14D", "END:VALARM", "END:VEVENT"]
     out.append("END:VCALENDAR")
-    import anvil
     W.log(org, me, "Downloaded the date calendar", "", "%d dates." % len(dates))
     return anvil.BlobMedia("text/calendar", ("\r\n".join(out) + "\r\n").encode("utf-8"), name="clearstone-dates.ics")
