@@ -31,7 +31,8 @@
 .lg-page .lg-th { background: none; }
 .st-page .cs-panel { margin: 0 0 var(--sp-7) !important; }
 .st-page .st-grid { gap: 0 clamp(32px, 6vw, 88px); margin-top: 0; }
-.st-page .cs-rows > div > * > *, .st-page .anvil-role-cs-rows .ws-row { padding-inline: 0; }
+.st-page .st-row { padding-inline: 0; }
+.anvil-role-cl-grid { margin-bottom: var(--sp-5); }
 .st-page .cs-head { margin-bottom: var(--sp-6); }
 
 /* questions, framework requirements and clients: open rows and columns instead of cards */
@@ -283,8 +284,11 @@
   .ev-search, .ro-search { flex: 1 1 100%; margin: 0; }
   .rm-item { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .dk-progress { grid-template-columns: minmax(0, 1fr); }
-  .ln-flow { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .ln-f { grid-template-rows: none; } .ln-f p { min-height: 0; } .ln-f > * { padding-right: 0; }
+  .ln-flow { grid-template-columns: minmax(0, 1fr); } .ln-f { display: contents; } .ln-f b { display: none; }
+  .ln-f > * { padding: 4px 0; } .ln-f p { min-height: 0; border: 0; }
+  .ln-f1 p { border-top: 1px solid var(--c-line); padding-top: 18px; } .ln-f3 p { padding-bottom: 18px; }
+  .ln-f > :nth-child(2) { order: 1; } .ln-f > :nth-child(3) { order: 2; } .ln-f > :nth-child(4) { order: 3; }
+  .lpc-root .lpc-stat:nth-child(odd) { padding-left: 0; }
   .ln-tree { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .ln-tree ul { grid-column: 1; margin-left: 40px; } .ln-tree ul::after { display: none; } .ln-tree ul::before { top: -20px; }
   .at { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 4px 12px; } .at-go { grid-column: 2; }
