@@ -144,6 +144,172 @@ def read_xlsx(data):
         raise BadFile("That Excel file couldn't be read (is it password protected?). Copy the questions and paste them instead.")
 
 
+# ------------------------------------------------------------------ answers written into the client's own workbook
+ANSWER_HEADS = ("answer", "response", "reply")
+NOTE_HEADS = ("comment", "detail", "explanation", "note", "remark")
+PROOF_HEADS = ("evidence", "attachment", "document", "reference")
+ROW = re.compile(r"<((?:\w+:)?)row\b([^>]*?)(?:/>|>(.*?)</\1row>)", re.S)
+CELL = re.compile(r"<((?:\w+:)?)c\b([^>]*?)(?:/>|>(.*?)</\1c>)", re.S)
+
+
+def same_question(text):
+    """The form in which two copies of a question are compared: no number, no extra spaces, no capitals."""
+    return NUMBER.sub("", _clean(text)).strip()[:1000].lower()
+
+
+def _letters(col):
+    out, col = "", col + 1
+    while col:
+        col, r = divmod(col - 1, 26)
+        out = chr(65 + r) + out
+    return out
+
+
+def _spans(refs):
+    """[(col1, row1, col2, row2)] from "B5:D5 F2"."""
+    out = []
+    for ref in (refs or "").split():
+        a, _, b = ref.replace("$", "").partition(":")
+        b = b or a
+        ra, rb = re.sub(r"\D", "", a), re.sub(r"\D", "", b)
+        out.append((_column(a), int(ra or 1), _column(b), int(rb or 1048576)))
+    return out
+
+
+def _plan_sheet(root, shared, answers):
+    """Where to write on one sheet: ({row: {col: text}}, questions found, questions left alone)."""
+    grid, formulas = {}, set()
+    for row in root.iter(NS + "row"):
+        n = int(row.get("r") or 0)
+        for c in row.iter(NS + "c"):
+            ref = c.get("r")
+            if not n or not ref:
+                raise BadFile("That Excel file is laid out in a way Clearstone can't fill in safely. Use the Excel button instead.")
+            v, kind = c.find(NS + "v"), c.get("t")
+            if kind == "inlineStr":
+                text = "".join(t.text or "" for t in c.iter(NS + "t"))
+            elif kind == "s" and v is not None and v.text and int(v.text) < len(shared):
+                text = shared[int(v.text)]
+            else:
+                text = (v.text or "") if v is not None else ""
+            grid[(n, _column(ref))] = _clean(text)
+            if c.find(NS + "f") is not None:
+                formulas.add((n, _column(ref)))
+    asked = {}
+    for (n, col), text in sorted(grid.items()):
+        key = same_question(text)
+        if key in answers and n not in asked:
+            asked[n] = (col, answers[key])
+    if not asked:
+        return {}, 0, 0
+    merges = [s for m in root.iter(NS + "mergeCell") for s in _spans(m.get("ref"))]
+    lists = [s for d in root.iter(NS + "dataValidation") if d.get("type") == "list" for s in _spans(d.get("sqref"))]
+
+    def free(n, col):
+        if grid.get((n, col)) or (n, col) in formulas:
+            return False
+        return not any(a <= col <= c and b <= n <= d and (col, n) != (a, b) for a, b, c, d in merges)
+
+    def picker(col):   # a drop-down (Yes / No) is the person's to choose
+        return any(a <= col <= c and b <= n <= d for n in asked for a, b, c, d in lists)
+
+    first, qcols = min(asked), {c for c, _ in asked.values()}
+    heads = {}
+    for (n, col), text in sorted(grid.items()):
+        if n < first and text and len(text) < 60 and col not in qcols:
+            heads[col] = text.lower()
+
+    def column(words, taken=()):
+        for w in words:
+            for col in sorted(heads):
+                if col not in taken and w in heads[col] and not picker(col):
+                    return col
+        return None
+
+    proof = column(PROOF_HEADS)
+    to = column(ANSWER_HEADS, (proof,))
+    if to is None:
+        to = column(NOTE_HEADS, (proof,))
+    if to is None:   # no heading says it: the first column to the right that is empty beside every question
+        start = max(qcols) + 1
+        to = next((c for c in range(start, start + 30) if c != proof and not picker(c) and all(free(n, c) for n in asked)), None)
+    if to is None:
+        return {}, len(asked), len(asked)
+    todo, left = {}, 0
+    for n, (_, (answer, files)) in asked.items():
+        if not answer or not free(n, to):
+            left += 1
+            continue
+        todo[n] = {to: answer}
+        if files and proof is not None and free(n, proof):
+            todo[n][proof] = files
+    return todo, len(asked), left
+
+
+def _write_cells(raw, todo):
+    """Put the texts into the sheet's XML and leave every other character of it as it was."""
+    def one_row(m):
+        pre, attrs, inner = m.group(1), m.group(2), m.group(3) or ""
+        n = re.search(r'\br="(\d+)"', attrs)
+        put = dict(todo.get(int(n.group(1)), {})) if n else {}
+        if not put:
+            return m.group(0)
+        row_n, cells = n.group(1) if n else "", []
+        for c in CELL.finditer(inner):
+            ref = re.search(r'\br="([A-Z]+)\d+"', c.group(2))
+            cells.append((_column(ref.group(1)) if ref else -1, str(c.group(0)), str(c.group(2))))
+        for col, text in put.items():
+            old = next((c for c in cells if c[0] == col), None)
+            style = re.search(r'\bs="\d+"', old[2]) if old else None
+            text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", text)[:32000]
+            new = '<%sc r="%s%s"%s t="inlineStr"><%sis><%st xml:space="preserve">%s</%st></%sis></%sc>' % (
+                pre, _letters(col), row_n, " " + style.group(0) if style else "", pre, pre, escape(text), pre, pre, pre)
+            cells = [c for c in cells if c is not old] + [(col, new, "")]
+        cells.sort(key=lambda c: c[0])
+        attrs = re.sub(r'\s+spans="[^"]*"', "", attrs)
+        return "<%srow%s>%s</%srow>" % (pre, attrs, "".join(c[1] for c in cells), pre)
+    return ROW.sub(one_row, raw)
+
+
+def fill_xlsx(data, answers):
+    """The client's own workbook with approved answers written beside their questions.
+    answers = {same_question(text): (answer or "", evidence titles)}. Cells that hold something, formulas and drop-downs are never
+    changed. Returns (bytes, filled, found, left)."""
+    if len(data) > MAX_BYTES:
+        raise BadFile("That file is over 3 MB.")
+    try:
+        z = zipfile.ZipFile(io.BytesIO(data))
+        if sum(i.file_size for i in z.infolist()) > MAX_UNPACKED:
+            raise BadFile("That Excel file is too big.")
+        names = z.namelist()
+        shared = []
+        if "xl/sharedStrings.xml" in names:
+            shared = ["".join(t.text or "" for t in si.iter(NS + "t")) for si in _xml(z, "xl/sharedStrings.xml").iter(NS + "si")]
+        filled = found = left = 0
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as out:
+            for info in z.infolist():
+                body = z.read(info.filename)
+                if re.fullmatch(r"xl/worksheets/sheet\d+\.xml", info.filename):
+                    todo, f, l = _plan_sheet(_xml(z, info.filename), shared, answers)
+                    found, left = found + f, left + l
+                    if todo:
+                        text = body.decode("utf-8")
+                        if "<!--" in text or "<![CDATA[" in text:
+                            raise BadFile("That Excel file is laid out in a way Clearstone can't fill in safely. Use the Excel button instead.")
+                        body, filled = _write_cells(text, todo).encode("utf-8"), filled + len(todo)
+                out.writestr(info.filename, body)
+        done = buf.getvalue()
+        if filled:
+            read_xlsx(done)   # never hand over a file we can't read back ourselves
+        return done, filled, found, left
+    except BadFile:
+        raise
+    except (zipfile.BadZipFile, ElementTree.ParseError, KeyError, ValueError, RuntimeError) as e:
+        print("xlsx not filled: %r" % (e,))
+        raise BadFile("That Excel file couldn't be read (is it password protected?).")
+
+
 def write_xlsx(title, head, rows, widths):
     """A tidy one-sheet workbook: bold frozen header, wrapped text, set column widths."""
     def letter(i):

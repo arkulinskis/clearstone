@@ -27,12 +27,13 @@
           <anvil-component type="Label" name="progress" prop:role='["dk-count"]'></anvil-component>
           <anvil-component type="Clearstone.Components.Meter" name="meter" prop:label="Questions answered"></anvil-component>
           <div class="ui-row dk-files">
+            <anvil-component type="FileLoader" name="fill_file" prop:text="Fill in their Excel" prop:file_types=".xlsx" prop:show_state="false" prop:role='["btn", "btn-sm", "ic-wand"]'></anvil-component>
             <anvil-component type="Button" name="xlsx_button" prop:text="Excel" prop:role='["btn", "btn-sm", "ic-download"]'></anvil-component>
             <anvil-component type="Button" name="print_button" prop:text="Print page" prop:role='["btn", "btn-sm", "ic-print"]'></anvil-component>
             <anvil-component type="Button" name="csv_button" prop:text="CSV" prop:role='["btn", "btn-sm", "ic-file"]'></anvil-component>
           </div>
         </div>
-        <p class="fine" anvil:name="pack_note">The CSV is free. Excel and the print page are in the Buyer Room pack.</p>
+        <p class="fine" anvil:name="pack_note">The CSV is free. Filling in the client's own Excel file, our Excel file and the print page are in the Buyer Room pack.</p>
         <div class="dk-tools">
           <div class="cs-filters" role="group" aria-label="Show questions">
             <anvil-component type="RepeatingPanel" name="filter_panel" prop:item_template="Clearstone.Items.FilterChip" prop:role='["contents"]'></anvil-component>

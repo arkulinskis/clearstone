@@ -13,7 +13,8 @@ FREE = ["The whole plan, frameworks, sign-offs, reports and the audit log",
         "The evidence shelf, approved answers, the answer pack and every CSV file",
         "One answer room open at a time, with as many questions as your client sends"]
 PAID = ["As many answer rooms open at once as you have clients",
-        "Each client's questionnaire back as an Excel file, in their order, or as a page to print",
+        "Your approved answers written into the client's own Excel file, next to their questions",
+        "A tidy Excel file or a page to print, in the client's order",
         "Covers every workspace you own, for everyone in it"]
 CAPS = {}
 FREE_CAPS = {}

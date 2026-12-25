@@ -11,7 +11,7 @@ How it works
 Status of a row: open (no answer yet) | draft (written, waits for approval) | approved. `approved_text` is what the client reads; editing
 `answer` afterwards makes a draft and the client keeps reading the last approved text until the change is approved.
 
-Paid (Pack): more than one live room at a time, and the client-ready Excel file and print page. The plain CSV is always free.
+Paid (Pack): more than one live room at a time, answers written into the client's own Excel file, and our Excel file and print page. The plain CSV is always free.
 """
 import csv
 import datetime as dt
@@ -549,6 +549,34 @@ def export_room(room_id, fmt="csv"):
         media = anvil.BlobMedia("text/html", _html(org, room, rows).encode("utf-8"), name=slug + ".html")
     W.log(org, me, "Downloaded client answers", _label(room), "%s, %d of %d answered." % (fmt.upper(), len([r for r in rows if r[2]]), len(rows)))
     return media
+
+
+@anvil.server.callable(require_user=True)
+def fill_room_file(room_id, media):
+    """Buyer Room pack: the client's own Excel file with the approved answers written in. The file is not kept."""
+    me, org, m, p = W.ctx()
+    room = _room(org, room_id)
+    if not Pack.unlocked(org, me):
+        return dict(C.fail("Filling in the client's own Excel file is part of the Buyer Room pack. The CSV is free."), locked=True)
+    if media is None or not (getattr(media, "name", "") or "").lower().endswith(".xlsx"):
+        return C.fail("Choose the client's .xlsx file. For another type, copy the answers from the CSV.")
+    answers = {}
+    for sec, q, a, by, on, ev in _export_rows(org, room):
+        key = Sheets.same_question(q)
+        if key and not (answers.get(key) or ("",))[0]:
+            answers[key] = (a or "", ev or "")
+    try:
+        data, filled, found, left = Sheets.fill_xlsx(media.get_bytes(), answers)
+    except Sheets.BadFile as e:
+        return C.fail(str(e))
+    if not found:
+        return C.fail("None of this room's questions are in that file. Load the file into the room first, with Add questions.")
+    if not filled:
+        return C.fail("Nothing was written: the answer cells are already filled, are drop-downs, or the answers aren't approved yet.")
+    W.log(org, me, "Filled in a client's file", _label(room), "%d of %d questions." % (filled, found))
+    name = re.sub(r"(?i)\.xlsx$", "", media.name)[:80] + " answered.xlsx"
+    return C.ok(filled=filled, found=found, left=left, media=anvil.BlobMedia(
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", data, name=name))
 
 
 def _html(org, room, rows):

@@ -181,6 +181,21 @@ class Desk(DeskTemplate):
             return
         anvil.media.download(r)
 
+    @handle("fill_file", "change")
+    def fill_file_change(self, file, **event_args):
+        if file is None:
+            return
+        r = anvil.server.call("fill_room_file", self._id, file)
+        self.fill_file.clear()
+        if r.get("locked"):
+            lifetime.offer("Filling in the client's own Excel file")
+        elif not r["ok"]:
+            state.toast(r["error"], "error")
+        else:
+            anvil.media.download(r["media"])
+            state.toast("Wrote %d of %d answers into their file.%s" % (
+                r["filled"], r["found"], " Check the %d left open." % r["left"] if r["left"] else ""), "ok")
+
     @handle("xlsx_button", "click")
     def xlsx_button_click(self, **event_args):
         self._download("xlsx")

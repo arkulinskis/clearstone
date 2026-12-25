@@ -425,7 +425,7 @@ for i in range(13):
 bad(call("open_room", tok, "secret-7"), "locked after many wrong codes")
 as_user(eve)
 ok(call("create_org", "Other Co", "", "cloud", [], False))
-for f, args in (("get_room", (rid,)), ("set_room_row", (a, "delete")), ("export_room", (rid,)), ("use_evidence", (e1, "BCK-01.01")), ("save_evidence", (e1, {"title": "Mine now"}))):
+for f, args in (("get_room", (rid,)), ("set_room_row", (a, "delete")), ("export_room", (rid,)), ("fill_room_file", (rid, None)), ("use_evidence", (e1, "BCK-01.01")), ("save_evidence", (e1, {"title": "Mine now"}))):
     assert denied(f, *args), f + " must stay inside the workspace"
 as_user(rae)
 xl = anvil.server.call("export_room", rid, "xlsx").get_bytes()
@@ -435,12 +435,37 @@ import anvil as _anvil  # noqa: E402
 rid2 = ok(call("create_room", ncl2))["id"]
 assert ok(call("add_room_file", rid2, _anvil.BlobMedia("x", xl, "their.xlsx")))["added"] == 3
 bad(call("add_room_file", rid2, _anvil.BlobMedia("x", b"nope", "their.xlsx")))
+# their own workbook: a title, a merged question, a Yes/No drop-down, a formula, a filled cell and a styled empty answer cell
+import io as _io, zipfile as _zip  # noqa: E401, E402
+S = M["Sheets"]
+_sh = ('<?xml version="1.0"?><x:worksheet xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><x:sheetData>'
+       '<x:row r="1"><x:c r="A1" t="inlineStr"><x:is><x:t>Vendor review</x:t></x:is></x:c></x:row>'
+       '<x:row r="2" spans="1:4"><x:c r="B2" t="s"><x:v>0</x:v></x:c><x:c r="C2" t="s"><x:v>1</x:v></x:c><x:c r="D2" t="s"><x:v>2</x:v></x:c><x:c r="E2" t="s"><x:v>5</x:v></x:c></x:row>'
+       '<x:row r="3" spans="1:4" ht="30"><x:c r="A3"><x:v>1</x:v></x:c><x:c r="B3" t="s"><x:v>3</x:v></x:c><x:c r="D3" s="7"/></x:row>'
+       '<x:row r="4"><x:c r="B4" t="s"><x:v>4</x:v></x:c><x:c r="D4"><x:f>1+1</x:f><x:v>2</x:v></x:c></x:row>'
+       '</x:sheetData><x:dataValidations count="1"><x:dataValidation type="list" sqref="C3:C40"/></x:dataValidations></x:worksheet>')
+_ss = '<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">%s</sst>' % "".join(
+    "<si><t>%s</t></si>" % t for t in ("Question", "Answer (Yes/No)", "Comments", "1. Is DATA encrypted?", "Do you test backups?", "Evidence"))
+_b = _io.BytesIO()
+with _zip.ZipFile(_b, "w") as _z:
+    _z.writestr("xl/worksheets/sheet1.xml", _sh); _z.writestr("xl/sharedStrings.xml", _ss); _z.writestr("xl/styles.xml", "<keep/>")
+out, filled, found, left = S.fill_xlsx(_b.getvalue(), {"is data encrypted?": ("Yes & <always>", "Policy"), "do you test backups?": ("Yes", "")})
+assert (filled, found, left) == (1, 2, 1), (filled, found, left)
+_rows = S.read_xlsx(out)
+assert _rows[2] == ["1", "1. Is DATA encrypted?", "", "Yes & <always>", "Policy"] and _rows[3][3] == "2", _rows
+_new = _zip.ZipFile(_io.BytesIO(out)).read("xl/worksheets/sheet1.xml").decode()
+assert 'r="D3" s="7" t="inlineStr"' in _new and "<x:f>1+1</x:f>" in _new and 'ht="30"' in _new and 'sqref="C3:C40"' in _new
+assert [S._letters(i) for i in (0, 25, 26, 701, 702)] == ["A", "Z", "AA", "ZZ", "AAA"]
+theirs = S.write_xlsx("Theirs", ["No", "Question", "Answer"], [["1", "Is customer data encrypted at rest and in transit?", ""], ["2", "Something new?", ""]], [6, 50, 50])
+f = anvil.server.call("fill_room_file", rid, _anvil.BlobMedia("x", theirs, "Their list.xlsx"))
+assert f["ok"] and f["filled"] == f["found"] == 1 and f["media"].name == "Their list answered.xlsx" and S.read_xlsx(f["media"].get_bytes())[1][2] == "TLS and AES-256 everywhere."
+bad(call("fill_room_file", rid, _anvil.BlobMedia("x", b"nope", "a.xlsx"))); bad(call("fill_room_file", rid, _anvil.BlobMedia("x", b"nope", "a.csv")))
 assert ok(call("use_close_matches", rid2))["drafted"] >= 1
 # the pack: one open room is free, the second needs it; an owner's purchase covers the whole workspace
 first = call("get_room", rid2)["rows"][0]["id"]
 ok(call("set_room_row", first, "approve"))
 anvil.secrets.SECRETS["stripe_secret_key"] = "sk_test_abc123"
-assert call("set_room_live", rid2, True).get("locked") and call("export_room", rid2, "xlsx").get("locked")
+assert call("set_room_live", rid2, True).get("locked") and call("export_room", rid2, "xlsx").get("locked") and call("fill_room_file", rid2, None).get("locked")
 assert anvil.server.call("export_room", rid2, "csv").get_bytes()
 T.lifetime_purchases.add_row(user=rae, email="rae@example.com", status="paid", created=now)
 ok(call("set_room_live", rid2, True))
