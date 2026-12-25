@@ -53,6 +53,8 @@ class Report(ReportTemplate):
         self.s_questions.text = str(qc.get("covered", 0))
         self.s_questions_label.text = "of %d buyer questions covered" % qc.get("total", 0)
 
+        if window.get("CSArch") and d["stones"]:
+            self.dom_nodes["arch"].innerHTML = window.CSArch.still(d["stones"])
         self.ms_panel.items = d["milestones"]
         self.fw_panel.items = d["frameworks"]
         self.fw_empty.visible = not d["frameworks"]

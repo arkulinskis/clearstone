@@ -11,6 +11,8 @@
         </div>
       </div>
 
+      <div class="rp-top">
+      <figure class="rp-arch"><div anvil:dom-node="arch"></div><figcaption>One stone per checklist in scope. Solid stones are signed off, grey ones are in progress, outlines have not started.</figcaption></figure>
       <div class="cs-stats rp-stats">
         <div class="cs-stat"><anvil-component type="Label" name="s_pct" prop:role='["cs-big"]'></anvil-component><span>of applicable items done</span></div>
         <div class="cs-stat"><anvil-component type="Label" name="s_complete" prop:role='["cs-big"]'></anvil-component><anvil-component type="Label" name="s_complete_label" prop:role='["fine-print"]'></anvil-component></div>
@@ -18,12 +20,13 @@
         <div class="cs-stat"><anvil-component type="Label" name="s_verified" prop:role='["cs-big"]'></anvil-component><anvil-component type="Label" name="s_verified_label" prop:role='["fine-print"]'></anvil-component></div>
         <div class="cs-stat"><anvil-component type="Label" name="s_questions" prop:role='["cs-big"]'></anvil-component><anvil-component type="Label" name="s_questions_label" prop:role='["fine-print"]'></anvil-component></div>
       </div>
+      </div>
       <p class="rp-rule"><i class="ic ic-stamp"></i> A signed-off checklist counts as fully done in this report; its items stay open in the plan. Checklists marked not applicable are left out of every number and listed below with their reasons.</p>
 
       <section class="cs-panel cs-gap">
-        <div class="cs-panel-head"><h2 class="cs-h2">Milestones</h2></div>
+        <div class="cs-panel-head"><h2 class="cs-h2">Stages</h2></div>
         <div class="cs-panel-body">
-          <div class="rp-tr rp-ms rp-th" aria-hidden="true"><span>Milestone</span><span>Checklists</span><span>Sign-offs</span><span>Done</span></div>
+          <div class="rp-tr rp-ms rp-th" aria-hidden="true"><span>Stage</span><span>Checklists</span><span>Sign-offs</span><span>Done</span></div>
           <anvil-component type="RepeatingPanel" name="ms_panel" prop:item_template="Clearstone.Items.ReportMilestone" prop:role='["cs-rows", "rp-rows"]'></anvil-component>
         </div>
       </section>

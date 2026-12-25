@@ -23,6 +23,20 @@ def _stack(org):
                      for g in s.get("gaps", [])]}
 
 
+def _stones(sums):
+    """One stone of the readiness arch per checklist in scope."""
+    return [{"code": s["code"], "title": s["title"], "milestone": s["milestone"], "pct": s["tick_pct"], "signed": s["signed_off"],
+             "by": s["signed_by"], "done": s["done"], "applicable": s["applicable"]} for s in sums if s["in_scope"]]
+
+
+@anvil.server.callable(require_user=True)
+def get_stones():
+    """The arch alone, for the moment after a sign-off."""
+    me, org, m, p = W.ctx()
+    items, lists = Plan.states(org, None)
+    return C.ok(stones=_stones([Plan.summarize(c, items, lists) for c in LB.GLOBAL]))
+
+
 @anvil.server.callable(require_user=True)
 def get_home():
     me = C.require_user()
@@ -41,8 +55,7 @@ def get_home():
         mine = [s for s in sums if s["milestone"] == mi["key"]]
         ms.append({"key": mi["key"], "title": mi["title"], "goal": mi["goal"], "roll": Plan.roll(mine)})
     nxt = [s for s in sums if s["in_scope"] and not s["complete"]][:5]
-    stones = [{"code": s["code"], "title": s["title"], "milestone": s["milestone"], "pct": s["tick_pct"], "signed": s["signed_off"],
-               "by": s["signed_by"], "done": s["done"], "applicable": s["applicable"]} for s in sums if s["in_scope"]]
+    stones = _stones(sums)
     g = Plan.roll(sums)
     clients = [Clients.client_dict(cl, scopes, g) for cl in
                app_tables.clients.search(tables.order_by("go_live"), org=org, archived=False)][:6]
@@ -92,6 +105,6 @@ def get_report():
         qs.append({"code": q["code"], "theme": q.get("theme", ""), "question": q["question"], "status": st, "pct": pct})
     out_scope = [{"code": s["code"], "title": s["title"], "reason": s["na_reason"]} for s in sums if not s["in_scope"]]
     return {"ws": W.ws_dict(me), "overall": g, "milestones": ms, "frameworks": fw, "clients": clients,
-            "signoffs": signoffs, "questions": qs, "qcounts": Questions.counts(org, by_code),
+            "stones": _stones(sums), "signoffs": signoffs, "questions": qs, "qcounts": Questions.counts(org, by_code),
             "out_of_scope": out_scope, "stack": _stack(org), "audit_entries": int(org["audit_seq"] or 0),
             "generated": C.iso(C.now()), "by": C.name_of(me)}

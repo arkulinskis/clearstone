@@ -226,6 +226,7 @@ csvm = anvil.server.call("export_answer_pack", "csv")
 assert csvm.get_bytes().decode("utf-8").splitlines()[0].startswith("code,theme,who_asks,question")
 # home + report + audit chain
 h = call("get_home")
+assert len(call("get_stones")["stones"]) == len(h["stones"]) == len(call("get_report")["stones"])
 assert h["ws"]["name"] == "Acme Health AI" and len(h["milestones"]) == 6 and h["big"][0]["code"] == "Q-01"
 rep = call("get_report")
 assert rep["overall"]["applicable"] > 300 and rep["frameworks"] and rep["clients"][0]["name"] == "Test Pharma"

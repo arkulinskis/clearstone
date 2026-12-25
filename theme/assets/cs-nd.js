@@ -93,6 +93,7 @@
     if (!box) { box = document.createElement('div'); box.className = 'nd-still'; host.appendChild(box); }
     box.innerHTML = still(stones);
     var world = null, hover = -1;
+    if (opts.idle && matchMedia('(pointer: coarse)').matches) opts.idle = opts.idle.replace('Point at', 'Tap');
 
     function say(i) {
       if (!opts.label) return;
@@ -261,6 +262,12 @@
         }
         box.innerHTML = still(stones);
         return hit;
+      },
+      signCode: function (code) {   // set one named stone (right after a real sign-off)
+        for (var i = 0; i < stones.length; i++) if (stones[i].code === code && !stones[i].signed) {
+          stones[i].signed = true; stones[i].pct = 100; if (world) world.rebuild(i, true);
+        }
+        box.innerHTML = still(stones);
       },
       reset: function (fresh) { stones.forEach(function (s, i) { Object.assign(s, fresh[i]); if (world) world.rebuild(i, false); }); box.innerHTML = still(stones); },
       dispose: function () { if (stage) stage.dispose(); }

@@ -132,8 +132,18 @@ class Checklist(ChecklistTemplate):
         if note is None:
             return
         if state.call("sign_off", self._code, self._client, note) is not None:
-            state.toast("Signed off", "ok")
             self._load()
+            self._celebrate(s)
+
+    def _celebrate(self, s):
+        """The stone goes into the arch. A client's own checklist has no stone, so it only gets the short message."""
+        d = None if self._client else state.call("get_stones")
+        if not d or not any(x["code"] == self._code for x in d["stones"]):
+            state.toast("Signed off", "ok")
+            return
+        from ...Dialogs.StoneSet import StoneSet
+        if alert(StoneSet(self._code, s["title"], d["stones"]), buttons=[], role="app-dialog", dismissible=True) == "home":
+            router.go("home")
 
     @handle("reopen_button", "click")
     def reopen_button_click(self, **event_args):

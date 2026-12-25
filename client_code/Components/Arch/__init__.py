@@ -30,6 +30,15 @@ class Arch(ArchTemplate):
         self._count()
         return hit
 
+    def sign_code(self, code):
+        """Lay the stone of one checklist, right after it was really signed off."""
+        for s in self._stones or []:
+            if s["code"] == code:
+                s["signed"], s["pct"] = True, 100
+        if self._view:
+            self._view.signCode(code)
+        self._count()
+
     def restart(self, stones):
         self._stones = stones
         self._count()

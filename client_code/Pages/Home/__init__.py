@@ -38,9 +38,17 @@ class Home(HomeTemplate):
         self.next_empty.visible = not d["focus"]
         self.cl_panel.items = d["clients"]
         self.cl_empty.visible = not d["clients"]
-        self.work_panel.items = d["mine"]
+        self._mine = d["mine"]
+        self.work_panel.items = self._mine[:5]
+        self.work_more.visible = len(self._mine) > 5
+        self.work_more.text = "Show all %d" % len(self._mine)
         self.work_empty.visible = not d["mine"]
         self.act_panel.items = d["recent"]
         self.at_panel.items = d["attention"]
         self.at_box.visible, self.at_none.visible = bool(d["attention"]), not d["attention"]
         self.arch.show_stones([dict(s, href=router.href("list", s["code"])) for s in d["stones"]])
+
+    @handle("work_more", "click")
+    def work_more_click(self, **event_args):
+        self.work_panel.items = self._mine
+        self.work_more.visible = False
