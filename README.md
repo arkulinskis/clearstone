@@ -68,7 +68,7 @@ An approver approves an answer with a review date; editing it afterwards makes a
 **Evidence shelf (#evidence):** one proof (title, link, dates, owner) used by any number of items and clients. Expired proof stops counting,
 shows on the overview and is hidden from clients. Expiry dates download as a calendar file.
 
-**Answer rooms (#rooms, #desk/<id>, public #room/<token>):** load a client's own questionnaire (paste, .xlsx, .csv). Word matching
+**Answer rooms (#rooms, #desk/<id>, public #room/<token>):** load a client's own questionnaire (paste, .xlsx, .docx, .csv). Word matching
 (`server_code/Match.py`, no AI) suggests answers you already approved; a person picks, writes and approves each one. The client opens one
 private link (end date, access code, can be closed), reads approved answers only and can ask a follow-up. Export: CSV; Excel, a print page, or
 the answers written into the client's own .xlsx (`Sheets.fill_xlsx` touches only empty answer cells).

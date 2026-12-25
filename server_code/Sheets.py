@@ -1,4 +1,4 @@
-"""Reading a client's questionnaire (pasted text, .csv, .xlsx) and writing an .xlsx, with the standard library only.
+"""Reading a client's questionnaire (pasted text, .csv, .xlsx, .docx) and writing an .xlsx, with the standard library only.
 
 An .xlsx is a zip of XML files. Reading is defensive (it is a file from outside): size limits before and after unpacking, no
 DTDs or entities, plain cell text only. Formulas are never evaluated or written."""
@@ -10,6 +10,7 @@ from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
 MAX_BYTES, MAX_UNPACKED, MAX_CELLS = 3 * 1024 * 1024, 30 * 1024 * 1024, 60000
+WORD = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 HEADERS = {"question", "questions", "control", "requirement", "description", "query", "item", "vendor question", "control question"}
 NUMBER = re.compile(r"^\s*(?:[#(\[]?\s*(?:[A-Z]{1,5}[-. ]?)?\d+(?:[.\-]\d+)*[a-z]?\s*[.):\]]\s*|[-*\u2022\u2013]\s+)", re.I)
@@ -72,13 +73,15 @@ def questions_from_text(text):
 
 def questions_from_file(media):
     name = (getattr(media, "name", "") or "").lower()
-    if media is None or not name.endswith((".csv", ".xlsx", ".txt")):
-        raise BadFile("Use an .xlsx or .csv file. From Word or PDF, copy the questions and paste them.")
+    if media is None or not name.endswith((".csv", ".xlsx", ".docx", ".txt")):
+        raise BadFile("Use an Excel, Word (.docx) or CSV file. From a PDF, copy the questions and paste them.")
     data = media.get_bytes()
     if len(data) > MAX_BYTES:
         raise BadFile("That file is over 3 MB. Copy the questions and paste them instead.")
     if name.endswith(".xlsx"):
         return questions_from_rows(read_xlsx(data))
+    if name.endswith(".docx"):
+        return questions_from_rows(read_docx(data))
     try:
         text = data.decode("utf-8-sig")
     except UnicodeDecodeError:
@@ -98,6 +101,47 @@ def _xml(z, name):
     if b"<!DOCTYPE" in raw[:2000] or b"<!ENTITY" in raw:
         raise BadFile("That Excel file has unusual content. Copy the questions and paste them instead.")
     return ElementTree.fromstring(raw)
+
+
+def read_docx(data):
+    """Rows from a Word questionnaire. With tables, the table rows count; otherwise the paragraphs that look like a question (a question
+    mark, a number or list item in front) and the short headings between them."""
+    try:
+        z = zipfile.ZipFile(io.BytesIO(data))
+        if sum(i.file_size for i in z.infolist()) > MAX_UNPACKED:
+            raise BadFile("That Word file is too big. Copy the questions and paste them instead.")
+        body = _xml(z, "word/document.xml").find(WORD + "body")
+    except BadFile:
+        raise
+    except (zipfile.BadZipFile, ElementTree.ParseError, KeyError, ValueError, RuntimeError) as e:
+        print("docx not read: %r" % (e,))
+        raise BadFile("That Word file couldn't be read (is it password protected?). Copy the questions and paste them instead.")
+    table, lines = [], []
+
+    def words(el):
+        return _clean(" ".join("".join(t.text or "" for t in p.iter(WORD + "t")) for p in el.iter(WORD + "p")))
+
+    def walk(el):
+        for ch in el:
+            if ch.tag == WORD + "tbl":
+                for tr in ch.iter(WORD + "tr"):
+                    table.append([words(tc) for tc in tr.iter(WORD + "tc")])
+            elif ch.tag == WORD + "p":
+                text = _clean("".join(t.text or "" for t in ch.iter(WORD + "t")))
+                if text:
+                    lines.append((text, "?" in text or bool(NUMBER.match(text)) or ch.find(".//" + WORD + "numPr") is not None))
+            elif ch.tag != WORD + "sectPr":
+                walk(ch)
+
+    if body is not None:
+        walk(body)
+    if len([r for r in table if len([c for c in r if c]) > 1]) >= 3 or not lines:
+        return table
+    asked = [i for i, (_, q) in enumerate(lines) if q]
+    if not asked:
+        return [[t] for t, _ in lines]
+    return [[t if q or t.endswith(":") else t + ":"] for i, (t, q) in enumerate(lines)
+            if q or (i + 1 < len(lines) and lines[i + 1][1] and len(t.split()) <= 7)]
 
 
 def _column(ref):

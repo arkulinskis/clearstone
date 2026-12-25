@@ -436,6 +436,17 @@ import anvil as _anvil  # noqa: E402
 rid2 = ok(call("create_room", ncl2))["id"]
 assert ok(call("add_room_file", rid2, _anvil.BlobMedia("x", xl, "their.xlsx")))["added"] == 3
 bad(call("add_room_file", rid2, _anvil.BlobMedia("x", b"nope", "their.xlsx")))
+def _docx(inner):
+    b = _io.BytesIO()
+    with _zip.ZipFile(b, "w") as z:
+        z.writestr("word/document.xml", '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>%s<w:sectPr/></w:body></w:document>' % inner)
+    return b.getvalue()
+
+
+def _p(t, li=False):
+    return "<w:p>%s<w:r><w:t>%s</w:t></w:r></w:p>" % ("<w:pPr><w:numPr/></w:pPr>" if li else "", t)
+
+
 # their own workbook: a title, a merged question, a Yes/No drop-down, a formula, a filled cell and a styled empty answer cell
 import io as _io, zipfile as _zip  # noqa: E401, E402
 S = M["Sheets"]
@@ -456,6 +467,13 @@ _rows = S.read_xlsx(out)
 assert _rows[2] == ["1", "1. Is DATA encrypted?", "", "Yes & <always>", "Policy"] and _rows[3][3] == "2", _rows
 _new = _zip.ZipFile(_io.BytesIO(out)).read("xl/worksheets/sheet1.xml").decode()
 assert 'r="D3" s="7" t="inlineStr"' in _new and "<x:f>1+1</x:f>" in _new and 'ht="30"' in _new and 'sqref="C3:C40"' in _new
+_tr = lambda *c: "<w:tr>%s</w:tr>" % "".join("<w:tc>%s</w:tc>" % _p(x) for x in c)  # noqa: E731
+_q = lambda inner: S.questions_from_file(_anvil.BlobMedia("x", _docx(inner), "their.docx"))  # noqa: E731
+assert _q(_p("Please fill in this form and send it back to us before Friday next week.") + _p("Hosting") + _p("Describe your backup plan", True) + _p("Where is our data stored?")) == [
+    ("Hosting", "Describe your backup plan"), ("Hosting", "Where is our data stored?")]
+assert _q(_p("Intro text here") + "<w:tbl>" + _tr("No", "Question", "Answer") + _tr("1", "Is data encrypted?", "") + _tr("2", "Do you test backups", "") + _tr("3", "Who has access?", "") + "</w:tbl>") == [
+    ("", "Is data encrypted?"), ("", "Do you test backups"), ("", "Who has access?")]
+bad(call("add_room_file", rid2, _anvil.BlobMedia("x", b"nope", "their.docx")))
 assert [S._letters(i) for i in (0, 25, 26, 701, 702)] == ["A", "Z", "AA", "ZZ", "AAA"]
 theirs = S.write_xlsx("Theirs", ["No", "Question", "Answer"], [["1", "Is customer data encrypted at rest and in transit?", ""], ["2", "Something new?", ""]], [6, 50, 50])
 f = anvil.server.call("fill_room_file", rid, _anvil.BlobMedia("x", theirs, "Their list.xlsx"))

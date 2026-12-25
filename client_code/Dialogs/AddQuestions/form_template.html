@@ -5,8 +5,8 @@
       <anvil-component type="TextArea" name="paste_box" prop:height="190" prop:placeholder="1. Is our data encrypted at rest?&#10;2. When was your last penetration test?"></anvil-component>
     </label>
     <p class="fine">Numbers are taken off, and short headings become sections. Cells copied from Excel work too.</p>
-    <div class="aq-file"><span>Or choose their file (.xlsx or .csv)</span>
-      <anvil-component type="FileLoader" name="file_box" prop:text="Choose a file" prop:file_types=".xlsx,.csv,.txt" prop:show_state="false" prop:role='["btn", "ic-file"]'></anvil-component>
+    <div class="aq-file"><span>Or choose their Excel, Word or CSV file</span>
+      <anvil-component type="FileLoader" name="file_box" prop:text="Choose a file" prop:file_types=".xlsx,.docx,.csv,.txt" prop:show_state="false" prop:role='["btn", "ic-file"]'></anvil-component>
     </div>
     <anvil-component type="Label" name="message" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
   </div>
