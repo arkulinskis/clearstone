@@ -430,6 +430,7 @@ for f, args in (("get_room", (rid,)), ("set_room_row", (a, "delete")), ("export_
 as_user(rae)
 xl = anvil.server.call("export_room", rid, "xlsx").get_bytes()
 back = M["Sheets"].read_xlsx(xl)
+assert back[1][5] == "Backup policy", "files for the client leave out private and expired evidence"
 assert back[0][1] == "Question" and back[1][2] == "TLS and AES-256 everywhere."
 import anvil as _anvil  # noqa: E402
 rid2 = ok(call("create_room", ncl2))["id"]

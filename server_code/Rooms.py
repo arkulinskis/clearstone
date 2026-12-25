@@ -453,11 +453,16 @@ def _enter(token, code):
     return room, None
 
 
+def _shown_evidence(org):
+    """{id: row} of the evidence a client may know about: marked as shareable, not archived, not expired."""
+    today = dt.date.today()
+    return {e.get_id(): e for e in app_tables.evidence.search(org=org, archived=False, share=True)
+            if EV.freshness(e["expires"], today)[0] != "expired"}
+
+
 def _public(room):
     org = room["org"]
-    today = dt.date.today()
-    shown = {e.get_id(): e for e in app_tables.evidence.search(org=org, archived=False, share=True)
-             if EV.freshness(e["expires"], today)[0] != "expired"}
+    shown = _shown_evidence(org)
     rows, waiting, proof = [], [], {}
     for r in _rows(room):
         if not r["approved_text"]:
@@ -513,7 +518,8 @@ def ask_in_room(token, code, question):
 
 # ------------------------------------------------------------------ files for the client
 def _export_rows(org, room):
-    names = {e.get_id(): e["title"] for e in app_tables.evidence.search(org=org)}
+    """These files go to the client, so they name only the evidence the client may see."""
+    names = {i: e["title"] for i, e in _shown_evidence(org).items()}
     return [[r["section"] or "", r["question"], r["approved_text"] or "", r["approved_by_name"] or "",
              (C.iso(r["approved_at"]) or "")[:10], "; ".join(names.get(i, "") for i in (r["evidence"] or []) if i in names)]
             for r in _rows(room)]

@@ -184,6 +184,8 @@ def delete_evidence(evidence_id):
     e = get_row(org, evidence_id)
     if len(app_tables.evidence_use.search(evidence=e)):
         return C.fail("Items still use this evidence. Archive it instead, so the record stays complete.")
+    if any(e.get_id() in (r["evidence"] or []) for r in app_tables.room_rows.search(org=org)):
+        return C.fail("An answer for a client still names this evidence. Archive it instead.")
     W.log(org, me, "Deleted evidence", e["title"] or "")
     e.delete()
     return C.ok()
