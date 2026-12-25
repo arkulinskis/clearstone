@@ -10,7 +10,7 @@
 (async function () {
   /*AXE*/
   const PUBLIC = ['#landing', '#auth', '#auth/signup'];  // add the app's public pages
-  const MEMBER = ['#home', '#profile'];                  // add every member page
+  const MEMBER = ['#evidence', '#rooms', '#home', '#profile'];                  // add every member page
   const log = [], bad = [];
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   async function until(fn, what, ms) {
