@@ -131,7 +131,7 @@ def get_policy(key, lang="en"):
         row = rows.get((k, _slot(k, lang)))
         saved = (row["value"] or "") if row is not None else ""
         other = "" if shared else ((rows[(k, "en" if lang == "fr" else "fr")]["value"] or "") if (k, "en" if lang == "fr" else "fr") in rows else "")
-        fields.append({"key": k, "label": label[i], "help": help_[i], "value": saved, "shared": shared, "filled": bool(values[k]), "by": (row["updated_by_name"] or "") if row is not None else "",
+        fields.append({"key": k, "label": label[i], "help": help_[i] + ((" Vide : %s." if i else " Empty means %s.") % org["name"] if k == "company" and not saved else ""), "value": saved, "shared": shared, "filled": bool(values[k]), "by": (row["updated_by_name"] or "") if row is not None else "",
                        "other": other if not saved else "", "from_answer": approved.get(q, "") if q and not saved else "", "answer_code": q if q in approved else "", "can_edit": p["can_edit"]})
     return {"ws": W.ws_dict(me), "key": key, "lang": lang, "title": pol["title"][i], "for": pol["for"][0], "basis": pol["basis"][0], "items": list(pol["items"]), "state": st,
             "fields": fields, "extra": (r["extra"] or "") if r is not None else "", "sections": [{"head": h, "paras": [[list(b) for b in para] for para in ps]} for h, ps in sections],

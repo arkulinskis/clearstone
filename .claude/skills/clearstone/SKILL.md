@@ -5,8 +5,8 @@ description: Context, workflow and recipes for Clearstone (folder clearstone), t
 
 # Clearstone: working on the app
 
-**What it is:** the user's startup idea (2026-12-03), first shaped by RXCHAINGE's pharma compliance questions (never
-name RXCHAINGE in the app). Software teams sign up, create a workspace, work a library plan (6 milestones, 32 global
+**What it is:** the user's startup idea (2026-12-03), first shaped by pharma compliance questions (never
+name a real client in the app, code, texts or commits). Software teams sign up, create a workspace, work a library plan (6 milestones, 32 global
 checklists + 4 per-client ones, 406 items, 47 buyer questions), verify each other's ticks, sign off checklists,
 add clients and print readiness reports. Areas: Overview, Plan, Checklist, Clients/Client, Questions, Report, Team,
 Audit, Workspaces (Start), Landing (the startup website).
@@ -150,11 +150,19 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   lockout): never return drafts, member names or evidence that isn't shared. `Match.py` is plain word matching: tune FOLD / STOP / LIGHT and the
   CLOSE / POSSIBLE limits, and keep "no match" better than a wrong one. `Sheets.fill_xlsx` edits the client's workbook as text, only empty cells.
 - **Evidence shelf:** `Evidence.py`; one evidence row, many evidence_use rows; expired proof stops counting.
+- **Round 2 (new-dawn, 2026-12-26):** `Docs.py` = every printed document (signer, versions in doc_versions, the draft mark on every page, own brand).
+  Privacy assessments: `Pia.py` + `pia_data.py` (our own words after the CAI guide v3.1; section, page, link and read date on each part; never
+  copy its text, never write "compliant"). Policies: `Policies.py` + `policy_data.py`; blanks stay visible, the mark returns when the text changes.
+  Trust page: `Trust.py`; a published line shows its snapshot (`shown`), a certificate needs shared proof with an end date. `Controls.py` +
+  `controls_data.py` = the shared map: clause numbers and our words only, it never ticks. `Changes.py` + `changes_data.py` = rule changes:
+  only entries whose source you opened. `Reviews.py`: a review lapses when the checklist's words change; never invent a reviewer.
+  `Deals.py` (#deadline) is a view of the plan and stores no order in it. `Consult.py` = the workspace list; check membership on every row.
+- **Two people at once:** saves send the value the page showed (`old`, `n`, `rev`). Inside `@tables.in_transaction` read the row again by id.
 - **Pack:** gate only through `Pack.unlocked(org, me)`; what was free on 2026-12-25 stays free.
 - **Readiness arch:** `Components/Arch` + `theme/assets/cs-nd.js` (`CSArch.mount / layout / still`); one stone per checklist in scope.
   `Dialogs/StoneSet` lays the stone after a real sign-off.
 - **Words people see:** Milestone > Checklist > Item (M1 to M6 are milestones), never epic or story.
-- **CSS files:** cs-nd.css (New Dawn: open sections, ar- ev- rm- dk- ro-), cs.css (shared), cs-plan.css (home/plan/checklist/items, prefixes hm- pl- ck- it-), cs-landing.css
+- **CSS files:** cs-nd.css (New Dawn: open sections, ar- ev- rm- dk- ro-; round 2: pi- po- tr- tp- dl- mp- ch-), cs.css (shared), cs-plan.css (home/plan/checklist/items, prefixes hm- pl- ck- it-), cs-landing.css
   (ln- st-), cs-pages.css (cl- qu- rp- tm- lg-).
 
 ## Recipes

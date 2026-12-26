@@ -7,7 +7,7 @@
         <div class="ui-row"><anvil-component type="Button" name="settings_button" prop:text="Settings" prop:role='["btn", "btn-ghost", "ic-sliders"]'></anvil-component><anvil-component type="Button" name="doc_button" prop:text="Open the document" prop:role='["btn", "ic-print"]'></anvil-component></div>
       </div>
       <div class="pi-split">
-        <nav class="pi-steps" aria-label="Parts"><anvil-component type="RepeatingPanel" name="steps_panel" prop:item_template="Clearstone.Items.PiaStep" prop:role='["contents"]'></anvil-component></nav>
+        <nav class="pi-steps" aria-label="Parts" anvil:name="steps_nav"><anvil-component type="RepeatingPanel" name="steps_panel" prop:item_template="Clearstone.Items.PiaStep" prop:role='["contents"]'></anvil-component></nav>
         <div class="pi-main">
           <div anvil:name="part_box">
             <anvil-component type="Label" name="part_title" prop:role='["cs-h2"]'></anvil-component>

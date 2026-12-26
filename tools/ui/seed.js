@@ -44,6 +44,7 @@
     await hop('#privacy', '.pi-page a[href^="#pia/"]', 'pia');
     window.SEED.pia_risks = window.SEED.pia.split('/').slice(0, 2).join('/') + '/risks';
     window.SEED.pia_end = window.SEED.pia.split('/').slice(0, 2).join('/') + '/approve';
+    window.SEED.pia_need = window.SEED.pia.split('/').slice(0, 2).join('/') + '/need';
     window.SEED.policy = '#policy/privacy/fr';
     await hop('#trustdesk', '.dk-link a[href*="#trust/"]', 'trust');
     return window.SEED;

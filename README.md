@@ -73,6 +73,24 @@ shows on the overview and is hidden from clients. Expiry dates download as a cal
 private link (end date, access code, can be closed), reads approved answers only and can ask a follow-up. Export: CSV; Excel, a print page, or
 the answers written into the client's own .xlsx (`Sheets.fill_xlsx` touches only empty answer cells).
 
+Questions without an answer can be drafted from ticked items in the plan, with a link to each item and its proof; a person rewrites and approves them.
+
+**Privacy assessments (#privacy, #pia/<id>):** a guided Law 25 assessment (privacy impact assessment, *évaluation des facteurs relatifs à la vie
+privée*) in English or French. The parts follow the guide of the Commission d'accès à l'information, each with its section, link and the day we read it.
+Risks are scored before and after a measure; it ends in a document with a named sign-off, a version and a review date. Not legal advice.
+
+**Policy drafts (#policies, #policy/<key>/<en|fr>):** six policies in two languages, filled from the workspace's own answers. Blanks stay visible and every page
+carries "Draft, for legal review" until a named person approves that text.
+
+**Trust page (#trustdesk, public #trust/<token>, #ask/<token>):** published line by line: in place, under way, certificates (need proof and an end date), documents on
+request (asked for and answered in the app, no emails).
+
+**A buyer's date (#deadline), shared map (#controls), rule changes (#changes):** the plan in the order a buyer asked for it (only a view); one job and the SOC 2,
+ISO 27001 and Law 25 clauses it helps with (our reading, not official); dated, sourced rule changes on the items they touch.
+
+**Reviews and workspaces:** each checklist says whether an outside professional reviewed its current words (admin records real ones). The workspace list shows what
+is late in each client's workspace; a consultant's own name can go on the documents they download.
+
 **Readiness report (#report):** printable: milestones, frameworks in scope (requirements met, plan evidence), clients, sign-off register, out-of-scope list with
 reasons, question coverage, stack gaps.
 
@@ -91,7 +109,8 @@ settings; every change is logged with a SHA-256 chain (prev hash + seq + time + 
    entries signed with it can only be verified with it.
 5. Admin status report (users, rows, errors): `/_/api/admin/status` while signed in as an admin.
 6. Buyer Room pack ($149 once, optional): everything is unlocked until you add the App Secret `stripe_secret_key`. After that,
-   more than one open answer room, the Excel and print exports and filling in the client's own file need the pack; everything that existed before
+   more than one open answer room, the Excel and print exports, filling in the client's own file, a second privacy assessment, your own name on
+   documents and figures for more than three workspaces need the pack; everything that existed before
    stays free. An owner's purchase covers every workspace they own (`server_code/Pack.py`). Buyers: Admin → Lifetime sales. Steps: `APP_MAKER/money/lifetime/STRIPE_SETUP.md`.
 
 <!-- libraries:start -->
@@ -128,7 +147,7 @@ git push origin master                   # deploy
 ```
 client_code/    startup.py, router.py, state.py, auth.py, legal.py; Layouts/Shell, Pages/*, Components/*, Items/*, Dialogs/*
 server_code/    Workspace.py (orgs, roles, invites, audit chain), Plan.py (state, ticks, sign-offs), Clients.py, Questions.py,
-                Evidence.py (shelf), Rooms.py (answer rooms), Match.py, Sheets.py (.xlsx/.csv), Pack.py, Reports.py, Sample.py, Library.py + library_data.py (generated), common.py, Accounts.py, Admin.py, DemoData.py ...
+                Evidence.py (shelf), Rooms.py (answer rooms), Match.py, Sheets.py (.xlsx/.csv), Pia.py, Policies.py, Trust.py, Deals.py, Controls.py, Changes.py, Reviews.py, Consult.py, Docs.py, Pack.py, Reports.py, Sample.py, Library.py + library_data.py (generated), common.py, Accounts.py, Admin.py, DemoData.py ...
 content/        SPEC.md + part_a..d.json (the researched library), PAGE_BRIEF.md
 theme/assets/   app.css, icons.css (generated), app-kit.js, cs-nd.js (the arch, on ND.stage), cs-nd.css, theme.css (spinner), icon.svg + PNG icons
 tools/          check.py, assets.py, build_icons.py, make_icons.py, ui_test.py + ui/, live/drive.mjs, testing/

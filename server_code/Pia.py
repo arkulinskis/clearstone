@@ -135,7 +135,7 @@ def create_assessment(title, lang="en", client_id=None):
     r = _add(org, most, dict(client=Plan.get_client(org, client_id), title=title, lang=lang, answers=answers, risks=[], actions=[], status="draft",
                              version=0, rev=0, archived=False, created=C.now(), created_by_name=C.name_of(me), updated=C.now(),
                              updated_by_name=C.name_of(me), is_demo=False))
-    if r is None and most == FREE_ASSESSMENTS:
+    if r is None and most < MAX_ASSESSMENTS:
         return dict(C.fail("The first privacy assessment is free, with its document. More of them are in the Buyer Room pack."), locked=True)
     if r is None:
         return C.fail("This workspace has %d assessments already." % MAX_ASSESSMENTS)

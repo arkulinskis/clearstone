@@ -457,3 +457,20 @@
   .pf-brand-row { grid-template-columns: minmax(0, 1fr); }
 }
 @media print { .tp-grid { display: block; } .tp-line, .mp-row, .ch-row { break-inside: avoid; } }
+.ui .anvil-role-cs-inline.anvil-label, .ui .anvil-role-cs-inline .anvil-label-text { display: inline; padding: 0; margin: 0; }
+.ch-main p .cs-link { display: inline; }
+:is(.pi-page, .po-page, .tr-page, .tp-page, .dl-page, .mp-page, .ch-page) .anvil-label .anvil-label-text { padding-top: 1px; padding-bottom: 1px; }
+.ui a.mp-item { color: var(--c-muted); } .ui a.mp-item:hover, .ui a.dl-item, .ui a.r2-line { color: var(--c-ink); }
+.pi-next .anvil-role-btn-primary { margin-left: auto; }
+.pi-new-row .ui-field select { width: 100%; }
+.pf-brand-row .anvil-role-btn { justify-self: start; }
+.ui .it .ck-news { margin: 2px 0 8px 56px; }
+@media (max-width: 720px) { .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cs-stat { padding-inline: var(--sp-3); } .ui .it .ck-news { margin-left: 0; } }
+/* named links sit inside an <anvil-dropzone>, so ".ui-menu > a" misses the workspace links */
+.ui-menu { max-height: calc(100dvh - var(--header-h) - 20px); overflow-y: auto; }
+.ui .ui-menu anvil-dropzone > a { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: var(--radius-sm); color: var(--c-ink); font: 500 .95rem/1.4 var(--font-body); text-decoration: none; }
+.ui .ui-menu anvil-dropzone > a:hover { background: var(--c-surface-2); }
+.ui .ui-menu anvil-dropzone > a .ic { color: var(--c-muted); }
+/* the two buttons of a yes/no question look like the app's own */
+.anvil-role-app-dialog .anvil-modal-footer button { min-height: 40px; padding: 8px 16px; border: 1px solid var(--c-line); border-radius: var(--radius-sm); background: var(--c-surface); color: var(--c-ink); font: 600 .95rem/1.2 var(--font-body); }
+.anvil-role-app-dialog .anvil-modal-footer button:hover { background: var(--c-surface-2); }

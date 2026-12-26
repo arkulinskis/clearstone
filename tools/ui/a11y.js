@@ -122,7 +122,7 @@
     // the pages behind a link: every part of the assessment, the public trust page
     const link = async (h, sel) => { window.UI_READY = false; location.hash = h; return (await until(() => window.UI_READY && $(sel), h, 30000)).getAttribute('href').replace(/^.*#/, '#'); };
     const PIA = (await link('#privacy', '.pi-page a[href^="#pia/"]')).split('/').slice(0, 2).join('/');
-    for (const part of ['why', 'risks', 'approve']) await scan(PIA + '/' + part);
+    for (const part of ['need', 'duties', 'risks', 'end', 'approve']) await scan(PIA + '/' + part);
     await scan(await link('#trustdesk', '.dk-link a[href*="#trust/"]'));
     log.push(bad.length ? 'PROBLEMS: ' + bad.join(' | ') : 'PASSED');
     return { ok: !bad.length, log: log };
