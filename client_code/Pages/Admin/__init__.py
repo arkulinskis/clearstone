@@ -3,7 +3,7 @@ from anvil import *
 from ._anvil_designer import AdminTemplate
 from ... import state
 
-TABS = ["overview", "feedback", "users", "demo"]
+TABS = ["overview", "feedback", "users", "reviews", "changes", "demo"]
 
 
 class Admin(AdminTemplate):
@@ -15,9 +15,11 @@ class Admin(AdminTemplate):
         self.tab = args[0] if args and args[0] in TABS else "overview"
         self._filter = "new"
         parts = {"overview": self.overview_part, "feedback": self.feedback_part,
-                 "users": self.users_part, "demo": self.demo_part}
+                 "users": self.users_part, "demo": self.demo_part, "reviews": self.reviews_part, "changes": self.changes_part}
         tabs = {"overview": self.tab_overview, "feedback": self.tab_feedback,
-                "users": self.tab_users, "demo": self.tab_demo}
+                "users": self.tab_users, "demo": self.tab_demo, "reviews": self.tab_reviews, "changes": self.tab_changes}
+        self.reviews_panel.add_event_handler("x-changed", lambda **e: self._reviews())
+        self.changes_panel.add_event_handler("x-edit", self._edit_change)
         for name in TABS:
             parts[name].visible = name == self.tab
             tabs[name].classes["on"] = name == self.tab
@@ -87,6 +89,36 @@ class Admin(AdminTemplate):
     @handle("search_button", "click")
     def search_button_click(self, **event_args):
         self._users(self.search_box.text)
+
+    # ---- outside reviews of the checklists
+    def _reviews(self):
+        d = state.call("admin_reviews")
+        self.reviews_line.text = "%d of %d checklists have a current review." % (d["reviewed"], d["total"])
+        self.reviews_panel.items = d["rows"]
+        self.rv_list.items = [(x[0], x[1]) for x in d["lists"]]
+        self.rv_list.include_placeholder, self.rv_list.placeholder = True, "Choose a checklist"
+
+    @handle("rv_button", "click")
+    def rv_button_click(self, **event_args):
+        r = state.call("admin_add_review", self.rv_list.selected_value, self.rv_name.text or "", self.rv_qual.text or "", self.rv_date.date.isoformat() if self.rv_date.date else "", self.rv_note.text or "")
+        if r:
+            self.rv_name.text = self.rv_qual.text = self.rv_note.text = ""
+            state.toast("On record. The checklist shows it now.", "ok")
+            self._reviews()
+
+    # ---- rule changes
+    def _changes(self):
+        self.changes_panel.items = state.call("admin_changes")["rows"]
+
+    def _edit_change(self, row=None, **event_args):
+        from ...Dialogs.ChangeDialog import ChangeDialog
+        if alert(ChangeDialog(row), buttons=[], role="app-dialog"):
+            state.toast("Saved", "ok")
+            self._changes()
+
+    @handle("ch_button", "click")
+    def ch_button_click(self, **event_args):
+        self._edit_change()
 
     # ---- demo data
     def _demo(self):

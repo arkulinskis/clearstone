@@ -36,6 +36,16 @@
     window.UI_READY = false; location.hash = window.SEED.desk;
     await until(() => window.UI_READY && $$('.dk').length > 5 && $('.dk-link a[href^="#room/"]'), 'answer desk', 30000);
     window.SEED.room = $('.dk-link a[href^="#room/"]').getAttribute('href');
+    const hop = async (hash, sel, key) => {   // open a page, note the address its first matching link leads to
+      window.UI_READY = false; location.hash = hash;
+      const a = await until(() => window.UI_READY && $(sel), hash, 30000);
+      if (key) window.SEED[key] = a.getAttribute('href').replace(/^.*#/, '#');
+    };
+    await hop('#privacy', '.pi-page a[href^="#pia/"]', 'pia');
+    window.SEED.pia_risks = window.SEED.pia.split('/').slice(0, 2).join('/') + '/risks';
+    window.SEED.pia_end = window.SEED.pia.split('/').slice(0, 2).join('/') + '/approve';
+    window.SEED.policy = '#policy/privacy/fr';
+    await hop('#trustdesk', '.dk-link a[href*="#trust/"]', 'trust');
     return window.SEED;
   } catch (e) {
     return { error: String(e && e.message || e) };

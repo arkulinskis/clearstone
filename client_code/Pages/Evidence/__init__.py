@@ -5,7 +5,7 @@ import anvil.server
 from ._anvil_designer import EvidenceTemplate
 from ... import state
 
-FILTERS = [("All", ""), ("Expired", "expired"), ("Expiring soon", "soon"), ("Not used yet", "unused"),
+FILTERS = [("All", ""), ("Expired", "expired"), ("Expiring soon", "soon"), ("Kept by me", "mine"), ("Nobody keeps it", "nobody"), ("Not used yet", "unused"),
            ("Clients may see", "share"), ("Archived", "archived")]
 
 
@@ -43,6 +43,7 @@ class Evidence(EvidenceTemplate):
         self.line.text = line
         bad = ["%d expired" % c["expired"]] if c["expired"] else []
         bad += ["%d will expire within 30 days" % c["soon"]] if c["soon"] else []
+        bad += ["%d with nobody to renew %s" % (c["nobody"], "it" if c["nobody"] == 1 else "them")] if c["nobody"] else []
         self.warn.text, self.warn.visible = " and ".join(bad) + ".", bool(bad)
         self._draw()
 
@@ -55,10 +56,12 @@ class Evidence(EvidenceTemplate):
                 continue
             if (self._pick == "unused" and e["n_uses"]) or (self._pick == "share" and not e["share"]):
                 continue
+            if (self._pick == "mine" and e["owner_id"] != self._d["me_id"]) or (self._pick == "nobody" and e["owner_id"]):
+                continue
             if words and words not in " ".join([e["title"], e["kind_label"], e["note"], e["owner_name"]] + [u["code"] for u in e["uses"]]).lower():
                 continue
             rows.append(dict(e, open=e["id"] in self._open, can_edit=state.can("edit"), can_manage=state.can("manage")))
-        self.filter_panel.items = [{"name": n, "on": k == self._pick} for n, k in FILTERS]
+        self.filter_panel.items = [{"name": n, "on": k == self._pick} for n, k in FILTERS if k not in ("mine", "nobody") or k == self._pick or self._d.get("counts", {}).get(k)]
         self.rows_panel.items = rows
         self.none.visible = not rows
         self.shown.text = "Showing " + state.plural(len(rows), "piece")

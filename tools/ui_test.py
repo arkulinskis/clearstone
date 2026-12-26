@@ -10,12 +10,14 @@
                                                long lines, small touch targets, transition: all are warnings to fix
 
 The server runs this folder's app files (no build step): container "<key>-dev" on http://localhost:<PORT>, data in the
-Docker volume "<key>-data" (accounts made by tests stay there; `docker volume rm <key>-data` to start clean).
+Docker volume "<key>-data-<hash of the db_schema>" (accounts made by tests stay there). The hash is there because the App Server
+stops on a database made with an older schema: a new schema gets a fresh volume by itself, older volumes are left alone.
 The app files are COPIED into the Docker volume "<key>-app" on every run (a Windows folder mounted into Docker made
 each request take 15-60 s when Docker's file sharing was busy). Client edits apply on the next run; server-code edits
 need the container restarted (--restart).
 Needs Docker Desktop running and Chrome installed.
 """
+import hashlib
 import json
 import pathlib
 import io
@@ -31,6 +33,15 @@ KEY = "clearstone"
 NAME, IMAGE = KEY + "-dev", "anvilworks/anvil-app-server:1.18.0"
 PORT = 3100 + sum(map(ord, KEY)) % 800  # one port per app, so several apps can run side by side
 URL = "http://localhost:%d" % PORT
+
+
+def data_volume():
+    text = (ROOT / "anvil.yaml").read_text(encoding="utf-8")
+    i = text.find("\ndb_schema:")
+    j = next((k for k in range(i + 1, len(text)) if text[k - 1] == "\n" and text[k] not in " -\n" and not text.startswith("db_schema:", k)), len(text))
+    return "%s-data-%s" % (KEY, hashlib.sha256(text[i:j].encode()).hexdigest()[:8])
+
+
 AXE = pathlib.Path("C:/Users/arkvi/Documents/CLAUDE/APP_MAKER/vendor/axe-core/axe.min.js")  # a11y.js's checker
 
 
@@ -63,7 +74,7 @@ def start(restart=False):
         sh("docker", "rm", "-f", NAME, check=False)
         sh("docker", "volume", "rm", KEY + "-app", check=False)  # fresh copy: no files left over from old versions
         sh("docker", "create", "--name", NAME, "-p", "%d:%d" % (PORT, PORT), "-v", KEY + "-app:/apps/MainApp",
-           "-v", KEY + "-data:/anvil-data", IMAGE, "--app", "MainApp", "--origin", URL,
+           "-v", data_volume() + ":/anvil-data", IMAGE, "--app", "MainApp", "--origin", URL,
            "--auto-migrate", "--secret", "admin_emails=admin@example.com")  # new tables/columns apply to the local database (--ignore-invalid-schema would block that)
         copy_app()
         sh("docker", "start", NAME)
@@ -146,7 +157,9 @@ def main():
         member = [("home", "#home"), ("plan", "#plan"), ("checklist", "#list/BCK-01"), ("clientlist", "#list/DR-01"),
                   ("clients", "#clients"), ("questions", "#questions"), ("report", "#report"), ("team", "#team"),
                   ("audit", "#audit"), ("start", "#start"), ("profile", "#profile"), ("scope", "#scope"),
-                  ("frameworks", "#frameworks"), ("framework", "#framework/soc2")]
+                  ("frameworks", "#frameworks"), ("framework", "#framework/soc2"),
+                  ("evidence", "#evidence"), ("rooms", "#rooms"), ("privacy", "#privacy"), ("policies", "#policies"), ("policy", "#policy/privacy/en"),
+                  ("trustdesk", "#trustdesk"), ("deadline", "#deadline"), ("controls", "#controls"), ("changes", "#changes")]
         for window, tag in (("1280,1000", ""), ("390,844", "_phone")):
             for theme in ("light", "dark"):
                 js = "UI.setTheme(%s)" % json.dumps(theme)

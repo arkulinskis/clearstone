@@ -1,0 +1,12 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap po-page">
+      <div class="cs-head"><div class="grow">
+        <anvil-component type="Label" name="title" prop:text="Policy drafts" prop:role='["cs-title"]'></anvil-component>
+        <p class="cs-sub">Six short policies in plain words, in English and in French. Fill in a blank once and every policy that needs it is filled. Each one says "Draft, for legal review" until someone approves it by name.</p>
+      </div></div>
+      <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="Clearstone.Items.PolicyRow" prop:role='["nd-list"]'></anvil-component>
+      <p class="fine">Starting drafts, not legal advice. A lawyer who knows your business should read them before you publish or rely on them.</p>
+    </div>
+  </anvil-block>
+</anvil-form>

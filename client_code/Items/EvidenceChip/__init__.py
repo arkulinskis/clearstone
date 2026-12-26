@@ -9,6 +9,6 @@ class EvidenceChip(EvidenceChipTemplate):
     def __init__(self, **properties):
         super().__init__(**properties)
         e = self.item
-        why = "expired, hidden from the client" if e["fresh"] == "expired" else "" if e["share"] else "only your team sees it"
+        why = "expired, hidden from the client" if e["fresh"] == "expired" else "only your team sees it" if not e["share"] else "expires soon" if e["fresh"] == "soon" else ""
         self.title.text = e["title"] + (" (%s)" % why if why else "")
-        self.classes["off"] = bool(why)
+        self.classes["off"] = bool(why) and why != "expires soon"

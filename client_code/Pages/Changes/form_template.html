@@ -1,0 +1,13 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ch-page">
+      <nav class="cs-crumb" aria-label="Breadcrumb"><a href="#plan">Plan</a></nav>
+      <div class="cs-head"><div class="grow"><anvil-component type="Label" name="title" prop:text="Rule changes" prop:role='["cs-title"]'></anvil-component>
+        <p class="cs-sub">Rules change after you tick a box. These changes touch items in your plan. Each one names its source and the day we read it.</p></div></div>
+      <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="Clearstone.Items.ChangeRow" prop:role='["nd-list"]'></anvil-component>
+      <p class="cs-muted nd-none" anvil:name="none">Nothing on the list touches your plan.</p>
+      <section class="nd-sec" anvil:name="other_box"><h2 class="cs-h2">Outside your scope today</h2><anvil-component type="RepeatingPanel" name="other_panel" prop:item_template="Clearstone.Items.ChangeRow" prop:role='["nd-list"]'></anvil-component></section>
+      <p class="fine ro-note">People keep this list by hand. No robot watches the law for you, so a change can be missing. For the rules that matter most to you, follow the source itself.</p>
+    </div>
+  </anvil-block>
+</anvil-form>

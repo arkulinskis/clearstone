@@ -12,6 +12,21 @@ class Profile(ProfileTemplate):
         self.life_link.visible = lifetime.gate_on()
         self._show_me()
         self._show_theme()
+        self._brand()
+
+    def _brand(self):
+        b = state.call_quiet("get_brand") or {}
+        self.brand_name.text, self.brand_color.text, self.brand_line.text = b.get("name", ""), b.get("color", ""), b.get("line", "")
+        self._brand_ok = bool(b.get("allowed"))
+
+    @handle("brand_button", "click")
+    def brand_button_click(self, **event_args):
+        if not self._brand_ok and (self.brand_name.text or "").strip():
+            lifetime.offer("Your own name on documents")
+            return
+        if state.call("save_brand", self.brand_name.text or "", self.brand_color.text or "", self.brand_line.text or ""):
+            state.toast("Saved. It is on the next document you download.", "ok")
+            self._brand()
 
     def _show_me(self):
         me = state.me()

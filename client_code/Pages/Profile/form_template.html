@@ -29,6 +29,16 @@
           <anvil-component type="Button" name="reset_button" prop:text="Email me a reset link" prop:role='["btn", "ic-mail"]'></anvil-component>
         </div>
       </div>
+      <div class="ui-card pf-more pf-brand">
+        <h3>Your name on documents</h3>
+        <p class="muted small">For consultants: your firm's name on top of the assessments, policies, answer packs and room pages that you download. Your clients' own downloads stay as they are.</p>
+        <div class="pf-brand-row">
+          <label class="ui-field"><span>Name</span><anvil-component type="TextBox" name="brand_name"></anvil-component></label>
+          <label class="ui-field"><span>Colour</span><anvil-component type="TextBox" name="brand_color" prop:placeholder="#22314f"></anvil-component></label>
+          <label class="ui-field"><span>A line under it <em>(optional)</em></span><anvil-component type="TextBox" name="brand_line"></anvil-component></label>
+          <anvil-component type="Button" name="brand_button" prop:text="Save" prop:role='["btn"]'></anvil-component>
+        </div>
+      </div>
       <div class="ui-card pf-more">
         <div class="pf-links">
           <a href="#admin" anvil:name="admin_link"><i class="ic ic-shield"></i>Admin</a>

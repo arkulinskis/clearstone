@@ -30,6 +30,16 @@ PAGES = {
     "desk": ("user", "Answer room"),
     "room": (None, "Answer room"),
     "report": ("user", "Readiness report"),
+    "privacy": ("user", "Privacy assessments"),
+    "pia": ("user", "Privacy assessment"),
+    "policies": ("user", "Policy drafts"),
+    "policy": ("user", "Policy"),
+    "trustdesk": ("user", "Trust page"),
+    "trust": (None, "Trust page"),
+    "ask": (None, "Your request"),
+    "deadline": ("user", "A buyer's date"),
+    "controls": ("user", "One job, three rule books"),
+    "changes": ("user", "Rule changes"),
     "team": ("user", "Team and access"),
     "audit": ("user", "Audit log"),
     "profile": ("user", "Your profile"),
@@ -39,9 +49,9 @@ NAV = [("home", "Overview", "home"), ("frameworks", "Frameworks", "shield"), ("p
        ("questions", "Questions", "chat")]
 NAV_WIDE = NAV + [("rooms", "Answer rooms", "link"), ("evidence", "Evidence", "file")]  # the header has room for more
 WS_PAGES = {"evidence", "rooms", "desk", "home", "plan", "list", "clients", "client", "questions", "report", "team", "audit", "scope", "frameworks",
-            "framework"}  # need a workspace
+            "framework", "privacy", "pia", "policies", "policy", "trustdesk", "deadline", "controls", "changes"}  # need a workspace
 APP_NAME = "Clearstone"
-_r: dict = {"after": "", "listening": False}
+_r: dict = {"after": "", "listening": False, "turn": 0}
 
 
 def _form(name):
@@ -106,6 +116,36 @@ def _form(name):
     if name == "audit":
         from .Pages.Audit import Audit
         return Audit
+    if name == "privacy":
+        from .Pages.Privacy import Privacy
+        return Privacy
+    if name == "pia":
+        from .Pages.Pia import Pia
+        return Pia
+    if name == "policies":
+        from .Pages.Policies import Policies
+        return Policies
+    if name == "policy":
+        from .Pages.Policy import Policy
+        return Policy
+    if name == "trustdesk":
+        from .Pages.TrustDesk import TrustDesk
+        return TrustDesk
+    if name == "trust":
+        from .Pages.Trust import Trust
+        return Trust
+    if name == "ask":
+        from .Pages.Ask import Ask
+        return Ask
+    if name == "deadline":
+        from .Pages.Deadline import Deadline
+        return Deadline
+    if name == "controls":
+        from .Pages.Controls import Controls
+        return Controls
+    if name == "changes":
+        from .Pages.Changes import Changes
+        return Changes
     from .Pages.Admin import Admin
     return Admin
 
@@ -143,7 +183,11 @@ def show():
         name, args = "home", []
     window.document.title = PAGES[name][1] + " · " + APP_NAME
     window.UI_READY = False
+    _r["turn"] += 1
+    turn = _r["turn"]
     page = _form(name)(args=args)
+    if turn != _r["turn"]:
+        return   # someone clicked on while this page was still loading: the newer one is the one to show
     anvil.open_form(page)
     shell = getattr(page, "layout", None)
     if shell is not None and hasattr(shell, "refresh"):

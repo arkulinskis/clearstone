@@ -1,0 +1,14 @@
+<div class="ui cl-dialog">
+  <anvil-component type="Label" name="heading" prop:role='["cs-h2"]'></anvil-component>
+  <div class="ui-stack cl-dialog-fields">
+    <label class="ui-field"><span>Your name</span><anvil-component type="TextBox" name="name_box"></anvil-component></label>
+    <label class="ui-field"><span>Your company</span><anvil-component type="TextBox" name="company_box"></anvil-component></label>
+    <label class="ui-field"><span>What you need it for</span><anvil-component type="TextArea" name="why_box" prop:height="80"></anvil-component></label>
+    <p class="fine">The company sees what you type here and keeps it with the request. You get a private address where the answer appears: nobody emails you. Please leave out patient data.</p>
+    <anvil-component type="Label" name="message" prop:visible="false" prop:role='["msg-error"]'></anvil-component>
+  </div>
+  <div class="ui-row end">
+    <anvil-component type="Button" name="cancel_button" prop:text="Cancel" prop:role='["btn", "btn-ghost"]'></anvil-component>
+    <anvil-component type="Button" name="save_button" prop:text="Send the request" prop:role='["btn", "btn-primary"]'></anvil-component>
+  </div>
+</div>

@@ -25,7 +25,7 @@ class EvidenceRow(EvidenceRowTemplate):
         text, tone = fresh_text(e)
         self.fresh.text = text
         self.box.classes["ev-" + tone] = True
-        bits = [e["kind_label"]] + (["kept by " + e["owner_name"]] if e["owner_name"] else []) + (["clients may see it"] if e["share"] else [])
+        bits = [e["kind_label"]] + ["kept by " + e["owner_name"] if e["owner_name"] else "nobody keeps it up to date yet"] + (["clients may see it"] if e["share"] else [])
         self.meta.text = " · ".join(bits)
         n = "Not used yet"
         if e["n_uses"]:

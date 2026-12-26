@@ -1,0 +1,13 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap mp-page">
+      <nav class="cs-crumb" aria-label="Breadcrumb"><a href="#frameworks">Frameworks</a></nav>
+      <div class="cs-head"><div class="grow"><anvil-component type="Label" name="title" prop:text="One job, three rule books" prop:role='["cs-title"]'></anvil-component>
+        <p class="cs-sub">Much of the work counts more than once. Each line is one job, and next to it the clauses it helps with in SOC 2, ISO 27001 and Law 25.</p></div></div>
+      <anvil-component type="Label" name="line" prop:role='["mp-line"]'></anvil-component>
+      <div class="cs-filters" role="group" aria-label="Show jobs"><anvil-component type="RepeatingPanel" name="filter_panel" prop:item_template="Clearstone.Items.FilterChip" prop:role='["contents"]'></anvil-component></div>
+      <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="Clearstone.Items.MapRow" prop:role='["nd-list"]'></anvil-component>
+      <p class="fine ro-note"><anvil-component type="Label" name="note" prop:role='["cs-inline"]'></anvil-component></p>
+    </div>
+  </anvil-block>
+</anvil-form>

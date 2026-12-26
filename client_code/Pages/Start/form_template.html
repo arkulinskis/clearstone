@@ -11,6 +11,7 @@
       <div class="cs-panel" anvil:name="list_box">
         <div class="cs-panel-head"><h2 class="cs-h3">Your workspaces</h2></div>
         <anvil-component type="RepeatingPanel" name="ws_panel" prop:item_template="Clearstone.Items.WorkspaceRow" prop:role='["cs-rows"]'></anvil-component>
+        <anvil-component type="Label" name="lock_line" prop:role='["fine-print"]'></anvil-component>
         <div class="cs-empty" anvil:name="ws_empty">
           <h3>No workspaces yet</h3>
           <p>Create one below, or join your team's with an invite code.</p>

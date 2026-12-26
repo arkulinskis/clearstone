@@ -20,16 +20,17 @@ class Start(StartTemplate):
         state.set_control_attr(self.stack_box, "aria-label", "Where it runs")
         self.r_canada.checked = True
         self.ws_panel.add_event_handler("x-switch", self._switch)
-        ws = anvil.server.call("get_ws")
-        state.set_ws(ws)
-        self._show(ws)
+        self._load()
 
-    def _show(self, ws):
-        orgs = list((ws or {}).get("orgs") or [])
-        cur = (ws or {}).get("id")
-        rows = [{"id": o["id"], "name": o["name"], "current": o["id"] == cur,
-                 "role_label": ws.get("role_label") if o["id"] == cur else ""} for o in orgs]
-        rows.sort(key=lambda r: (not r["current"], (r["name"] or "").lower()))
+    def _load(self):
+        d = anvil.server.call("get_workspaces")
+        state.set_ws(d["ws"])
+        self._show(d["ws"], d)
+
+    def _show(self, ws, d):
+        rows = [dict(o, current=o["here"]) for o in d["rows"]]   # the most urgent first
+        self.lock_line.visible = bool(d["locked"])
+        self.lock_line.text = "You can switch to every workspace. The overview shows figures for %d of them; the Buyer Room pack shows all." % d["free"]
         self.ws_panel.items = rows
         self.ws_empty.visible = not rows
         self.list_box.visible = bool(rows)

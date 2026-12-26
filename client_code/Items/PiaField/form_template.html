@@ -1,0 +1,9 @@
+<div class="cs-item"><div class="pi-f" anvil:name="box">
+  <div class="pi-q"><anvil-component type="Label" name="label" bind:text="self.item['label']" prop:role='["pi-label"]'></anvil-component><anvil-component type="Label" name="optional" prop:text="optional" prop:role='["fine-print"]'></anvil-component></div>
+  <anvil-component type="Label" name="help" bind:text="self.item['help']" prop:role='["fine-print"]'></anvil-component>
+  <anvil-component type="TextBox" name="short"></anvil-component>
+  <anvil-component type="TextArea" name="long" prop:height="110"></anvil-component>
+  <div role="group" anvil:name="group" class="pi-opts"><anvil-component type="RepeatingPanel" name="opts" prop:item_template="Clearstone.Items.PiaChoice" prop:role='["contents"]'></anvil-component></div>
+  <anvil-component type="TextArea" name="note" prop:height="64"></anvil-component>
+  <anvil-component type="Label" name="said" prop:role='["pi-said"]'></anvil-component>
+</div></div>

@@ -29,11 +29,11 @@ class Shell(ShellTemplate):
         me = state.me()
         self.classes.update({"signed-in": bool(me), "signed-out": not me})
         self.member_actions.visible = bool(me)
-        self.guest_actions.visible = not me and page not in ("auth", "room")   # a client reading answers isn't a sales lead
+        self.guest_actions.visible = not me and page not in ("auth", "room", "trust", "ask")   # a client reading answers isn't a sales lead
         self.tabbar.visible = bool(me)
         self.menu.visible = False
         state.set_attr(self.brand, "href", "#home" if me else "#landing")
-        here = {"desk": "rooms", "list": "plan", "framework": "frameworks"}.get(page, page)
+        here = {"desk": "rooms", "list": "plan", "deadline": "plan", "changes": "plan", "framework": "frameworks", "controls": "frameworks"}.get(page, page)
         links = [{"page": p, "label": label, "icon": icon, "on": p == here} for p, label, icon in router.NAV_WIDE] if me else []
         self.nav_panel.items = links
         self.tab_panel.items = links[:len(router.NAV)]
@@ -45,7 +45,7 @@ class Shell(ShellTemplate):
             self.admin_link.visible = bool(me.get("is_admin"))
             ws = state.ws()
             self.menu_ws.text = ("Workspace: %s (%s)" % (ws["name"], ws.get("role_label", ""))) if ws else "No workspace yet"
-            for el in (self.ws_scope, self.ws_rooms, self.ws_evidence, self.ws_clients, self.ws_report, self.ws_team, self.ws_audit):
+            for el in (self.ws_scope, self.ws_rooms, self.ws_evidence, self.ws_privacy, self.ws_policies, self.ws_trust, self.ws_clients, self.ws_report, self.ws_team, self.ws_audit):
                 el.visible = bool(ws)
         self._show_theme()
 

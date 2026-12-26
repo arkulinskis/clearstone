@@ -116,8 +116,14 @@
     const CLIENT = document.querySelector('.hm-page a[href^="#client/"]').getAttribute('href');
     const WS_PAGES = ['#home', '#plan', '#list/BCK-01', '#list/DR-01', '#clients', CLIENT, '#list/CQ-01/' + CLIENT.split('/')[1],
                       '#questions', '#report', '#team', '#audit', '#start', '#profile',
-                      '#scope', '#frameworks', '#framework/soc2'];
+                      '#scope', '#frameworks', '#framework/soc2', '#privacy', '#policies', '#policy/privacy/en', '#policy/privacy/fr',
+                      '#trustdesk', '#deadline', '#controls', '#changes'];
     for (const h of WS_PAGES) await scan(h);
+    // the pages behind a link: every part of the assessment, the public trust page
+    const link = async (h, sel) => { window.UI_READY = false; location.hash = h; return (await until(() => window.UI_READY && $(sel), h, 30000)).getAttribute('href').replace(/^.*#/, '#'); };
+    const PIA = (await link('#privacy', '.pi-page a[href^="#pia/"]')).split('/').slice(0, 2).join('/');
+    for (const part of ['why', 'risks', 'approve']) await scan(PIA + '/' + part);
+    await scan(await link('#trustdesk', '.dk-link a[href*="#trust/"]'));
     log.push(bad.length ? 'PROBLEMS: ' + bad.join(' | ') : 'PASSED');
     return { ok: !bad.length, log: log };
   } catch (e) {

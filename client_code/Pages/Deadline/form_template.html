@@ -1,0 +1,17 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap dl-page">
+      <nav class="cs-crumb" aria-label="Breadcrumb"><a href="#plan">Plan</a></nav>
+      <div class="cs-head">
+        <div class="grow"><anvil-component type="Label" name="title" prop:text="A buyer's date" prop:role='["cs-title"]'></anvil-component><anvil-component type="Label" name="sub" prop:role='["cs-sub"]'></anvil-component></div>
+        <div class="ui-row"><anvil-component type="Button" name="done_button" prop:text="They have it" prop:role='["btn", "btn-ghost"]'></anvil-component><anvil-component type="Button" name="edit_button" prop:text="Change" prop:role='["btn", "ic-edit"]'></anvil-component><anvil-component type="Button" name="new_button" prop:text="Another buyer" prop:role='["btn", "ic-plus"]'></anvil-component></div>
+      </div>
+      <div class="cs-filters" role="group" aria-label="Buyers" anvil:name="pick_box"><anvil-component type="RepeatingPanel" name="filter_panel" prop:item_template="Clearstone.Items.FilterChip" prop:role='["contents"]'></anvil-component></div>
+      <div anvil:name="body">
+        <p class="fine">Their order, not a new plan: this page changes nothing you have stored. Tick items on their checklist as always.</p>
+        <ol class="dl-steps"><anvil-component type="RepeatingPanel" name="steps_panel" prop:item_template="Clearstone.Items.DealStep" prop:role='["contents"]'></anvil-component></ol>
+      </div>
+      <div class="ui-empty" anvil:name="empty"><i class="ic ic-calendar"></i><h2>Did a buyer give you a date?</h2><p>Write down who, when, and what they asked for first. You get the checklists behind it in that order, smallest jobs first.</p><anvil-component type="Button" name="first_button" prop:text="Set the date" prop:role='["btn", "btn-primary", "ic-plus"]'></anvil-component></div>
+    </div>
+  </anvil-block>
+</anvil-form>

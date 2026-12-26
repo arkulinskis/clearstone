@@ -18,6 +18,9 @@ class ItemRow(ItemRowTemplate):
         self.effort.text = {"S": "small", "M": "medium", "L": "large"}.get(it["effort"], "")
         self.refs.text = " · ".join(it["refs"])
         self.refs_box.visible = bool(it["refs"])
+        self.also_box.visible = bool(it.get("also"))
+        self.news_panel.items = it.get("news") or []
+        self.news_panel.visible = bool(it.get("news"))
         self.box.classes.update({"done": it["done"], "verified": it["verified"], "na": it["na"]})
         self._status()
         # tick button: a real toggle for screen readers, keeps its place after redraws
@@ -83,6 +86,9 @@ class ItemRow(ItemRowTemplate):
                 bits.append("evidence attached")
             if any(u["fresh"] == "expired" for u in used):
                 bits.append("some of it has expired")
+            soon = [u["days"] for u in used if u["fresh"] == "soon"]
+            if soon:
+                bits.append("a proof expires in %s" % state.plural(min(soon), "day"))
         self.status.text = " · ".join(bits)
         self.status.visible = bool(bits)
 

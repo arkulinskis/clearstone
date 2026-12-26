@@ -1,0 +1,39 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pi-page">
+      <nav class="cs-crumb" aria-label="Breadcrumb"><a href="#privacy">Privacy assessments</a></nav>
+      <div class="cs-head">
+        <div class="grow"><anvil-component type="Label" name="title" prop:role='["cs-title"]'></anvil-component><div class="ui-row dk-state"><anvil-component type="Label" name="chip" prop:role='["cs-chip"]'></anvil-component><anvil-component type="Label" name="facts" prop:role='["fine-print"]'></anvil-component></div></div>
+        <div class="ui-row"><anvil-component type="Button" name="settings_button" prop:text="Settings" prop:role='["btn", "btn-ghost", "ic-sliders"]'></anvil-component><anvil-component type="Button" name="doc_button" prop:text="Open the document" prop:role='["btn", "ic-print"]'></anvil-component></div>
+      </div>
+      <div class="pi-split">
+        <nav class="pi-steps" aria-label="Parts"><anvil-component type="RepeatingPanel" name="steps_panel" prop:item_template="Clearstone.Items.PiaStep" prop:role='["contents"]'></anvil-component></nav>
+        <div class="pi-main">
+          <div anvil:name="part_box">
+            <anvil-component type="Label" name="part_title" prop:role='["cs-h2"]'></anvil-component>
+            <anvil-component type="Label" name="part_why" prop:role='["pi-why"]'></anvil-component>
+            <p class="fine pi-src"><anvil-component type="Label" name="source" prop:role='["cs-inline"]'></anvil-component> <a class="cs-link" anvil:name="guide" href="#privacy" target="_blank" rel="noopener">CAI guide <i class="ic ic-external"></i></a></p>
+            <anvil-component type="RepeatingPanel" name="fields_panel" prop:item_template="Clearstone.Items.PiaField" prop:role='["pi-fields"]'></anvil-component>
+            <div anvil:name="risk_box">
+              <div class="pi-risk-top"><anvil-component type="Clearstone.Components.RiskMap" name="map"></anvil-component></div>
+              <anvil-component type="RepeatingPanel" name="risks_panel" prop:item_template="Clearstone.Items.PiaRisk" prop:role='["nd-list"]'></anvil-component>
+              <div class="ui-row pi-add"><anvil-component type="Button" name="add_risk" prop:text="Add a risk" prop:role='["btn", "btn-sm", "ic-plus"]'></anvil-component></div>
+              <div class="pi-start" anvil:name="start_box"><h3 class="cs-h3">Common ones to start from</h3><p class="fine">Rewrite them for your project. The scores are yours to give.</p><anvil-component type="RepeatingPanel" name="starter_panel" prop:item_template="Clearstone.Items.PiaStarter" prop:role='["nd-list"]'></anvil-component></div>
+            </div>
+            <div anvil:name="act_box"><h3 class="cs-h3">Actions</h3><anvil-component type="RepeatingPanel" name="actions_panel" prop:item_template="Clearstone.Items.PiaAction" prop:role='["nd-list"]'></anvil-component><div class="ui-row pi-add"><anvil-component type="Button" name="add_action" prop:text="Add an action" prop:role='["btn", "btn-sm", "ic-plus"]'></anvil-component></div></div>
+            <div class="ui-row pi-next"><anvil-component type="Button" name="back_button" prop:text="Back" prop:role='["btn", "btn-ghost"]'></anvil-component><anvil-component type="Button" name="next_button" prop:text="Next" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+          </div>
+          <div anvil:name="end_box">
+            <anvil-component type="Label" name="end_title" prop:text="Approve and print" prop:role='["cs-h2"]'></anvil-component>
+            <anvil-component type="Label" name="end_line" prop:role='["pi-why"]'></anvil-component>
+            <ul class="pi-todo" anvil:name="todo_box"><anvil-component type="RepeatingPanel" name="todo_panel" prop:item_template="Clearstone.Items.PiaTodo" prop:role='["contents"]'></anvil-component></ul>
+            <div class="ui-row pi-final"><anvil-component type="Button" name="approve_button" prop:text="Approve it by name" prop:role='["btn", "btn-primary", "ic-stamp"]'></anvil-component><anvil-component type="Button" name="shelf_button" prop:text="Put it on the evidence shelf" prop:role='["btn", "ic-file"]'></anvil-component><anvil-component type="Button" name="doc2_button" prop:text="Open the document" prop:role='["btn", "ic-print"]'></anvil-component></div>
+            <anvil-component type="Label" name="no_right" prop:text="You need the approve right to approve it. An owner or admin can give it under Team and access." prop:role='["fine-print"]'></anvil-component>
+            <div anvil:name="ver_box"><h3 class="cs-h3">Approved versions</h3><anvil-component type="RepeatingPanel" name="ver_panel" prop:item_template="Clearstone.Items.VersionRow" prop:role='["nd-list"]'></anvil-component></div>
+            <p class="fine">Not legal advice. Have it reviewed by a privacy lawyer or by the person in charge of personal information. The assessment ticks nothing in your plan: <a class="cs-link" href="#list/PRIV-01">open the privacy checklist</a> to do that yourself.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

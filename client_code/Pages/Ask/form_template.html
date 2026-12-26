@@ -1,0 +1,13 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap tp-page tp-ask">
+      <anvil-component type="Label" name="title" prop:role='["cs-title"]'></anvil-component>
+      <anvil-component type="Label" name="line" prop:role='["cs-sub"]'></anvil-component>
+      <div anvil:name="keep_box"><p>Keep this address. It is the only place where the answer appears, and nobody emails you.</p>
+        <div class="dk-link"><i class="ic ic-link" aria-hidden="true"></i><anvil-component type="Label" name="address" prop:role='["dk-address"]'></anvil-component><anvil-component type="Button" name="copy_button" prop:text="Copy link" prop:role='["btn", "btn-sm", "btn-primary", "ic-copy"]'></anvil-component></div></div>
+      <anvil-component type="Label" name="reply" prop:role='["cs-wrap", "tp-reply"]'></anvil-component>
+      <a class="ui-btn primary" anvil:name="open_link" href="#landing" target="_blank" rel="noopener noreferrer">Open the document</a>
+      <p><a class="cs-link" anvil:name="back" href="#landing">Back to the trust page</a></p>
+    </div>
+  </anvil-block>
+</anvil-form>

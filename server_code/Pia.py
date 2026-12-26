@@ -109,17 +109,21 @@ def get_assessments():
             "item_done": bool(st is not None and st["status"] in ("done", "verified")), "guide": {"title": P.GUIDE["title"][0], "url": P.GUIDE["url"], "checked": P.CHECKED}}
 
 
+@tables.in_transaction
+def _add(org, most, vals):
+    """Counted inside the transaction: two people starting one at the same moment don't get one too many."""
+    if len(app_tables.assessments.search(org=org)) >= most:
+        return None
+    return app_tables.assessments.add_row(org=org, **vals)
+
+
 @anvil.server.callable(require_user=True)
 def create_assessment(title, lang="en", client_id=None):
     me, org, m, p = W.ctx("edit")
     title = C.text(title, 120)
     if len(title) < 3:
         return C.fail("Name the project or the system (at least 3 characters).")
-    n = len(app_tables.assessments.search(org=org))
-    if n >= FREE_ASSESSMENTS and not Pack.unlocked(org, me):
-        return dict(C.fail("The first privacy assessment is free, with its document. More of them are in the Buyer Room pack."), locked=True)
-    if n >= MAX_ASSESSMENTS:
-        return C.fail("This workspace has %d assessments already." % MAX_ASSESSMENTS)
+    most = MAX_ASSESSMENTS if Pack.unlocked(org, me) else FREE_ASSESSMENTS
     lang = "fr" if lang == "fr" else "en"
     answers = {"holder": org["name"]}
     if org["product"]:
@@ -128,9 +132,13 @@ def create_assessment(title, lang="en", client_id=None):
     who = Policies.fact(org, "officer_name", lang)
     if who:
         answers["officer"] = ", ".join(x for x in (who, Policies.fact(org, "officer_title", lang)) if x)
-    r = app_tables.assessments.add_row(org=org, client=Plan.get_client(org, client_id), title=title, lang=lang, answers=answers, risks=[], actions=[], status="draft",
-                                       version=0, rev=0, archived=False, created=C.now(), created_by_name=C.name_of(me), updated=C.now(),
-                                       updated_by_name=C.name_of(me), is_demo=False)
+    r = _add(org, most, dict(client=Plan.get_client(org, client_id), title=title, lang=lang, answers=answers, risks=[], actions=[], status="draft",
+                             version=0, rev=0, archived=False, created=C.now(), created_by_name=C.name_of(me), updated=C.now(),
+                             updated_by_name=C.name_of(me), is_demo=False))
+    if r is None and most == FREE_ASSESSMENTS:
+        return dict(C.fail("The first privacy assessment is free, with its document. More of them are in the Buyer Room pack."), locked=True)
+    if r is None:
+        return C.fail("This workspace has %d assessments already." % MAX_ASSESSMENTS)
     W.log(org, me, "Started a privacy assessment", title, "In %s." % ("French" if lang == "fr" else "English"))
     return C.ok(id=r.get_id())
 
@@ -188,6 +196,7 @@ def _touch(r, me, **vals):
 
 @tables.in_transaction
 def _write_answer(r, me, fd, new, old):
+    r = C.row_by_id(app_tables.assessments, r.get_id())   # as it is now, not as the caller read it
     answers = dict(r["answers"] or {})
     now_ = _clean(fd, answers.get(fd["key"])) if answers.get(fd["key"]) is not None else _clean(fd, "")
     if now_ == new:
@@ -221,7 +230,7 @@ def pia_set(assessment_id, key, value, old):
         return dict(C.fail(GONE), conflict=True, value=current)
     if how == "again":
         W.log(org, me, "Started a new version of a privacy assessment", r["title"], "Version %d stays as approved." % int(r["version"] or 0))
-    return C.ok(value=current, **_progress(r))
+    return C.ok(value=current, **_progress(C.row_by_id(app_tables.assessments, r.get_id())))
 
 
 def _num(v):
@@ -247,6 +256,7 @@ def _clean_row(which, vals):
 
 @tables.in_transaction
 def _write_row(r, me, which, row_id, new, stamp):
+    r = C.row_by_id(app_tables.assessments, r.get_id())   # as it is now, not as the caller read it
     rows = [dict(x) for x in (r[which] or [])]
     hit = next((x for x in rows if x["id"] == row_id), None) if row_id else None
     if row_id and hit is None:
@@ -349,6 +359,7 @@ def pia_approve(assessment_id, name, job, next_review="", rev_seen=None):
 
 @tables.in_transaction
 def _approve(r, org, me, name, job, when, rev_seen):
+    r = C.row_by_id(app_tables.assessments, r.get_id())   # as it is now, not as the caller read it
     answers, risks = r["answers"] or {}, r["risks"] or []
     if rev_seen is not None and int(rev_seen) != int(r["rev"] or 0):
         return "It changed since you opened it. Read it again, then approve."

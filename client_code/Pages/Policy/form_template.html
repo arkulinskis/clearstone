@@ -1,0 +1,25 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap po-page">
+      <nav class="cs-crumb" aria-label="Breadcrumb"><a href="#policies">Policy drafts</a></nav>
+      <div class="cs-head">
+        <div class="grow"><anvil-component type="Label" name="title" prop:role='["cs-title"]'></anvil-component><div class="ui-row dk-state"><anvil-component type="Label" name="chip" prop:role='["cs-chip"]'></anvil-component><anvil-component type="Label" name="facts" prop:role='["fine-print"]'></anvil-component></div></div>
+        <div class="ui-row">
+          <div class="ui-seg" role="group" aria-label="Language"><a class="po-seg" anvil:name="en_link" href="#policies">English</a><a class="po-seg" anvil:name="fr_link" href="#policies" lang="fr">Français</a></div>
+          <anvil-component type="Button" name="doc_button" prop:text="Open the document" prop:role='["btn", "ic-print"]'></anvil-component><anvil-component type="Button" name="approve_button" prop:text="Approve it by name" prop:role='["btn", "btn-primary", "ic-stamp"]'></anvil-component>
+        </div>
+      </div>
+      <div class="po-split">
+        <section aria-labelledby="po-f"><h2 class="cs-h2" id="po-f">Your answers</h2>
+          <p class="fine">Names are shared by both languages. Each answer fills every policy that needs it.</p>
+          <anvil-component type="RepeatingPanel" name="fields_panel" prop:item_template="Clearstone.Items.PolicyBlank" prop:role='["pi-fields"]'></anvil-component>
+          <div class="pi-f"><div class="pi-q"><span class="pi-label-t">Anything to add to this policy</span></div><anvil-component type="TextArea" name="extra" prop:height="90" prop:placeholder="Your own paragraph, in the language of this version"></anvil-component><anvil-component type="Label" name="extra_said" prop:role='["pi-said"]'></anvil-component></div>
+        </section>
+        <section class="po-paper" aria-labelledby="po-p"><h2 class="ui-sr" id="po-p">The policy</h2>
+          <article anvil:name="paper"></article>
+        </section>
+      </div>
+      <section class="nd-sec" anvil:name="ver_box"><h2 class="cs-h2">Approved versions</h2><anvil-component type="RepeatingPanel" name="ver_panel" prop:item_template="Clearstone.Items.VersionRow" prop:role='["nd-list"]'></anvil-component></section>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -1,0 +1,8 @@
+<div class="cs-item"><article class="ch-row" anvil:name="box">
+  <anvil-component type="Label" name="when" prop:role='["ch-when"]'></anvil-component>
+  <div class="ch-main"><anvil-component type="Label" name="title" bind:text="self.item['title']" prop:role='["ch-title"]'></anvil-component><anvil-component type="Label" name="what" bind:text="self.item['what']" prop:role='["cs-wrap"]'></anvil-component>
+    <p class="fine">Source: <a class="cs-link" anvil:name="source_link" href="#changes" target="_blank" rel="noopener"><anvil-component type="Label" name="source" bind:text="self.item['source']" prop:role='["cs-inline"]'></anvil-component> <i class="ic ic-external"></i></a> <anvil-component type="Label" name="read" prop:role='["cs-inline"]'></anvil-component></p>
+    <div class="ch-items"><h3 class="cs-h3">In your plan</h3><anvil-component type="RepeatingPanel" name="items_panel" prop:item_template="Clearstone.Items.ChangeLink" prop:role='["ch-links"]'></anvil-component></div>
+    <div class="ui-row"><anvil-component type="Button" name="look" prop:text="We looked at it" prop:role='["btn", "btn-sm", "ic-check"]'></anvil-component><anvil-component type="Label" name="looked" prop:role='["fine-print"]'></anvil-component></div>
+  </div>
+</article></div>

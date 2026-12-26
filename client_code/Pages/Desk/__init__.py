@@ -68,6 +68,7 @@ class Desk(DeskTemplate):
         close = len([x for x in d["rows"] if x["status"] == "open" and x["suggest"] and x["suggest"][0]["ready"] and x["suggest"][0]["score"] >= 0.52])
         self.close_button.visible = edit and close > 1
         self.close_button.text = "Draft %d close matches" % close
+        self.plan_button.visible = edit and any(x["status"] == "open" and not (x["suggest"] and x["suggest"][0]["ready"] and x["suggest"][0]["score"] >= 0.52) for x in d["rows"])
         self.first_library.enabled = bool(d["ready"])
         self.pack_note.visible = d["pack"]["gate"] and not d["pack"]["unlocked"]
         self._draw()
@@ -77,7 +78,7 @@ class Desk(DeskTemplate):
 
     def _draw(self):
         test = {"All": lambda r: True, "Needs an answer": lambda r: r["status"] == "open", "Needs approval": lambda r: r["status"] == "draft",
-                "Approved": lambda r: r["status"] == "approved", "Out of date": lambda r: r["newer"] or any(e["fresh"] == "expired" for e in r["evidence"])}
+                "Approved": lambda r: r["status"] == "approved", "Out of date": lambda r: r["newer"] or any(e["fresh"] == "expired" for e in r["evidence"]) or any(b["reopened"] for b in r["basis"])}
         n = {k: len([r for r in self._d["rows"] if f(r)]) for k, f in test.items()}
         self.filter_panel.items = [{"name": "%s (%d)" % (k, n[k]), "on": k == self._filter} for k in FILTERS if n[k] or k in ("All", self._filter)]
         rows, last = [], None
@@ -137,6 +138,19 @@ class Desk(DeskTemplate):
             state.toast("%s ready to read. Nothing is approved until someone approves it." % state.plural(r["drafted"], "draft"), "ok")
             self._filter = "Needs approval" if r["drafted"] else self._filter
             self._load()
+
+    @handle("plan_button", "click")
+    def plan_button_click(self, **event_args):
+        r = state.call("draft_from_plan", self._id)
+        if not r:
+            return
+        if r["drafted"]:
+            state.toast("%s from ticked items, with links to the proof. Rewrite each one before someone approves it.%s" % (
+                state.plural(r["drafted"], "draft"), " %d found nothing done yet." % r["left"] if r["left"] else ""), "ok")
+            self._filter = "Needs approval"
+            self._load()
+        else:
+            state.toast("Nothing ticked in the plan fits the open questions yet, so nothing was written.")
 
     # ---------------------------------------------------------------- the room itself
     @handle("live_button", "click")

@@ -44,6 +44,17 @@ class Checklist(ChecklistTemplate):
         self.title.text = s["title"]
         self.summary.text = s["summary"]
         self.frameworks.text = ("Frameworks: " + ", ".join(s["frameworks"])) if s["frameworks"] else ""
+        r = d["review"]
+        if r["state"] == "none":
+            self.review.text = "Not yet reviewed by an outside professional. We wrote it from the public sources named on each item."
+        else:
+            who = "%s, %s, on %s %s" % (r["reviewer"], r["qualification"], state.short_date(r["reviewed"]), r["reviewed"][:4])
+            self.review.text = "Reviewed by " + who + "." if r["state"] == "current" else "An earlier version was reviewed by %s. The words have changed since, so that review no longer counts." % who
+        tool = {"PRIV-01": ("privacy", "Do a privacy assessment here"), "GOV-01": ("policies", "Start from our policy drafts"), "TRUST-01": ("trustdesk", "Make your public trust page")}.get(self._code)
+        self.tool.visible = bool(tool)
+        if tool:
+            state.set_attr(self.tool, "href", "#" + tool[0])
+            self.tool_text.text = tool[1]
         # sign-off panel
         signed = s["signed_off"]
         self.signed_box.visible = signed

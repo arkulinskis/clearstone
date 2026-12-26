@@ -1,0 +1,16 @@
+<div class="ui cl-dialog">
+  <anvil-component type="Label" name="heading" prop:role='["cs-h2"]'></anvil-component>
+  <div class="ui-stack cl-dialog-fields">
+    <label class="ui-field"><span>What kind of line</span><anvil-component type="DropDown" name="kind_box"></anvil-component></label>
+    <div anvil:name="status_part"><label class="ui-field"><span>Where it stands</span><anvil-component type="DropDown" name="status_box"></anvil-component></label></div>
+    <label class="ui-field"><span>Title</span><anvil-component type="TextBox" name="title_box" prop:placeholder="For example Data is encrypted"></anvil-component></label>
+    <label class="ui-field"><span>One or two plain sentences <em>(optional)</em></span><anvil-component type="TextArea" name="detail_box" prop:height="80"></anvil-component></label>
+    <div anvil:name="proof_part"><label class="ui-field"><span>From the evidence shelf</span><anvil-component type="DropDown" name="proof_box"></anvil-component></label><anvil-component type="Label" name="proof_note" prop:role='["fine-print"]'></anvil-component></div>
+    <div anvil:name="list_part"><label class="ui-field"><span>Checklist behind it, only your team sees this <em>(optional)</em></span><anvil-component type="DropDown" name="list_box"></anvil-component></label></div>
+    <anvil-component type="Label" name="message" prop:visible="false" prop:role='["msg-error"]'></anvil-component>
+  </div>
+  <div class="ui-row end">
+    <anvil-component type="Button" name="cancel_button" prop:text="Cancel" prop:role='["btn", "btn-ghost"]'></anvil-component>
+    <anvil-component type="Button" name="save_button" prop:text="Save the line" prop:role='["btn", "btn-primary"]'></anvil-component>
+  </div>
+</div>

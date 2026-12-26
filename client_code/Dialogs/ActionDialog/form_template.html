@@ -1,0 +1,13 @@
+<div class="ui cl-dialog">
+  <anvil-component type="Label" name="heading" prop:role='["cs-h2"]'></anvil-component>
+  <div class="ui-stack cl-dialog-fields">
+    <label class="ui-field"><span>What has to be done</span><anvil-component type="TextArea" name="what_box" prop:height="70"></anvil-component></label>
+    <div class="cl-dialog-two"><label class="ui-field"><span>Who does it</span><anvil-component type="TextBox" name="who_box"></anvil-component></label><label class="ui-field"><span>By when</span><anvil-component type="DatePicker" name="by_box" prop:format="D MMM YYYY"></anvil-component></label></div>
+    <anvil-component type="CheckBox" name="done_box" prop:text="It is done"></anvil-component>
+    <anvil-component type="Label" name="message" prop:visible="false" prop:role='["msg-error"]'></anvil-component>
+  </div>
+  <div class="ui-row end">
+    <anvil-component type="Button" name="cancel_button" prop:text="Cancel" prop:role='["btn", "btn-ghost"]'></anvil-component>
+    <anvil-component type="Button" name="save_button" prop:text="Save" prop:role='["btn", "btn-primary"]'></anvil-component>
+  </div>
+</div>

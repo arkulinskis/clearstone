@@ -14,12 +14,14 @@
     </div>
     <anvil-component type="Button" name="more" prop:text="Details" prop:role='["btn", "btn-ghost", "btn-sm", "it-more"]'></anvil-component>
   </div>
+  <anvil-component type="RepeatingPanel" name="news_panel" prop:item_template="Clearstone.Items.ItemNews" prop:role='["it-news"]'></anvil-component>
   <div class="it-body" anvil:name="body">
     <div class="it-grid">
       <div class="it-cell"><h4>What to do</h4><anvil-component type="Label" name="detail" prop:role='["cs-wrap"]' bind:text="self.item['detail']"></anvil-component></div>
       <div class="it-cell"><h4>Done when</h4><anvil-component type="Label" name="done_when" prop:role='["cs-wrap"]' bind:text="self.item['done_when'] or 'Not specified.'"></anvil-component></div>
       <div class="it-cell"><h4>Evidence to keep</h4><anvil-component type="Label" name="hint" prop:role='["cs-wrap"]' bind:text="self.item['evidence_hint'] or 'Whatever proves it was done.'"></anvil-component></div>
       <div class="it-cell" anvil:name="refs_box"><h4>References</h4><anvil-component type="Label" name="refs" prop:role='["cs-code", "it-refs"]'></anvil-component></div>
+      <div class="it-cell" anvil:name="also_box"><h4>One job, also counts toward</h4><anvil-component type="Label" name="also" prop:role='["cs-wrap"]' bind:text="self.item.get('also')"></anvil-component> <a class="cs-link" href="#controls">Our reading, not official</a></div>
     </div>
     <div class="it-shelf" anvil:name="shelf_box">
       <h4>Evidence from the shelf</h4>

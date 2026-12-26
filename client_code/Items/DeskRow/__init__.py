@@ -36,6 +36,7 @@ class DeskRow(DeskRowTemplate):
         self.sug_box.visible = bool(self.sug_panel.items)
         self.no_match.visible = r["status"] == "open" and not r["suggest"] and edit
         self.ev_panel.items = r["evidence"]
+        self.basis_panel.items, self.basis_box.visible = r["basis"], bool(r["basis"])
         self.approve_button.visible = r["status"] == "draft" and approve
         self.edit_button.visible = edit
         self.edit_button.text = "Change" if has else "Write an answer"

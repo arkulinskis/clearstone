@@ -21,6 +21,7 @@
         <anvil-component type="RepeatingPanel" name="sug_panel" prop:item_template="Clearstone.Items.SuggestAnswer" prop:role='["dk-sugs"]'></anvil-component>
       </div>
       <anvil-component type="Label" name="no_match" prop:text="Nothing you approved so far fits this one. Write it once and it is offered for the next client." prop:role='["fine-print"]'></anvil-component>
+      <div class="dk-basis" anvil:name="basis_box"><span class="fine">Written from</span><anvil-component type="RepeatingPanel" name="basis_panel" prop:item_template="Clearstone.Items.BasisLink" prop:role='["contents"]'></anvil-component></div>
       <anvil-component type="RepeatingPanel" name="ev_panel" prop:item_template="Clearstone.Items.EvidenceChip" prop:role='["dk-ev"]'></anvil-component>
       <div class="ui-row dk-actions">
         <anvil-component type="Button" name="approve_button" prop:text="Approve" prop:role='["btn", "btn-sm", "btn-primary", "ic-stamp"]'></anvil-component>

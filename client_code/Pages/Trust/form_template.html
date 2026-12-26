@@ -1,0 +1,12 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap tp-page">
+      <div class="ui-empty" anvil:name="closed"><i class="ic ic-lock"></i><h1 class="cl-missing-h">This page isn't open</h1><p>Ask the company for its current address.</p></div>
+      <div anvil:name="body">
+        <header class="tp-head"><anvil-component type="Label" name="example" prop:text="Example with an invented company" prop:role='["cs-chip", "cs-part"]'></anvil-component><anvil-component type="Label" name="title" prop:role='["cs-title"]'></anvil-component><anvil-component type="Label" name="product" prop:role='["cs-sub"]'></anvil-component><anvil-component type="Label" name="intro" prop:role='["ro-intro"]'></anvil-component><anvil-component type="Label" name="facts" prop:role='["fine-print"]'></anvil-component></header>
+        <div class="tp-grid"><section anvil:name="done_box"><h2 class="cs-h2">In place</h2><anvil-component type="RepeatingPanel" name="done_panel" prop:item_template="Clearstone.Items.TrustShown" prop:role='["tp-list"]'></anvil-component></section><section anvil:name="way_box"><h2 class="cs-h2">Under way</h2><anvil-component type="RepeatingPanel" name="way_panel" prop:item_template="Clearstone.Items.TrustShown" prop:role='["tp-list"]'></anvil-component></section><section anvil:name="cert_box"><h2 class="cs-h2">Certificates</h2><anvil-component type="RepeatingPanel" name="cert_panel" prop:item_template="Clearstone.Items.TrustShown" prop:role='["tp-list"]'></anvil-component></section><section anvil:name="doc_box"><h2 class="cs-h2">On request</h2><anvil-component type="RepeatingPanel" name="doc_panel" prop:item_template="Clearstone.Items.TrustShown" prop:role='["tp-list"]'></anvil-component></section></div>
+        <anvil-component type="Label" name="note" prop:role='["fine-print", "ro-note"]'></anvil-component>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

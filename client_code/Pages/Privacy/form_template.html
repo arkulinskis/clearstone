@@ -1,0 +1,27 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pi-page">
+      <div class="cs-head">
+        <div class="grow">
+          <anvil-component type="Label" name="title" prop:text="Privacy assessments" prop:role='["cs-title"]'></anvil-component>
+          <p class="cs-sub">Law 25 asks for an assessment before you build a system with personal information or send it out of Québec. Answer one part at a time, in English or French, and end with a document a named person signs.</p>
+        </div>
+      </div>
+      <section class="nd-sec pi-list" anvil:name="list_box" aria-labelledby="pi-h">
+        <h2 class="cs-h2" id="pi-h">Your assessments</h2>
+        <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="Clearstone.Items.LineRow" prop:role='["nd-list"]'></anvil-component>
+      </section>
+      <section class="nd-sec pi-new" anvil:name="new_box" aria-labelledby="pi-n">
+        <h2 class="cs-h2" id="pi-n">Start one</h2>
+        <div class="pi-new-row">
+          <label class="ui-field"><span>Project or system</span><anvil-component type="TextBox" name="name_box" prop:placeholder="For example Online booking"></anvil-component></label>
+          <label class="ui-field"><span>Language of the document</span><anvil-component type="DropDown" name="lang_box"></anvil-component></label>
+          <div anvil:name="client_part"><label class="ui-field"><span>For a client <em>(optional)</em></span><anvil-component type="DropDown" name="client_box"></anvil-component></label></div>
+          <anvil-component type="Button" name="start_button" prop:text="Start the assessment" prop:role='["btn", "btn-primary", "ic-plus"]'></anvil-component>
+        </div>
+        <p class="fine" anvil:name="lock_line">Your first assessment is free, with its document and every version. <anvil-component type="Link" name="pack_link" prop:text="The Buyer Room pack" prop:role='["cs-link"]'></anvil-component> has as many as you have projects.</p>
+      </section>
+      <p class="fine pi-src">The parts follow the guide of the Commission d'accès à l'information. <a class="cs-link" anvil:name="guide" href="#privacy" target="_blank" rel="noopener">Open the guide</a> <anvil-component type="Label" name="checked" prop:role='["cs-inline"]'></anvil-component> The questions are our own words. This is not legal advice: have the result reviewed.</p>
+    </div>
+  </anvil-block>
+</anvil-form>

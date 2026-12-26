@@ -1,0 +1,20 @@
+<anvil-form layout="Clearstone.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap tr-page">
+      <div class="cs-head">
+        <div class="grow"><anvil-component type="Label" name="title" prop:text="Trust page" prop:role='["cs-title"]'></anvil-component>
+          <p class="cs-sub">One public page a buyer can read before they ask. You publish it line by line: nothing goes out by itself, and only a certificate with its proof may be called one.</p>
+        </div>
+        <div class="ui-row"><anvil-component type="Button" name="add_button" prop:text="Add a line" prop:role='["btn", "ic-plus"]'></anvil-component><anvil-component type="Button" name="live_button" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+      </div>
+      <div class="dk-link" anvil:name="link_box"><i class="ic ic-link" aria-hidden="true"></i><anvil-component type="Label" name="address" prop:role='["dk-address"]'></anvil-component><anvil-component type="Button" name="copy_button" prop:text="Copy link" prop:role='["btn", "btn-sm", "btn-primary", "ic-copy"]'></anvil-component><a class="cs-link" anvil:name="preview" href="#trustdesk" target="_blank" rel="noopener">See the public page <i class="ic ic-external"></i></a></div>
+      <section class="nd-sec" anvil:name="ask_box" aria-labelledby="tr-a"><h2 class="cs-h2" id="tr-a">Requests for a document</h2><anvil-component type="RepeatingPanel" name="ask_panel" prop:item_template="Clearstone.Items.TrustAsk" prop:role='["nd-list"]'></anvil-component></section>
+      <section class="nd-sec" aria-labelledby="tr-l"><h2 class="cs-h2" id="tr-l">Lines on the page</h2>
+        <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="Clearstone.Items.TrustLine" prop:role='["nd-list"]'></anvil-component>
+        <p class="cs-muted" anvil:name="none">No lines yet. Start with one from your plan below, or write your own.</p>
+      </section>
+      <section class="nd-sec" anvil:name="idea_box" aria-labelledby="tr-i"><h2 class="cs-h2" id="tr-i">You could add, from your plan</h2><anvil-component type="RepeatingPanel" name="idea_panel" prop:item_template="Clearstone.Items.TrustIdea" prop:role='["nd-list"]'></anvil-component></section>
+      <section class="nd-sec tr-intro" anvil:name="intro_box" aria-labelledby="tr-w"><h2 class="cs-h2" id="tr-w">Welcome text</h2><anvil-component type="TextArea" name="intro" prop:height="80" prop:placeholder="How we look after your data, and who to contact"></anvil-component><anvil-component type="Button" name="intro_button" prop:text="Save the text" prop:role='["btn", "btn-sm"]'></anvil-component></section>
+    </div>
+  </anvil-block>
+</anvil-form>
