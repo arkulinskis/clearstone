@@ -130,6 +130,7 @@
     type($('.cs-reason textarea'), 'Scoping signed off by the CTO');
     await click('.cs-reason .anvil-role-btn-primary button', 'Sign off');
     await until(() => $('.ck-signed') && $('.ck-signed').offsetParent && /Signed off/i.test($('.ck-side').textContent), 'signed off');
+    await click('.cl-dialog button, .anvil-modal-dialog button', 'Keep working');   // the stone goes in after a sign-off
     ok($$('.it.done').length === ticked, 'sign-off: no item got ticked by it (independent)');
     ok(/100%/.test($('.ck-side').textContent), 'sign-off: counts as 100% in reports');
     await click('.ck-side button', 'Reopen sign-off');

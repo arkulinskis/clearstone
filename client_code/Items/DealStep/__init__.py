@@ -10,7 +10,7 @@ class DealStep(DealStepTemplate):
     def __init__(self, **properties):
         super().__init__(**properties)
         i = self.item
-        state.heading(self.text, 3)
+        state.heading(self.text, 2)
         self.num.text = "✓" if i["ready"] else str(i["n"])
         self.mark.classes["done"] = i["ready"]
         self.meta.text = "Ready to answer." if i["ready"] else "Nothing in your plan matches these words. Try other words, or answer it in their answer room." if i["none"] else ""

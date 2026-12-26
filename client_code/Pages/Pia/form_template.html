@@ -26,7 +26,7 @@
           <div anvil:name="end_box">
             <anvil-component type="Label" name="end_title" prop:text="Approve and print" prop:role='["cs-h2"]'></anvil-component>
             <anvil-component type="Label" name="end_line" prop:role='["pi-why"]'></anvil-component>
-            <ul class="pi-todo" anvil:name="todo_box"><anvil-component type="RepeatingPanel" name="todo_panel" prop:item_template="Clearstone.Items.PiaTodo" prop:role='["contents"]'></anvil-component></ul>
+            <div class="pi-todo" anvil:name="todo_box"><anvil-component type="RepeatingPanel" name="todo_panel" prop:item_template="Clearstone.Items.PiaTodo" prop:role='["contents"]'></anvil-component></div>
             <div class="ui-row pi-final"><anvil-component type="Button" name="approve_button" prop:text="Approve it by name" prop:role='["btn", "btn-primary", "ic-stamp"]'></anvil-component><anvil-component type="Button" name="shelf_button" prop:text="Put it on the evidence shelf" prop:role='["btn", "ic-file"]'></anvil-component><anvil-component type="Button" name="doc2_button" prop:text="Open the document" prop:role='["btn", "ic-print"]'></anvil-component></div>
             <anvil-component type="Label" name="no_right" prop:text="You need the approve right to approve it. An owner or admin can give it under Team and access." prop:role='["fine-print"]'></anvil-component>
             <div anvil:name="ver_box"><h3 class="cs-h3">Approved versions</h3><anvil-component type="RepeatingPanel" name="ver_panel" prop:item_template="Clearstone.Items.VersionRow" prop:role='["nd-list"]'></anvil-component></div>

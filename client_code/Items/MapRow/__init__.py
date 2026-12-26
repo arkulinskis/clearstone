@@ -10,7 +10,7 @@ class MapRow(MapRowTemplate):
     def __init__(self, **properties):
         super().__init__(**properties)
         i = self.item
-        state.heading(self.title, 3)
+        state.heading(self.title, 2)
         self.box.classes["mp-" + i["state"]] = True
         self.items_panel.items = i["items"]
         for el, b in zip((self.soc2, self.iso, self.law25), i["books"]):

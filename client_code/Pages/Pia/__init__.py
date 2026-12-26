@@ -91,7 +91,12 @@ class Pia(PiaTemplate):
         rows = [{"key": p["key"], "n": n, "title": p["title"], "missing": a["missing"].get(p["key"], 0), "on": p["key"] == self._part} for n, p in enumerate(self._d["parts"], 1)]
         rows.append({"key": LAST, "n": len(rows) + 1, "title": "Approve and print", "missing": 0 if a["status"] == "approved" else None, "on": self._part == LAST})
         self.steps_panel.items = rows
-        nav = anvil.js.get_dom_node(self.steps_nav)   # on a phone the parts are one long line: bring the current one into view
+        self._into_view()
+
+    @handle("", "show")
+    def _into_view(self, **event_args):
+        """On a phone the parts are one long line: bring the current one into view (it has no size before the page is on screen)."""
+        nav = anvil.js.get_dom_node(self.steps_nav)
         on = nav.querySelector(".pi-step.on")
         if on:
             nav.scrollLeft = getattr(on, "offsetLeft") - getattr(nav, "offsetLeft") - 12

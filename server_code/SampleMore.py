@@ -45,7 +45,7 @@ RISKS = [("share", "The AI vendor keeps the questions or trains on them", "Patie
 def fill(org, owner, client, team):
     now, today = C.now(), dt.date.today()
     boss = team[0] if team else owner
-    pg = app_tables.trust_pages.add_row(org=org, token=pysecrets.token_urlsafe(12), live=True, intro="How we look after your data. Ask us for anything that isn't here.", updated=now, is_demo=False)
+    pg = app_tables.trust_pages.add_row(org=org, token=pysecrets.token_urlsafe(12), live=True, intro="We make a patient support app. This page says what is in place today and what is still under way.", updated=now, is_demo=False)
     for n, (kind, status, title, detail, code, public) in enumerate(TRUST, 1):
         e = next(iter(app_tables.evidence.search(org=org, title="Penetration test report, March")), None) if kind == "document" else None
         r = app_tables.trust_items.add_row(org=org, seq=n, kind=kind, status=status, title=title, detail=detail, evidence=e, list_code=code, shown=None, published_by_name="", updated=now,

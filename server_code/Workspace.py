@@ -118,6 +118,7 @@ def safe_cell(v):
 
 @tables.in_transaction
 def log(org, user, action, target="", detail="", is_demo=False):
+    org = C.row_by_id(app_tables.orgs, org.get_id())   # the chain's head as it is now: the caller's row may be older than someone else's entry
     seq = int(org["audit_seq"] or 0) + 1
     when = C.now().replace(microsecond=0)
     who = C.name_of(user) if user is not None else "Clearstone"
