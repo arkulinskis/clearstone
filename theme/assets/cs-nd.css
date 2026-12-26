@@ -476,3 +476,6 @@
 .anvil-role-app-dialog .anvil-modal-footer button:hover { background: var(--c-surface-2); }
 @media (max-width: 400px) { .cs-stats .anvil-role-cs-big { font-size: 2.3rem; } }
 .ui .tm-who .ui-avatar { color: var(--c-ink); }
+/* Anvil's date box has no type attribute, so app.css misses it: white in dark mode */
+.ui .anvil-datepicker input { height: auto; min-height: 44px; padding: 10px 36px 10px 14px; background: var(--c-surface); color: var(--c-ink); border: 1px solid var(--c-line); border-radius: var(--radius-sm); font: 400 1rem/1.4 var(--font-body); box-shadow: none; }
+.ui .anvil-datepicker .fa { color: var(--c-muted); }

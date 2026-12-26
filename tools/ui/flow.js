@@ -194,8 +194,8 @@
     // ---- audit: chain verifies
     await page('#audit', () => $$('.lg-table .anvil-role-cs-code, .lg-table [class*=lg-]').length > 3, 'audit');
     await click('button', 'Verify the chain');
-    await until(() => /intact|unbroken|verified|checked/i.test(document.body.textContent.split('Verify the chain').pop()), 'chain verified');
-    ok(!/changed after|missing or out of order/i.test(document.body.textContent), 'audit: the hash chain is intact');
+    await until(() => /The chain is (intact|broken)/.test(document.body.textContent), 'chain verified');
+    ok(/The chain is intact/.test(document.body.textContent), 'audit: the hash chain is intact');
 
     // ---- the Medical Advisor example
     await page('#start', () => $('.st-example'), 'workspaces');
