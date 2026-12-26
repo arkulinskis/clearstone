@@ -79,6 +79,120 @@ db_schema:
     indexes: []
     server: full
     title: App settings
+  assessments:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: org
+      target: orgs
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: client
+      target: clients
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: title
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: lang
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: answers
+      type: simpleObject
+    - admin_ui:
+        order: 5
+        width: 200
+      name: risks
+      type: simpleObject
+    - admin_ui:
+        order: 6
+        width: 200
+      name: actions
+      type: simpleObject
+    - admin_ui:
+        order: 7
+        width: 200
+      name: status
+      type: string
+    - admin_ui:
+        order: 8
+        width: 200
+      name: version
+      type: number
+    - admin_ui:
+        order: 9
+        width: 200
+      name: rev
+      type: number
+    - admin_ui:
+        order: 10
+        width: 200
+      name: approved_name
+      type: string
+    - admin_ui:
+        order: 11
+        width: 200
+      name: approved_title
+      type: string
+    - admin_ui:
+        order: 12
+        width: 200
+      name: approved_at
+      type: datetime
+    - admin_ui:
+        order: 13
+        width: 200
+      name: approved_by
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 14
+        width: 200
+      name: next_review
+      type: date
+    - admin_ui:
+        order: 15
+        width: 200
+      name: archived
+      type: bool
+    - admin_ui:
+        order: 16
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 17
+        width: 200
+      name: created_by_name
+      type: string
+    - admin_ui:
+        order: 18
+        width: 200
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 19
+        width: 200
+      name: updated_by_name
+      type: string
+    - admin_ui:
+        order: 20
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Privacy assessments
   audit:
     client: none
     columns:
@@ -194,6 +308,137 @@ db_schema:
     indexes: []
     server: full
     title: Clients
+  deals:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: org
+      target: orgs
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: client
+      target: clients
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: buyer
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: due
+      type: date
+    - admin_ui:
+        order: 4
+        width: 200
+      name: asked
+      type: simpleObject
+    - admin_ui:
+        order: 5
+        width: 200
+      name: done
+      type: bool
+    - admin_ui:
+        order: 6
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 7
+        width: 200
+      name: created_by_name
+      type: string
+    - admin_ui:
+        order: 8
+        width: 200
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 9
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Buyer deadlines
+  doc_versions:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: org
+      target: orgs
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: kind
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: doc_key
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: version
+      type: number
+    - admin_ui:
+        order: 4
+        width: 200
+      name: title
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: lang
+      type: string
+    - admin_ui:
+        order: 6
+        width: 200
+      name: body
+      type: simpleObject
+    - admin_ui:
+        order: 7
+        width: 200
+      name: name
+      type: string
+    - admin_ui:
+        order: 8
+        width: 200
+      name: job
+      type: string
+    - admin_ui:
+        order: 9
+        width: 200
+      name: note
+      type: string
+    - admin_ui:
+        order: 10
+        width: 200
+      name: at
+      type: datetime
+    - admin_ui:
+        order: 11
+        width: 200
+      name: by
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 12
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Approved document versions
   error_log:
     client: none
     columns:
@@ -877,6 +1122,120 @@ db_schema:
     indexes: []
     server: full
     title: Workspaces
+  policies:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: org
+      target: orgs
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: key
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: lang
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: extra
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: version
+      type: number
+    - admin_ui:
+        order: 5
+        width: 200
+      name: approved_hash
+      type: string
+    - admin_ui:
+        order: 6
+        width: 200
+      name: approved_name
+      type: string
+    - admin_ui:
+        order: 7
+        width: 200
+      name: approved_title
+      type: string
+    - admin_ui:
+        order: 8
+        width: 200
+      name: approved_at
+      type: datetime
+    - admin_ui:
+        order: 9
+        width: 200
+      name: next_review
+      type: date
+    - admin_ui:
+        order: 10
+        width: 200
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 11
+        width: 200
+      name: updated_by_name
+      type: string
+    - admin_ui:
+        order: 12
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Policy drafts
+  policy_facts:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: org
+      target: orgs
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: key
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: lang
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: value
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 5
+        width: 200
+      name: updated_by_name
+      type: string
+    - admin_ui:
+        order: 6
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Policy answers
   req_state:
     client: none
     columns:
@@ -925,6 +1284,58 @@ db_schema:
     indexes: []
     server: full
     title: Framework requirements
+  reviews:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: code
+      type: string
+    - admin_ui:
+        order: 1
+        width: 200
+      name: reviewer
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: qualification
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: reviewed
+      type: date
+    - admin_ui:
+        order: 4
+        width: 200
+      name: text_hash
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: note
+      type: string
+    - admin_ui:
+        order: 6
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 7
+        width: 200
+      name: created_by
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 8
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Outside checklist reviews
   room_rows:
     client: none
     columns:
@@ -1016,6 +1427,11 @@ db_schema:
         width: 200
       name: is_demo
       type: bool
+    - admin_ui:
+        order: 17
+        width: 200
+      name: basis
+      type: simpleObject
     indexes: []
     server: full
     title: Answer room questions
@@ -1102,6 +1518,110 @@ db_schema:
     indexes: []
     server: full
     title: Client answer rooms
+  rule_changes:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: key
+      type: string
+    - admin_ui:
+        order: 1
+        width: 200
+      name: title
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: what
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: source_name
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: source_url
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: changed
+      type: date
+    - admin_ui:
+        order: 6
+        width: 200
+      name: checked
+      type: date
+    - admin_ui:
+        order: 7
+        width: 200
+      name: codes
+      type: simpleObject
+    - admin_ui:
+        order: 8
+        width: 200
+      name: live
+      type: bool
+    - admin_ui:
+        order: 9
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 10
+        width: 200
+      name: created_by_name
+      type: string
+    - admin_ui:
+        order: 11
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Rule changes
+  rule_looks:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: org
+      target: orgs
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: change
+      target: rule_changes
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: by_name
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: at
+      type: datetime
+    - admin_ui:
+        order: 4
+        width: 200
+      name: note
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Rule changes looked at
   subscriptions:
     client: none
     columns:
@@ -1169,6 +1689,199 @@ db_schema:
     indexes: []
     server: full
     title: Subscriptions
+  trust_items:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: org
+      target: orgs
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: seq
+      type: number
+    - admin_ui:
+        order: 2
+        width: 200
+      name: kind
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: status
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: title
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: detail
+      type: string
+    - admin_ui:
+        order: 6
+        width: 200
+      name: evidence
+      target: evidence
+      type: link_single
+    - admin_ui:
+        order: 7
+        width: 200
+      name: list_code
+      type: string
+    - admin_ui:
+        order: 8
+        width: 200
+      name: shown
+      type: simpleObject
+    - admin_ui:
+        order: 9
+        width: 200
+      name: published_at
+      type: datetime
+    - admin_ui:
+        order: 10
+        width: 200
+      name: published_by_name
+      type: string
+    - admin_ui:
+        order: 11
+        width: 200
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 12
+        width: 200
+      name: updated_by_name
+      type: string
+    - admin_ui:
+        order: 13
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Trust page lines
+  trust_pages:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: org
+      target: orgs
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: token
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: live
+      type: bool
+    - admin_ui:
+        order: 3
+        width: 200
+      name: intro
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 5
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Trust pages
+  trust_requests:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: org
+      target: orgs
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: item
+      target: trust_items
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: name
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: company
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: why
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: token
+      type: string
+    - admin_ui:
+        order: 6
+        width: 200
+      name: status
+      type: string
+    - admin_ui:
+        order: 7
+        width: 200
+      name: reply
+      type: string
+    - admin_ui:
+        order: 8
+        width: 200
+      name: link
+      type: string
+    - admin_ui:
+        order: 9
+        width: 200
+      name: until
+      type: date
+    - admin_ui:
+        order: 10
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 11
+        width: 200
+      name: decided_at
+      type: datetime
+    - admin_ui:
+        order: 12
+        width: 200
+      name: decided_by_name
+      type: string
+    - admin_ui:
+        order: 13
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Document requests
   users:
     client: none
     columns:
@@ -1268,6 +1981,11 @@ db_schema:
       name: current_org
       target: orgs
       type: link_single
+    - admin_ui:
+        order: 16
+        width: 200
+      name: brand
+      type: simpleObject
     indexes: []
     server: full
     title: Users
