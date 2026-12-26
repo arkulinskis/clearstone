@@ -120,7 +120,7 @@ def get_evidence():
     live = [e for e in rows if not e["archived"]]
     linked = sum(e["n_uses"] for e in live)
     return {"ws": W.ws_dict(me), "evidence": rows, "kinds": [[v, k] for k, v in KINDS.items()], "people": Plan.people_of(org),
-            "counts": {"total": len(live), "uses": linked, "expired": len([e for e in live if e["fresh"] == "expired"]),
+            "me_id": me.get_id(), "counts": {"nobody": len([e for e in live if not e["owner_id"]]), "mine": len([e for e in live if e["owner_id"] == me.get_id()]), "total": len(live), "uses": linked, "expired": len([e for e in live if e["fresh"] == "expired"]),
                        "soon": len([e for e in live if e["fresh"] == "soon"]),
                        "saved": max(0, linked - len([e for e in live if e["n_uses"]]))}}
 
@@ -187,6 +187,8 @@ def delete_evidence(evidence_id):
     e = get_row(org, evidence_id)
     if len(app_tables.evidence_use.search(evidence=e)):
         return C.fail("Items still use this evidence. Archive it instead, so the record stays complete.")
+    if len(app_tables.trust_items.search(org=org, evidence=e)):
+        return C.fail("A line on the trust page still names this evidence. Change that line first.")
     if any(e.get_id() in (r["evidence"] or []) for r in app_tables.room_rows.search(org=org)):
         return C.fail("An answer for a client still names this evidence. Archive it instead.")
     W.log(org, me, "Deleted evidence", e["title"] or "")
@@ -255,7 +257,8 @@ def attention(org):
             rows.sort(key=lambda e: e["expires"])
             out.append({"tone": tone, "page": "evidence", "arg": "",
                         "text": "%s %s" % (rows[0]["title"], one) if len(rows) == 1 else "%d %s" % (len(rows), many),
-                        "detail": ", ".join(e["title"] or "" for e in rows[:3]) if len(rows) > 1 else "Renew it, then change the date.",
+                        "detail": ", ".join("%s (%s)" % (e["title"] or "", C.name_of(e["owner"]) if e["owner"] is not None else "nobody keeps it") for e in rows[:3]) if len(rows) > 1
+                        else "%s Renew it, then change the date." % ("%s keeps it." % C.name_of(rows[0]["owner"]) if rows[0]["owner"] is not None else "Nobody keeps it yet."),
                         "action": "Open the shelf"})
     late = [a for a in app_tables.answers.search(org=org) if a["review_by"] and a["review_by"] < today and a["approved_text"]]
     if late:
@@ -269,6 +272,33 @@ def attention(org):
                         "text": "%s asked %d new %s" % (room["client"]["name"] if room["client"] is not None else room["title"], n,
                                                         "question" if n == 1 else "questions"),
                         "detail": "Asked in their answer room.", "action": "Answer"})
+    return out + _more_attention(org, today)
+
+
+def _more_attention(org, today):
+    """What the newer pages need someone for. One line each, and only when there is something to do."""
+    from . import Changes
+    out = []
+    asked = len(app_tables.trust_requests.search(org=org, status="open"))
+    if asked:
+        out.append({"tone": "info", "page": "trustdesk", "arg": "", "text": "%d %s for a document" % (asked, "visitor asks" if asked == 1 else "visitors ask"),
+                    "detail": "Asked on your trust page.", "action": "Decide"})
+    ended = [r for r in app_tables.trust_items.search(org=org, kind="certificate") if r["shown"] and not (
+        r["evidence"] is not None and not r["evidence"]["archived"] and r["evidence"]["expires"] and r["evidence"]["expires"] >= today)]
+    if ended:
+        out.append({"tone": "bad", "page": "trustdesk", "arg": "", "text": "%s left your trust page" % ended[0]["title"], "detail": "Its proof has ended or is gone.", "action": "Open the page"})
+    late = [r for r in app_tables.assessments.search(org=org, archived=False) if r["next_review"] and r["next_review"] < today]
+    if late:
+        out.append({"tone": "warn", "page": "pia", "arg": late[0].get_id(), "text": "%s is due for its privacy review" % late[0]["title"],
+                    "detail": "It was approved by %s." % (late[0]["approved_name"] or "someone"), "action": "Review it"})
+    old = [r for r in app_tables.policies.search(org=org) if r["next_review"] and r["next_review"] < today]
+    if old:
+        out.append({"tone": "warn", "page": "policies", "arg": "", "text": "%d %s past the review date" % (len(old), "policy is" if len(old) == 1 else "policies are"), "detail": "Read them again, then approve.",
+                    "action": "Open policies"})
+    new = Changes.open_for(org)
+    if new:
+        out.append({"tone": "info", "page": "changes", "arg": "", "text": new[0]["title"] if len(new) == 1 else "%d rule changes touch your plan" % len(new),
+                    "detail": "Nobody here has looked at %s yet." % ("it" if len(new) == 1 else "them"), "action": "Read"})
     return out
 
 
@@ -301,10 +331,13 @@ def evidence_calendar():
     """Every expiry and review date as a calendar file (all-day events with an alert two weeks ahead)."""
     me, org, m, p = W.ctx()
     stamp = C.now().strftime("%Y%m%dT%H%M%SZ")
-    dates = [(e["expires"], "Evidence expires: " + (e["title"] or ""), "ev-" + e.get_id())
+    dates = [(e["expires"], "Evidence expires: %s, kept by %s" % (e["title"] or "", C.name_of(e["owner"]) if e["owner"] is not None else "nobody yet"), "ev-" + e.get_id())
              for e in app_tables.evidence.search(org=org, archived=False) if e["expires"]]
     dates += [(a["review_by"], "Review our answer to " + a["code"], "an-" + org.get_id() + a["code"])
               for a in app_tables.answers.search(org=org) if a["review_by"] and a["approved_text"]]
+    dates += [(r["next_review"], "Review the privacy assessment: " + (r["title"] or ""), "pia-" + r.get_id()) for r in app_tables.assessments.search(org=org, archived=False) if r["next_review"]]
+    dates += [(r["next_review"], "Review the policy: %s (%s)" % (r["key"], (r["lang"] or "").upper()), "pol-" + r.get_id()) for r in app_tables.policies.search(org=org) if r["next_review"]]
+    dates += [(r["due"], "Buyer's date: " + (r["buyer"] or ""), "deal-" + r.get_id()) for r in app_tables.deals.search(org=org, done=False) if r["due"]]
     if not dates:
         return C.fail("Nothing has a date yet. Give a piece of evidence an expiry date first.")
     out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Clearstone//Evidence dates//EN", "CALSCALE:GREGORIAN"]

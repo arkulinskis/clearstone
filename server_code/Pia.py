@@ -89,7 +89,7 @@ def _progress(r):
 def _dict(r):
     d = {"id": r.get_id(), "title": r["title"] or "", "lang": r["lang"] or "en", "status": r["status"] or "draft", "version": int(r["version"] or 0),
          "client_id": r["client"].get_id() if r["client"] is not None else "", "client": r["client"]["name"] if r["client"] is not None else "",
-         "approved_name": r["approved_name"] or "", "approved_title": r["approved_title"] or "", "approved_at": C.iso(r["approved_at"]),
+         "rev": int(r["rev"] or 0), "approved_name": r["approved_name"] or "", "approved_title": r["approved_title"] or "", "approved_at": C.iso(r["approved_at"]),
          "next_review": C.iso(r["next_review"]), "late": bool(r["next_review"] and r["next_review"] < dt.date.today()), "archived": bool(r["archived"]),
          "updated": C.iso(r["updated"]), "updated_by": r["updated_by_name"] or ""}
     d.update(_progress(r))
@@ -252,7 +252,7 @@ def _write_row(r, me, which, row_id, new, stamp):
     if row_id and hit is None:
         return None if new is not None else "same"
     if new is None:
-        rows.remove(hit)
+        rows = [x for x in rows if x["id"] != row_id]
     elif hit is not None:
         if int(hit.get("n") or 0) != int(stamp or 0):
             return "conflict"

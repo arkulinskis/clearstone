@@ -10,6 +10,7 @@ import anvil.server
 from anvil.tables import app_tables
 
 from . import common as C
+from . import Docs as D
 from . import Library as LB
 from . import Plan
 from . import Workspace as W
@@ -190,9 +191,9 @@ def _html(org, rows, me):
            ".st{font:600 .75rem system-ui,sans-serif;white-space:nowrap;padding:2px 8px;border:1px solid #d9d6cc;border-radius:3px}.covered{color:#1d6e47;background:#e1f0e7}.partly{color:#8a5600;background:#f7ecd6}",
            ".ans{margin:8px 0;white-space:pre-wrap}.todo{margin:8px 0;color:#8a5600;font-family:system-ui,sans-serif;font-size:.9rem}",
            "ul{margin:6px 0 0;padding-left:18px;font-family:system-ui,sans-serif;font-size:.85rem;color:#4b544f}.note{margin-top:36px;padding:12px 14px;border:1px solid #d9d6cc;font-family:system-ui,sans-serif;font-size:.85rem;color:#4b544f}",
-           "@media print{body{margin:0}a{color:inherit}}</style></head><body>",
+           "@media print{body{margin:0}a{color:inherit}}</style></head><body>", D.strip(me, org),
            "<h1>%s</h1><div class='meta'>Answer pack for buyer security, privacy and quality reviews &middot; %s &middot; prepared by %s</div>" % (
-               e(org["name"]), e(today), e(C.name_of(me)))]
+               e(org["name"]), e(today), e(C.public_name(me)))]
     if org["product"]:
         out.append("<p>%s</p>" % e(org["product"]))
     out.append("<div class='sum'><div><b>%d</b>covered</div><div><b>%d</b>partly covered</div><div><b>%d</b>not covered yet</div><div><b>%d of %d</b>answered</div></div>" % (

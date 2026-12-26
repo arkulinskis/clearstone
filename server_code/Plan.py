@@ -161,10 +161,14 @@ def get_list(code, client_id=None):
                "done_when": cu.get("done_when", ""), "evidence_hint": cu.get("evidence", ""),
                "kind": cu.get("kind", "do"), "effort": cu.get("effort", "M"), "refs": [], "custom": True}
         rows.append(_item_dict(lib, r, me, p, people))
+    from . import Changes, Controls, Reviews
     from . import Evidence as EV
-    used = EV.for_list(org, cl, code)
+    used, also = EV.for_list(org, cl, code), Controls.for_list(code)
+    news = Changes.for_list(org, code) if cl is None else []
     for r in rows:
-        r["shelf_used"] = used.get(r["code"], [])
+        r["shelf_used"], r["also"] = used.get(r["code"], []), also.get(r["code"], "")
+        r["news"] = [{"id": x["id"], "title": x["title"], "what": x["what"], "source": x["source"], "url": x["url"], "changed": x["changed"], "checked": x["checked"]}
+                     for x in news if r["code"] in x["codes"] and not x["looked"]]
     shelf = [{"id": e["id"], "title": e["title"], "fresh": e["fresh"]} for e in EV.shelf(org) if not e["archived"]]
     ls = lists.get(code)
     mi = LB.M_BY_KEY[c["milestone"]]
@@ -174,7 +178,7 @@ def get_list(code, client_id=None):
             "client": {"id": cl.get_id(), "name": cl["name"]} if cl is not None else None,
             "sign_note": (ls["sign_note"] or "") if ls is not None else "",
             "owner_id": ls["owner"].get_id() if ls is not None and ls["owner"] is not None else "",
-            "questions": qs, "people": people, "shelf": shelf}
+            "questions": qs, "people": people, "shelf": shelf, "review": Reviews.for_list(code), "maps": bool(also)}
 
 
 # ------------------------------------------------------------------ changes

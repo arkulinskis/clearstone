@@ -6,6 +6,7 @@ workspaces are flagged is_demo=True, so remove() takes them out; ticks they made
 """
 import datetime as dt
 
+import anvil.tables as tables
 from anvil.tables import app_tables
 
 from . import common as C
@@ -24,6 +25,13 @@ def state():
 
 
 def ensure_loaded():
+    if state() == "never":
+        _first_load()
+
+
+@tables.in_transaction
+def _first_load():
+    """Two people can open a new app at the same moment: look again inside the transaction, so the demo is loaded once."""
     if state() == "never":
         load()
 

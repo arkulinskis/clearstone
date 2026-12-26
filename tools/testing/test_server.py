@@ -370,7 +370,7 @@ e3 = ok(call("save_evidence", "", {"title": "Private memo", "share": False}))["i
 ok(call("use_evidence", e1, "BCK-01.01")); ok(call("use_evidence", e1, "CQ-01.03", ncl)); ok(call("use_evidence", e1, "CQ-01.03", ncl2))
 ok(call("use_evidence", e1, "BCK-01.01"))
 g = call("get_evidence")
-assert g["counts"] == {"total": 3, "uses": 3, "expired": 1, "soon": 1, "saved": 2}, g["counts"]
+assert g["counts"] == {"total": 3, "uses": 3, "expired": 1, "soon": 1, "saved": 2, "nobody": 3, "mine": 0}, g["counts"]
 li = call("get_list", "BCK-01")
 it0 = next(i for i in li["items"] if i["code"] == "BCK-01.01")
 assert it0["shelf_used"][0]["title"] == "Backup policy" and it0["status"] == "open", "evidence never ticks an item"
@@ -499,6 +499,255 @@ ok(call("delete_room", rid2)); ok(call("set_room_live", rid, False))
 as_user(None)
 bad(call("open_room", tok, "secret-7"))
 
+# ---------------------------------------------------------------------------------- round 2: privacy assessments, policies, trust page, deals, map, changes, reviews
+lea, sam, vic, zed = person("lea@example.com", "Lea Roy"), person("sam@example.com", "Sam Ito"), person("vic@example.com", "Vic"), person("no.name.zed@example.com")
+as_user(lea)
+ok(call("create_org", "Maple Clinic Software", "A booking app", "cloud", ["Quebec"]))
+maple = lea["current_org"]
+for u, role, appr in ((sam, "contributor", False), (vic, "viewer", False), (zed, "contributor", True)):
+    T.members.add_row(org=maple, user=u, role=role, can_approve=appr, added=now, is_demo=False)
+    u["current_org"] = maple
+as_user(ana)
+ok(call("create_org", "Other House", "", "other", []))
+today = dt.date.today()
+in_days = lambda n: (today + dt.timedelta(days=n)).isoformat()  # noqa: E731
+
+# privacy assessment: prefilled, saved one answer at a time, nothing overwritten, approved by name
+as_user(vic)
+assert denied("create_assessment", "Booking", "fr"), "viewers can't start one"
+as_user(sam)
+pid = ok(call("create_assessment", "Réservation en ligne", "fr"))["id"]
+a = call("get_assessment", pid)
+assert a["a"]["lang"] == "fr" and a["parts"][0]["title"] == "Est-elle nécessaire?" and not a["can_approve"] and a["can_edit"]
+assert next(f for p_ in a["parts"] for f in p_["fields"] if f["key"] == "holder")["value"] == "Maple Clinic Software"
+assert [p_["key"] for p_ in a["parts"]].count("research") == 0
+ok(call("pia_set", pid, "trigger", ["research", "system", "nonsense"], []))
+assert "research" in [p_["key"] for p_ in call("get_assessment", pid)["parts"]]
+ok(call("pia_set", pid, "trigger", ["system"], ["system", "research"]))
+ok(call("pia_set", pid, "goal", "Moins d'attente", ""))
+r = bad(call("pia_set", pid, "goal", "Autre", ""))
+assert r["conflict"] and r["value"] == "Moins d'attente", "a second person never overwrites what they didn't see"
+bad(call("pia_set", pid, "personal", "maybe", "")), bad(call("pia_set", pid, "nothing", "x", ""))
+assert denied("pia_approve", pid, "Sam Ito", "Dev", ""), "approving needs the right"
+as_user(lea)
+bad(call("pia_approve", pid, "Lea Roy", "Directrice", ""), "answers are missing")
+D_ = M["pia_data"]
+ans = {}
+def fill_pia(aid):
+    for part in call("get_assessment", aid)["parts"]:
+        for f in part["fields"]:
+            if f["missing"]:
+                v = {"long": "Texte", "text": "Texte", "many": [f["options"][0][0]] if f["options"] else [], "one": f["options"][0][0] if f["options"] else "", "duty": {"v": "met", "note": ""}}[f["kind"]]
+                ok(call("pia_set", aid, f["key"], v, f["value"]), f["key"])
+fill_pia(pid); fill_pia(pid)
+assert call("get_assessment", pid)["a"]["missing"]["risks"] == 1
+ok(call("pia_starter", pid, "vendor")); bad(call("pia_starter", pid, "nope"))
+k = call("get_assessment", pid)["risks"][0]
+assert k["before"] is None and k["what"].startswith("Un fournisseur"), "a starting point never brings its own scores"
+row = {x: k[x] for x in ("phase", "what", "effect", "measure", "keeper")}
+ok(call("pia_row", pid, "risks", k["id"], dict(row, sev=4, lik=4, sev2=4, lik2=4), k["n"]))
+bad(call("pia_row", pid, "risks", k["id"], dict(row, sev=1, lik=1, sev2=1, lik2=1), k["n"]), "an old copy can't overwrite")
+bad(call("pia_approve", pid, "Lea Roy", "Directrice", ""), "an unacceptable risk blocks a project that goes ahead")
+k = call("get_assessment", pid)["risks"][0]
+assert k["after"][0] == "stop" and k["after"][2] == 16
+ok(call("pia_row", pid, "risks", k["id"], dict(row, sev=4, lik=2, sev2=4, lik2=1), k["n"]))
+ok(call("pia_row", pid, "actions", "", {"what": "Signer l'entente", "who": "Lea", "by": in_days(20)}))
+bad(call("pia_approve", pid, "lea@example.com", "Directrice", "")), bad(call("pia_approve", pid, "Lea Roy", "", "")), bad(call("pia_approve", pid, "Lea Roy", "Directrice", "2020-01-01"))
+bad(call("pia_to_shelf", pid), "only an approved one is evidence")
+doc = anvil.server.call("pia_document", pid).get_bytes().decode("utf-8")
+assert "Ébauche" in doc and "lang='fr'" in doc and "avis juridique" in doc and "ompliant" not in doc
+rev = call("get_assessment", pid)["a"]["rev"]
+bad(call("pia_approve", pid, "Lea Roy", "Directrice", "", rev - 1), "someone changed it since")
+ok(call("pia_approve", pid, "Lea Roy", "Directrice", in_days(300), rev)); bad(call("pia_approve", pid, "Lea Roy", "Directrice", ""))
+doc = anvil.server.call("pia_document", pid).get_bytes().decode("utf-8")
+assert "Ébauche" not in doc and "Lea Roy" in doc and "Version 1" in doc
+ok(call("pia_to_shelf", pid)); bad(call("pia_to_shelf", pid))
+assert "PRIV-01.03" not in {r_["code"] for r_ in T.item_state.search(org=maple) if r_["status"] in ("done", "verified")}, "approving ticks nothing"
+ok(call("pia_set", pid, "goal", "Encore moins d'attente", "Texte" if False else "Moins d'attente"))
+g = call("get_assessment", pid)
+assert g["a"]["status"] == "draft" and g["a"]["version"] == 1 and len(g["versions"]) == 1
+assert "Encore moins" not in anvil.server.call("pia_document", pid, 1).get_bytes().decode("utf-8"), "the approved version is frozen"
+bad(call("pia_delete", pid)); ok(call("pia_archive", pid, True)); bad(call("pia_set", pid, "goal", "x", "Encore moins d'attente")); ok(call("pia_archive", pid, False))
+# no personal information: one short part is enough
+n2 = ok(call("create_assessment", "Office map", "en"))["id"]
+ok(call("pia_set", n2, "personal", "no", "")); ok(call("pia_set", n2, "why_not", "Only rooms and chairs", ""))
+assert call("get_assessment", n2)["a"]["left"] == 0 and len(call("get_assessment", n2)["parts"]) == 1
+ok(call("pia_approve", n2, "Lea Roy", "Director", ""))
+# the first one is free, the next needs the pack
+anvil.secrets.SECRETS["stripe_secret_key"] = "sk_test_x"
+if M["Lifetime"].gate_on():
+    assert bad(call("create_assessment", "Third", "en"))["locked"] and bad(call("save_brand", "Roy Advice", "#22314f", ""))["locked"]
+    assert call("get_assessments")["locked"]
+del anvil.secrets.SECRETS["stripe_secret_key"]
+
+# policies: one answer fills every policy, blanks stay visible, the mark comes off only for the approved words
+as_user(vic)
+assert denied("set_policy_fact", "officer_name", "en", "X", "")
+as_user(sam)
+g = call("get_policy", "privacy", "en")
+assert g["state"]["status"] == "draft" and g["state"]["blanks"] > 3 and any(b[0] == "blank" for s_ in g["sections"] for p_ in s_["paras"] for b in p_)
+ok(call("set_policy_fact", "officer_name", "en", "Lea Roy", ""))
+assert "Lea Roy" in json.dumps(call("get_policy", "retention", "fr")["sections"]), "names are shared by policies and languages"
+assert bad(call("set_policy_fact", "officer_name", "fr", "Someone", ""))["conflict"]
+for f in call("get_policy", "access", "en")["fields"]:
+    if not f["filled"]:
+        ok(call("set_policy_fact", f["key"], "en", "Every three months.", f["value"]))
+g = call("get_policy", "access", "en")
+assert g["state"]["blanks"] == 0 and call("get_policy", "access", "fr")["state"]["blanks"] > 0
+assert denied("approve_policy", "access", "en", "Sam Ito", "Dev", "", g["print"])
+doc = anvil.server.call("policy_document", "access", "en").get_bytes().decode("utf-8")
+assert "Draft, for legal review" in doc and "<thead>" in doc, "the mark is in the head that repeats on every page"
+as_user(lea)
+bad(call("approve_policy", "access", "en", "Lea Roy", "Director", "", "old")), bad(call("approve_policy", "privacy", "en", "Lea Roy", "Director", "", call("get_policy", "privacy", "en")["print"]))
+ok(call("approve_policy", "access", "en", "Lea Roy", "Director", "", g["print"]))
+assert "Draft, for legal" not in anvil.server.call("policy_document", "access", "en").get_bytes().decode("utf-8")
+ok(call("set_policy_extra", "access", "en", "Visitors sign in at the desk.", ""))
+assert call("get_policy", "access", "en")["state"]["status"] == "changed" and "Draft, for legal" in anvil.server.call("policy_document", "access", "en").get_bytes().decode("utf-8")
+assert "Visitors sign" not in anvil.server.call("policy_document", "access", "en", 1).get_bytes().decode("utf-8")
+
+# trust page: line by line, no claims, certificates with proof, documents through a decision
+as_user(sam)
+line = {"kind": "practice", "status": "done", "title": "Data is encrypted", "detail": "At rest and in transit"}
+bad(call("save_trust_item", "", dict(line, title="We are SOC 2 certified"))), bad(call("save_trust_item", "", dict(line, detail="Fully HIPAA compliant"))), bad(call("save_trust_item", "", dict(line, title="ISO 27001")))
+ok(call("save_trust_item", "", dict(line, title="Preparing for a SOC 2 audit", status="underway")))
+tid = ok(call("save_trust_item", "", line))["id"]
+assert denied("publish_trust_item", tid, True) and denied("set_trust_page", True, None)
+bad(call("save_trust_item", "", {"kind": "certificate", "title": "ISO/IEC 27001 certificate"}))
+ev_doc = ok(call("save_evidence", "", {"title": "Pen test report", "kind": "report"}))["id"]
+bad(call("save_trust_item", "", {"kind": "certificate", "title": "ISO/IEC 27001 certificate", "evidence": ev_doc}), "a report is no certificate")
+ev_cert = ok(call("save_evidence", "", {"title": "ISO certificate 2026", "kind": "certificate", "expires": in_days(200), "link": "https://example.com/c.pdf"}))["id"]
+cid2 = ok(call("save_trust_item", "", {"kind": "certificate", "title": "ISO/IEC 27001 certificate", "evidence": ev_cert}))["id"]
+did = ok(call("save_trust_item", "", {"kind": "document", "title": "Pen test summary", "evidence": ev_doc}))["id"]
+as_user(lea)
+bad(call("set_trust_page", True, None), "nothing published yet"), bad(call("set_trust_page", None, "We are fully compliant."))
+for x in (tid, cid2, did):
+    ok(call("publish_trust_item", x, True))
+ok(call("set_trust_page", True, "Welcome"))
+ttok = call("get_trust_desk")["page"]["token"]
+as_user(sam)
+ok(call("save_trust_item", tid, dict(line, title="Data is locked away")))
+bad(call("delete_evidence", ev_doc)) if not denied("delete_evidence", ev_doc) else None
+as_user(None)
+pub = ok(call("open_trust", ttok))
+assert [r_["title"] for r_ in pub["rows"]] == ["Data is encrypted", "ISO/IEC 27001 certificate", "Pen test summary"], pub["rows"]
+raw = json.dumps(pub)
+assert not any(w in raw for w in ("Lea", "Sam", "locked away", "SOC 2", "example.com", ev_doc)), raw
+bad(call("open_trust", "x")), bad(call("open_trust", None)), bad(call("ask_document", ttok, tid, "Bo", "Buyer Inc", "We need it for our review")), bad(call("ask_document", ttok, did, "Bo", "", "We need it for our review"))
+ask = ok(call("ask_document", ttok, did, "Bo Buyer", "Buyer Inc", "We need it for our review"))["ask"]
+assert ok(call("open_request", ask))["state"] == "open" and denied("get_trust_desk")
+as_user(lea)
+q = call("get_trust_desk")["requests"][0]
+bad(call("decide_trust_request", q["id"], "grant", "Here", "javascript:x"))
+as_user(sam)
+assert denied("decide_trust_request", q["id"], "grant", "", "https://x.example/1")
+as_user(lea)
+ok(call("decide_trust_request", q["id"], "grant", "Here you are", "https://x.example/1"))
+as_user(None)
+got = ok(call("open_request", ask))
+assert got["link"] == "https://x.example/1" and "Lea" not in json.dumps(got)
+T.trust_requests.get(token=ask)["until"] = today - dt.timedelta(days=1)
+assert ok(call("open_request", ask))["link"] == "" and call("open_request", ask)["state"] == "closed"
+T.evidence.get_by_id(ev_cert)["expires"] = today - dt.timedelta(days=1)
+assert len(ok(call("open_trust", ttok))["rows"]) == 2, "an ended certificate leaves the page by itself"
+as_user(lea)
+assert any(x["page"] == "trustdesk" and x["tone"] == "bad" for x in call("get_home")["attention"])
+ok(call("set_trust_page", False, None))
+as_user(None)
+bad(call("open_trust", ttok))
+
+# a buyer's date: their order, nothing stored in the plan
+as_user(sam)
+before = len(T.item_state.search(org=maple))
+bad(call("save_deal", "", "Big Buyer", "2020-01-01", "Backups")), bad(call("save_deal", "", "Big Buyer", in_days(30), "")), bad(call("save_deal", "", "", in_days(30), "Backups"))
+dl = ok(call("save_deal", "", "Big Buyer", in_days(30), "1. Do you test your backups?\n- When was your last penetration test?\nzzzz qqqq"))["id"]
+d = call("get_deals")["deal"]
+assert [s_["text"] for s_ in d["steps"]][:2] == ["Do you test your backups?", "When was your last penetration test?"] and d["days"] == 30
+assert any(x["code"] == "BCK-01" for x in d["steps"][0]["lists"]) and any(x["code"] == "PEN-01" for x in d["steps"][1]["lists"]) and d["steps"][2]["none"]
+assert len(T.item_state.search(org=maple)) == before, "a view changes nothing"
+as_user(vic)
+assert denied("save_deal", dl, "Big Buyer", in_days(30), "Backups") and denied("deal_done", dl, True) and denied("delete_deal", dl) and call("get_deals")["deal"]
+
+# drafts from the plan: only ticked work, never approved by itself
+as_user(lea)
+mc = ok(call("add_client", "North Pharma", "pharma", "", None, ""))["id"]
+rm = ok(call("create_room", mc, ""))["id"]
+ok(call("add_room_questions", rm, "Do you test your backups and restore them?\nDo you enforce multi-factor authentication?"))
+assert ok(call("draft_from_plan", rm))["drafted"] == 0, "nothing done, nothing claimed"
+ok(call("set_item", "BCK-01.08", None, "done"))
+ok(call("use_evidence", ev_doc, "BCK-01.08", None))
+r = ok(call("draft_from_plan", rm))
+assert r["drafted"] == 1 and r["left"] == 1, r
+row = next(x for x in call("get_room", rm)["rows"] if x["status"] == "draft")
+assert row["basis"][0]["code"] == "BCK-01.08" and not row["approved_text"] and row["evidence"][0]["id"] == ev_doc and "restore test" in row["answer"]
+ok(call("set_item", "BCK-01.08", None, "undo"))
+assert next(x for x in call("get_room", rm)["rows"] if x["basis"])["basis"][0]["reopened"]
+# a name made from an email address never reaches a client
+as_user(zed)
+ok(call("set_room_row", row["id"], "answer", "We restore one backup each month.")); ok(call("set_room_row", row["id"], "approve"))
+csv_ = anvil.server.call("export_room", rm, "csv").get_bytes().decode("utf-8")
+assert "No.name" not in csv_ and "a member of our team" in csv_, csv_
+
+# map and changes: shown, never ticked
+as_user(vic)
+mp = call("get_controls")
+assert len(mp["topics"]) > 15 and {b["key"] for b in mp["books"]} == {"soc2", "iso", "law25"} and all(i["code"] in M["Library"].ITEMS for t in mp["topics"] for i in t["items"])
+ch = call("get_changes")["rows"]
+assert len(ch) == len(M["changes_data"].CHANGES) and all(x["url"].startswith("https://") and x["items"] for x in ch) and len({x["title"] for x in ch}) == len(ch)
+assert denied("look_at_change", ch[0]["id"], "") and denied("admin_changes") and denied("admin_save_change", "", {}) and denied("admin_reviews") and denied("admin_add_review", "IAM-01", "A B", "x", "")
+as_user(sam)
+hit = next(x for x in ch if "PRIV-01.08" in x["codes"])
+pr = call("get_list", "PRIV-01")
+assert any(i["news"] for i in pr["items"]) and pr["review"] == {"state": "none"} and any("ISO 27001" in i["also"] for i in pr["items"])
+for x in ch:
+    ok(call("look_at_change", x["id"], "Read it")); ok(call("look_at_change", x["id"], "Read it"))
+assert not any(i["news"] for i in call("get_list", "PRIV-01")["items"]) and not any(x["page"] == "changes" for x in call("get_home")["attention"])
+as_user(ana)
+assert not any(x["looked"] for x in call("get_changes")["rows"]), "one workspace's look is not another's"
+
+# reviewed by: a real person, lapses with the words
+as_user(admin)
+bad(call("admin_add_review", "IAM-01", "Expert", "CISA", in_days(0))), bad(call("admin_add_review", "IAM-01", "Real Person", "CISA", in_days(3))), bad(call("admin_add_review", "NOPE", "Real Person", "CISA", in_days(0)))
+rv = ok(call("admin_add_review", "IAM-01", "Real Person", "CISA", in_days(-2)))["id"]
+as_user(sam)
+assert call("get_list", "IAM-01")["review"]["state"] == "current"
+T.reviews.get_by_id(rv)["text_hash"] = "old words"
+assert call("get_list", "IAM-01")["review"]["state"] == "lapsed"
+as_user(admin)
+ok(call("admin_delete_review", rv))
+bad(call("admin_save_change", "", {"title": "Something new", "what": "x" * 30, "source": "Src", "url": "http://a", "codes": "IAM-01.01", "changed": in_days(0), "checked": in_days(0)}))
+bad(call("admin_save_change", "", {"title": "Something new", "what": "x" * 30, "source": "Src", "url": "https://a.example", "codes": "XX-9", "changed": in_days(0), "checked": in_days(0)}))
+nc = ok(call("admin_save_change", "", {"title": "Something new", "what": "x" * 30, "source": "Src", "url": "https://a.example", "codes": "iam-01.01, IAM-01.02", "changed": in_days(0), "checked": in_days(0)}))["id"]
+ok(call("admin_save_change", nc, {"title": "Something new", "what": "x" * 30, "source": "Src", "url": "https://a.example", "codes": "IAM-01.01", "changed": in_days(0), "checked": in_days(0), "live": False}))
+
+# many workspaces: only one's own, and one client never sees another (every route, from another workspace's owner)
+as_user(sam)
+assert [r_["name"] for r_ in call("get_workspaces")["rows"]] == ["Maple Clinic Software"]
+as_user(ana)
+names = [r_["name"] for r_ in call("get_workspaces")["rows"]]
+assert "Maple Clinic Software" not in names and "Other House" in names
+bad(call("switch_org", maple.get_id()))
+for args in (("get_assessment", pid), ("pia_set", pid, "goal", "x", ""), ("pia_row", pid, "risks", "", {"what": "xxxxx"}), ("pia_starter", pid, "breach"), ("pia_update", pid, "Mine", "en"), ("pia_approve", pid, "Ana Bee", "Boss", ""),
+             ("pia_archive", pid, True), ("pia_delete", pid), ("pia_to_shelf", pid), ("pia_document", pid), ("publish_trust_item", tid, True), ("save_trust_item", tid, line), ("delete_trust_item", tid),
+             ("move_trust_item", tid, True), ("decide_trust_request", q["id"], "refuse"), ("get_deals", dl), ("save_deal", dl, "Mine", in_days(9), "Backups"), ("deal_done", dl, True), ("delete_deal", dl),
+             ("draft_from_plan", rm), ("create_assessment", "Mine", "en", mc), ("save_deal", "", "Mine", in_days(9), "Backups", mc), ("save_trust_item", "", dict(line, kind="document", evidence=ev_doc))):
+    assert denied(*args), args
+ok(call("delete_trust_request", q["id"]))
+assert T.trust_requests.get_by_id(q["id"]) is not None, "another workspace's request stays"
+assert not any(len(call(n)[k_]) for n, k_ in (("get_deals", "deals"), ("get_trust_desk", "rows")))
+assert call("get_policy", "privacy", "en")["versions"] == [] and "Lea Roy" not in json.dumps(call("get_policy", "privacy", "en")) and "Lea Roy" not in json.dumps(call("get_policies"))
+as_user(None)
+for name in ("get_assessments", "get_policies", "get_deals", "get_controls", "get_changes", "get_workspaces", "get_brand", "get_trust_desk"):
+    assert denied(name), name
+# own name on documents, only on one's own downloads
+as_user(lea)
+bad(call("save_brand", "Roy Advice", "#ffee00", "")), bad(call("save_brand", "Roy Advice", "red", ""))
+ok(call("save_brand", "Roy <Advice>", "#1b4d3e", "Privacy help"))
+assert "Roy &lt;Advice&gt;" in anvil.server.call("policy_document", "access", "en").get_bytes().decode("utf-8")
+as_user(sam)
+assert "Roy &lt;" not in anvil.server.call("policy_document", "access", "en").get_bytes().decode("utf-8")
+as_user(lea)
+assert call("verify_audit")["intact"]
+
 # ---------------------------------------------------------------------------------- Privacy & Terms
 if "legal_server" in M:
     as_user(ana)
@@ -515,7 +764,7 @@ assert "email" in r["tables"]["users"] and "name" in r["tables"]["orgs"] and r["
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
 PUBLIC = {"log_client_error", "get_me", "session_ping", "submit_feedback", "library_stats", "library_sources", "legal_state", "legal_accept", "lifetime_status", "lifetime_confirm", "subscription_status", "subscription_confirm", "items_status", "items_checkout", "items_confirm",
-          "open_room", "ask_in_room"}
+          "open_room", "ask_in_room", "open_trust", "ask_document", "open_request"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue

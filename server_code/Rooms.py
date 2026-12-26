@@ -29,6 +29,7 @@ import anvil.tables as tables
 from anvil.tables import app_tables
 
 from . import common as C
+from . import Docs as D
 from . import Evidence as EV
 from . import Library as LB
 from . import Match
@@ -181,6 +182,7 @@ def get_room(room_id):
     names = {e["id"]: e for e in shelf}
     out = []
     rows = _rows(room)
+    states: dict = {}
     for r in rows:
         text, at = _source_now(org, r["source"]) if r["approved_text"] else (None, None)
         newer = bool(text and at and r["approved_at"] and at > r["approved_at"] and text != r["approved_text"])
@@ -192,6 +194,7 @@ def get_room(room_id):
                     "newer": newer, "from_buyer": bool(r["from_buyer"]), "updated_by": r["updated_by_name"] or "",
                     "evidence": [{"id": e["id"], "title": e["title"], "fresh": e["fresh"], "share": e["share"]} for e in ev],
                     "suggest": _suggest(index, src, r["question"]) if not r["approved_text"] and not (r["answer"] or "").strip() else [],
+                    "basis": _basis_now(org, r, states),
                     "can_edit": p["can_edit"], "can_approve": p["can_approve"]})
     return {"ws": W.ws_dict(me), "room": room_dict(room, rows), "rows": out, "ready": len(answers), "pack": Pack.info(org, me),
             "shelf": [{"id": e["id"], "title": e["title"], "fresh": e["fresh"], "share": e["share"]} for e in shelf]}
@@ -332,7 +335,7 @@ def add_room_library(room_id):
 
 def _fill(r, me, p, text, source):
     """Put a text on a row. With the approve right it is approved on the spot; otherwise it waits as a draft."""
-    r.update(answer=text, source=source, status="draft", updated=C.now(), updated_by_name=C.name_of(me))
+    r.update(answer=text, source=source, basis=None, status="draft", updated=C.now(), updated_by_name=C.name_of(me))
     if p["can_approve"]:
         _approve(r, me)
 
@@ -411,6 +414,76 @@ def use_close_matches(room_id):
     if n:
         W.log(org, me, "Drafted client answers from close matches", _label(room), "%d drafts, waiting for approval." % n)
     return C.ok(drafted=n)
+
+
+# ------------------------------------------------------------------ a draft from the plan itself
+MAX_BASIS = 4
+
+
+def _item_states(org, cache):
+    if "rows" not in cache:
+        cache["rows"] = {r["code"]: r["status"] or "open" for r in app_tables.item_state.search(org=org, client=None)}
+    return cache["rows"]
+
+
+def _basis_now(org, r, cache):
+    """The plan items a draft was written from, with how they stand today: an item somebody reopened makes the answer worth another look."""
+    out = []
+    for code in (r["basis"] or {}).get("items", []) if r["basis"] else []:
+        if code in LB.ITEMS:
+            c, it = LB.ITEMS[code]
+            st = _item_states(org, cache).get(code, "open")
+            out.append({"code": code, "title": it["title"], "list_code": c["code"], "verified": st == "verified", "reopened": st not in ("done", "verified")})
+    return out
+
+
+def _plan_draft(question, qx, states, proofs):
+    """(text, item codes, evidence ids) made only from work that is ticked in the plan, or None. It says what was done, never more."""
+    lists = []
+    for score, code in qx.rank(question, limit=2):
+        lists += [c for c in next(q for q in LB.QUESTIONS if q["code"] == code).get("covered_by", []) if c not in lists]
+    done = [(it["code"], it["title"], it["evidence"]) for code in lists if code in LB.BY_CODE for it in LB.BY_CODE[code]["items"] if states.get(it["code"]) in ("done", "verified")]
+    if not done:
+        return None
+    ranked = [k for _, k in Match.Index(done).rank(question, limit=MAX_BASIS, floor=0.12)]
+    if not ranked:   # the checklist fits, no single item does: the ones a second person verified say most
+        ranked = [d[0] for d in sorted(done, key=lambda d: states[d[0]] != "verified")][:MAX_BASIS]
+    lines = ["%s%s" % (LB.ITEMS[k][1]["title"], " (checked by a second person)" if states[k] == "verified" else "") for k in ranked]
+    ev = []
+    for k in ranked:
+        ev += [i for i in proofs.get(k, []) if i not in ev]
+    return "Done, from our plan:\n" + "\n".join("- " + x for x in lines), ranked, ev[:6]
+
+
+@anvil.server.callable(require_user=True)
+def draft_from_plan(room_id):
+    """Every open question without an approved answer that fits gets a DRAFT made from ticked items, with links to them and their evidence.
+    A person rewrites and approves it; nothing here reaches the client by itself."""
+    me, org, m, p = W.ctx("edit")
+    room = _room(org, room_id)
+    src, index = _sources(org, room, _approved_library(org))
+    qx = Match.Index([(q["code"], q["question"], q.get("good_answer", "")) for q in LB.QUESTIONS])
+    states, proofs = _item_states(org, {}), {}
+    for u in app_tables.evidence_use.search(org=org, client=None):
+        e = u["evidence"]
+        if e is not None and not e["archived"] and EV.freshness(e["expires"])[0] != "expired":
+            proofs.setdefault(u["code"], []).append(e.get_id())
+    n = left = 0
+    for r in _rows(room):
+        if r["status"] != "open" or r["approved_text"] or (r["answer"] or "").strip():
+            continue
+        best = next(iter(_suggest(index, src, r["question"])), None)
+        if best and best["ready"] and best["score"] >= Match.CLOSE:
+            continue   # an approved answer fits better: "Draft close matches" uses it
+        got = _plan_draft(r["question"], qx, states, proofs)
+        if got is None:
+            left += 1
+            continue
+        r.update(answer=got[0], source="", status="draft", basis={"items": got[1]}, evidence=got[2] or list(r["evidence"] or []), updated=C.now(), updated_by_name=C.name_of(me))
+        n += 1
+    if n:
+        W.log(org, me, "Drafted client answers from the plan", _label(room), "%d drafts, waiting for a person to rewrite and approve." % n)
+    return C.ok(drafted=n, left=left)
 
 
 # ------------------------------------------------------------------ what the client sees (public, by link)
@@ -520,7 +593,7 @@ def ask_in_room(token, code, question):
 def _export_rows(org, room):
     """These files go to the client, so they name only the evidence the client may see."""
     names = {i: e["title"] for i, e in _shown_evidence(org).items()}
-    return [[r["section"] or "", r["question"], r["approved_text"] or "", r["approved_by_name"] or "",
+    return [[r["section"] or "", r["question"], r["approved_text"] or "", C.public_name(r["approved_by"], r["approved_by_name"]) if r["approved_text"] else "",
              (C.iso(r["approved_at"]) or "")[:10], "; ".join(names.get(i, "") for i in (r["evidence"] or []) if i in names)]
             for r in _rows(room)]
 
@@ -552,7 +625,7 @@ def export_room(room_id, fmt="csv"):
         media = anvil.BlobMedia("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                                 Sheets.write_xlsx(_label(room), HEAD, rows, [22, 52, 80, 22, 14, 36]), name=slug + ".xlsx")
     else:
-        media = anvil.BlobMedia("text/html", _html(org, room, rows).encode("utf-8"), name=slug + ".html")
+        media = anvil.BlobMedia("text/html", _html(org, room, rows, me).encode("utf-8"), name=slug + ".html")
     W.log(org, me, "Downloaded client answers", _label(room), "%s, %d of %d answered." % (fmt.upper(), len([r for r in rows if r[2]]), len(rows)))
     return media
 
@@ -585,13 +658,13 @@ def fill_room_file(room_id, media):
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", data, name=name))
 
 
-def _html(org, room, rows):
+def _html(org, room, rows, me=None):
     from html import escape as e
     out = ["<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>",
            e(_label(room)), "</title><style>body{font:15px/1.6 system-ui,'Segoe UI',Arial,sans-serif;color:#1f2937;max-width:780px;margin:44px auto;padding:0 24px}",
            "h1{font-size:2rem;letter-spacing:-.02em;margin:0 0 4px}h2{font-size:1.15rem;margin:36px 0 6px;padding-bottom:6px;border-bottom:2px solid #1f2937}",
            ".m{color:#5b6577;font-size:.85rem}.q{padding:14px 0;border-top:1px solid #e3e8ef;break-inside:avoid}.q b{display:block;margin-bottom:4px}",
-           ".a{white-space:pre-wrap}.w{color:#a14a00}@media print{body{margin:0}}</style></head><body><h1>", e(_label(room)), "</h1><div class='m'>",
+           ".a{white-space:pre-wrap}.w{color:#a14a00}@media print{body{margin:0}}</style></head><body>", D.strip(me, org), "<h1>", e(_label(room)), "</h1><div class='m'>",
            e(org["name"]), " &middot; ", C.now().strftime("%d %B %Y"), "</div>"]
     if room["intro"]:
         out.append("<p class='a'>%s</p>" % e(room["intro"]))

@@ -5,13 +5,15 @@ which may not be copied for commercial use: each part names the section and the 
 Law sections are those of the Act respecting the protection of personal information in the private sector (CQLR, c. P-39.1).
 Not legal advice. Texts are pairs (English, French). Checked on CHECKED."""
 
+import typing
+
 CHECKED = "2026-12-26"
-GUIDE = {"title": ("CAI, guide to carrying out a privacy impact assessment (in French), version 3.1, April 2024",
+GUIDE: dict = {"title": ("CAI, guide to carrying out a privacy impact assessment (in French), version 3.1, April 2024",
                    "CAI, Réaliser une évaluation des facteurs relatifs à la vie privée, guide d'accompagnement, version 3.1, avril 2024"),
          "url": "https://www.cai.gouv.qc.ca/uploads/pdfs/CAI_GU_EFVP.pdf"}
-TEMPLATE = {"title": ("CAI, report template (in French), version 1.1, April 2024", "CAI, gabarit de rapport d'évaluation, version 1.1, avril 2024"),
+TEMPLATE: dict = {"title": ("CAI, report template (in French), version 1.1, April 2024", "CAI, gabarit de rapport d'évaluation, version 1.1, avril 2024"),
             "url": "https://www.cai.gouv.qc.ca/uploads/pdfs/CAI_GAB_RAP_EFVP.docx"}
-LAW = {"title": ("Act respecting the protection of personal information in the private sector, CQLR c. P-39.1",
+LAW: dict = {"title": ("Act respecting the protection of personal information in the private sector, CQLR c. P-39.1",
                  "Loi sur la protection des renseignements personnels dans le secteur privé, RLRQ c. P-39.1"),
        "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1"}
 
@@ -23,7 +25,7 @@ def f(key, kind, label, help_=("", ""), options=None, must=True, when=None):
     return {"key": key, "kind": kind, "label": label, "help": help_, "options": options or [], "must": must, "when": when}
 
 
-PARTS = [
+PARTS: list = [
     {"key": "need", "title": ("Is one needed?", "Est-elle nécessaire?"), "source": ("Section 1, pp. 10 to 13", "Section 1, p. 10 à 13"),
      "why": ("Law 25 asks for an assessment in set situations. Doing one anyway is good practice whenever a project touches personal information.",
              "La Loi 25 exige une évaluation dans des situations précises. En faire une dans les autres cas reste une bonne pratique dès qu'un projet touche des renseignements personnels."),
@@ -153,8 +155,9 @@ PARTS = [
          f("left", "long", ("Who accepts the risks that remain, and why?", "Qui accepte les risques qui restent, et pourquoi?")),
      ]},
 ]
-BY_KEY = {p["key"]: p for p in PARTS}
-FIELDS = {fd["key"]: (p, fd) for p in PARTS for fd in p["fields"]}
+PART_LIST: typing.List[dict] = PARTS
+BY_KEY = {p["key"]: p for p in PART_LIST}
+FIELDS = {fd["key"]: (p, fd) for p in PART_LIST for fd in p["fields"]}
 
 PHASES = [("collect", "Collection", "Collecte"), ("use", "Use", "Utilisation"), ("share", "Sharing", "Communication"),
           ("keep", "Keeping and destroying", "Conservation et destruction"), ("other", "Other", "Autre")]

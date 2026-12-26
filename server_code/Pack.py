@@ -16,6 +16,12 @@ def unlocked(org, user):
     return any(Lifetime.unlocked(m["user"], s) for m in app_tables.members.search(org=org, role="owner") if m["user"] is not None)
 
 
+def user_unlocked(user):
+    """The pack as this person's own (their purchase, or payments are off): the overview of many workspaces and their own name on documents."""
+    s = Lifetime.settings()
+    return user is not None and (not Lifetime.gate_on(s) or Lifetime.unlocked(user, s))
+
+
 def info(org, user):
     gate = Lifetime.gate_on()
     return {"gate": gate, "unlocked": unlocked(org, user), "free_rooms": FREE_ROOMS,
